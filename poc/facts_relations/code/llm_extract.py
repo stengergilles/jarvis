@@ -49,7 +49,8 @@ def section_text(section) -> str:
     return "\n\n".join(paragraph.text for paragraph in section.paragraphs).strip()
 
 
-def schema_text(document: Document, subject: str, max_total_chars: int = 22000) -> str:
+def schema_text(document: Document, subject: str, max_total_chars: int | None = None) -> str:
+    max_total_chars = max_total_chars or int(os.environ.get("POC_SCHEMA_CHARS", "9000"))
     blocks = []
     used = 0
     for section in document.sections:
@@ -219,8 +220,8 @@ def extract_document(
         if section.title not in SKIP_SECTIONS and section_text(section)
     ][:max_sections]
     for section in sections:
-        text = section_text(section)
-        raw = facts_caller(facts_prompt(text, relations, subject, section.title), 2800)
+        text = section_text(section)[:3500]
+        raw = facts_caller(facts_prompt(text, relations, subject, section.title), 2200)
         for item in raw.get("facts") if isinstance(raw, dict) else []:
             if not isinstance(item, dict):
                 continue

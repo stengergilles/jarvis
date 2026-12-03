@@ -122,7 +122,13 @@ def request_json(client: OpenAICompatClient, prompt: str, max_tokens: int) -> di
         "stream": False,
         "response_format": {"type": "json_object"},
     }
-    data = client._request("POST", client.chat_url, payload, timeout=client.timeout, retries=0)
+    try:
+        data = client._request("POST", client.chat_url, payload, timeout=client.timeout, retries=0)
+    except Exception as exc:
+        if getattr(exc, "status", None) != 400 or "response_format" not in payload:
+            raise
+        payload.pop("response_format", None)
+        data = client._request("POST", client.chat_url, payload, timeout=client.timeout, retries=0)
     choice = data.get("choices", [{}])[0]
     message = choice.get("message", {}) if isinstance(choice, dict) else {}
     content = message.get("content") if isinstance(message, dict) else None
