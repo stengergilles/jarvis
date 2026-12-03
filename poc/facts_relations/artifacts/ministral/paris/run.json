@@ -1,0 +1,19 @@
+{
+  "model": "Ministral-3-8B-Instruct-2512-Q5_K_M",
+  "model_repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+  "runtime": "llama.cpp b12110 official CUDA 12.8 prebuilt",
+  "server": "llama-server",
+  "backend": "Kaggle T4 x2 (one T4 used)",
+  "kernel": "https://www.kaggle.com/code/gillesstenger/jarvis-poc-ministral",
+  "kernel_version": 1,
+  "subject": "Paris",
+  "language": "en",
+  "max_sections": 4,
+  "temperature": 0.0,
+  "reasoning_effort": "none",
+  "facts": 7,
+  "schema_relations": 12,
+  "used_relations": 6,
+  "contracts": 6,
+  "status": "complete"
+}

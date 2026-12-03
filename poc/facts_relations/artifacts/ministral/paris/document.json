@@ -1,0 +1,14 @@
+{
+  "document_id": "paris",
+  "subject": "Paris",
+  "subject_id": "subject:paris",
+  "title": "Paris",
+  "language": "en",
+  "revid": 1389201706,
+  "source_file": "factbase/documents/paris/source/article.txt",
+  "fact_count": 7,
+  "used_relation_count": 6,
+  "schema_relation_count": 12,
+  "contract_count": 6,
+  "source_url": null
+}

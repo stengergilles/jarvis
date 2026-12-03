@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "document_id": "paris",
+  "language": "en",
+  "relations": [
+    {
+      "name": "has_capital_status",
+      "description": "Indicates whether the entity is the capital of a country or region.",
+      "subject_type": "city",
+      "object_type": "country_or_region",
+      "predicate_aliases": [
+        "capital of",
+        "serves as capital for"
+      ],
+      "value_type": "boolean",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_nickname",
+      "description": "The informal or popular name by which the entity is commonly known.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "nicknamed",
+        "known as",
+        "called"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_geographical_location",
+      "description": "The river or body of water on which the city is primarily situated.",
+      "subject_type": "city",
+      "object_type": "river",
+      "predicate_aliases": [
+        "located on",
+        "situated along",
+        "found beside"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_etymological_origin",
+      "description": "The linguistic or cultural roots of the city's name.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "derived from",
+        "originates from",
+        "named after"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_roman_name",
+      "description": "The historical Roman name of the city during its occupation.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "known as in Roman times",
+        "called in antiquity"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_arrondissements_count",
+      "description": "The number of administrative districts (arrondissements) the city is divided into.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "divided into",
+        "has",
+        "comprises"
+      ],
+      "value_type": "integer",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_population",
+      "description": "The estimated population of the city or metropolitan area as of a given date.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "population of",
+        "has a population of",
+        "counts"
+      ],
+      "value_type": "integer",
+      "unit": "people",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_population_density",
+      "description": "The population density of the city, excluding parks, as of a given date.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "density of",
+        "has a density of",
+        "residents per"
+      ],
+      "value_type": "number",
+      "unit": "residents per hectare",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_economic_sector_distribution",
+      "description": "The percentage breakdown of enterprises by economic sector in the city or region.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "employs",
+        "has",
+        "comprises",
+        "percentage in"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_major_sports_club",
+      "description": "The prominent sports club(s) based in the city.",
+      "subject_type": "city",
+      "object_type": "sports_club",
+      "predicate_aliases": [
+        "home to",
+        "features",
+        "hosts"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_transport_sustainability_rating",
+      "description": "The recognition or awards received for sustainable transportation initiatives.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "awarded",
+        "received",
+        "honored for"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_transportation_mode_distribution",
+      "description": "The percentage breakdown of trips made by different transportation modes in the city.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "trips made by",
+        "percentage of trips via"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    }
+  ]
+}
