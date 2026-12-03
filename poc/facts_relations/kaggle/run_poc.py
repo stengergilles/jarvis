@@ -10,7 +10,9 @@ import os
 import sys
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[3]
 CODE = Path(__file__).resolve().parents[1] / "code"
+sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(CODE))
 
 from context import build_document  # noqa: E402

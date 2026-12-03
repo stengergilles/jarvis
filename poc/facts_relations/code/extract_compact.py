@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 BASE = Path(__file__).resolve().parent
-REPO = Path(os.environ.get("JARVIS_REPO", Path(__file__).resolve().parents[2]))
+REPO = Path(os.environ.get("JARVIS_REPO", Path(__file__).resolve().parents[3]))
 sys.path.insert(0, str(REPO))
 
 from jarvis.api_llm import OpenAICompatClient  # noqa: E402
