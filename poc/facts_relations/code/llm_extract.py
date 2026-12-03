@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from claim import normalize_claim_relations, validate_claim
-from context import Document, find_sentence, resolve_subject, sentence_context
+from context import Document, find_sentence, resolve_subject, sentence_context, split_sentences
 from extract_compact import MODEL, request_json
 from fact_merge import merge_facts
 from jarvis.api_llm import OpenAICompatClient
@@ -139,9 +139,10 @@ Schema:
   "subject_span":"exact words in quote",
   "predicate":"relation_name",
   "predicate_span":"exact words in quote",
-  "object":"value",
+  "value":"normalized value",
   "object_span":"exact words in quote",
-  "unit":null,
+  "unit":"canonical unit or null",
+  "precision":null,
   "qualifiers":{{}},
   "quote":"exact quote",
   "section":"{section_id}"
@@ -157,7 +158,10 @@ Rules:
 - predicate must match one of that relation's predicate_aliases;
 - extract every explicit numeric fact in the section, including city and metropolitan population, area, density and dates;
 - one claim per fact;
-- numbers as numbers where possible, and put units/date/scope in qualifiers;
+- normalize numeric values: "2.04 million" -> 2040000, "twenty" -> 20;
+- use canonical units: people, km2, m, districts;
+- precision is the granularity of the written value: 1.2 million -> 100000, 2.04 million -> 10000, 105.4 -> 0.1;
+- put date, scope, approximate/at_least/at_most in qualifiers;
 - section must be exactly SECTION_ID;
 - no inference, no outside knowledge;
 - no explanations outside JSON.
@@ -203,6 +207,120 @@ def derive_contracts(facts: list[dict[str, Any]], relations: list[dict[str, Any]
     return contracts
 
 
+def _text_chunks(text: str, max_chars: int = 1200) -> list[str]:
+    """Split a text at sentence boundaries into chunks under max_chars."""
+    text = text.strip()
+    if not text:
+        return []
+    if len(text) <= max_chars:
+        return [text]
+    sentences = split_sentences(text)
+    if len(sentences) <= 1:
+        return [text[i:i + max_chars] for i in range(0, len(text), max_chars)]
+    chunks: list[str] = []
+    current: list[str] = []
+    size = 0
+    for sentence in sentences:
+        if current and size + len(sentence) + 1 > max_chars:
+            chunks.append(" ".join(current))
+            current = []
+            size = 0
+        current.append(sentence)
+        size += len(sentence) + 1
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
+
+
+def section_chunks(section, max_chars: int = 2400) -> list[str]:
+    """Chunk a section by paragraphs, then sentences when needed.
+
+    This replaces the old ``section_text(section)[:3500]`` truncation. Every
+    paragraph is preserved, and long paragraphs are split at sentence
+    boundaries.
+    """
+    paragraphs = [paragraph.text.strip() for paragraph in section.paragraphs if paragraph.text.strip()]
+    if not paragraphs:
+        return []
+    full = section_text(section)
+    if len(full) <= max_chars:
+        return [full]
+
+    chunks: list[str] = []
+    current: list[str] = []
+    current_size = 0
+
+    def flush() -> None:
+        nonlocal current, current_size
+        if current:
+            chunks.append("\n\n".join(current))
+        current = []
+        current_size = 0
+
+    for paragraph in paragraphs:
+        if len(paragraph) > max_chars:
+            flush()
+            chunks.extend(_text_chunks(paragraph, max_chars=max_chars))
+            continue
+        extra = len(paragraph) + (2 if current else 0)
+        if current and current_size + extra > max_chars:
+            flush()
+        current.append(paragraph)
+        current_size += extra
+    flush()
+    return chunks
+
+
+def _facts_from_text(
+    text: str,
+    facts_caller: Callable[[str, int], dict[str, Any]],
+    relations: list[dict[str, Any]],
+    subject: str,
+    section_title: str,
+    *,
+    allow_split: bool = True,
+) -> list[dict[str, Any]]:
+    """Run one facts request, retrying with smaller sentence chunks on null."""
+    prompt = facts_prompt(text, relations, subject, section_title)
+    raw = None
+    try:
+        raw = facts_caller(prompt, 2200)
+    except Exception:
+        raw = None
+    items = (raw.get("facts") or []) if isinstance(raw, dict) else []
+    if items:
+        return [item for item in items if isinstance(item, dict)]
+
+    if allow_split and len(text) > 1200:
+        parts = _text_chunks(text, max_chars=max(700, len(text) // 2))
+        if len(parts) > 1:
+            collected: list[dict[str, Any]] = []
+            for part in parts:
+                collected.extend(
+                    _facts_from_text(
+                        part,
+                        facts_caller,
+                        relations,
+                        subject,
+                        section_title,
+                        allow_split=False,
+                    )
+                )
+            if collected:
+                return collected
+
+    if allow_split:
+        retry_prompt = prompt + "\nReturn at least one explicitly supported fact if the text contains one."
+        try:
+            raw = facts_caller(retry_prompt, 2200)
+        except Exception:
+            raw = None
+        items = (raw.get("facts") or []) if isinstance(raw, dict) else []
+        if items:
+            return [item for item in items if isinstance(item, dict)]
+    return []
+
+
 def extract_document(
     document: Document,
     source: dict[str, Any],
@@ -246,39 +364,51 @@ def extract_document(
         if section.title not in SKIP_SECTIONS and section_text(section)
     ][:max_sections]
     for section in sections:
-        text = section_text(section)[:3500]
-        raw = facts_caller(facts_prompt(text, relations, subject, section.title), 2200)
-        for item in ((raw.get("facts") or []) if isinstance(raw, dict) else []):
-            if not isinstance(item, dict):
-                continue
-            item = dict(item)
-            item["predicate"] = relation_for(str(item.get("predicate") or ""), relations)
-            claim, errors = validate_claim(
-                item,
+        chunks = section_chunks(section)
+        for chunk_index, text in enumerate(chunks, start=1):
+            items = _facts_from_text(
                 text,
+                facts_caller,
                 relations,
-                subject=subject,
-                section_id=section.title,
+                subject,
+                section.title,
             )
-            if claim is None:
-                rejected.append({"section": section.title, "item": item, "errors": errors})
-                continue
-            sentence = find_sentence(document, claim["source"]["quote"])
-            if sentence is not None:
-                resolved = resolve_subject(
-                    sentence.text,
-                    sentence.previous_text,
-                    article_subject=subject,
+            for item in items:
+                item = dict(item)
+                item["predicate"] = relation_for(str(item.get("predicate") or ""), relations)
+                claim, errors = validate_claim(
+                    item,
+                    text,
+                    relations,
+                    subject=subject,
+                    section_id=section.title,
                 )
-                claim["context"] = sentence_context(document, sentence)
-                claim["subject_source"] = resolved["subject_source"]
-                claim["antecedent_quote"] = resolved["antecedent"]
-            else:
-                claim["context"] = {"document": subject, "section": section.title}
-                claim["subject_source"] = "unknown"
-            claim["source"]["task_id"] = f"{slug(subject)}-llm"
-            claim["status"] = "validated"
-            facts.append(claim)
+                if claim is None:
+                    rejected.append(
+                        {
+                            "section": section.title,
+                            "chunk": chunk_index,
+                            "item": item,
+                            "errors": errors,
+                        }
+                    )
+                    continue
+                sentence = find_sentence(document, claim["source"]["quote"])
+                if sentence is not None:
+                    resolved = resolve_subject(
+                        sentence.text,
+                        sentence.previous_text,
+                        article_subject=subject,
+                    )
+                    claim["context"] = sentence_context(document, sentence)
+                    claim["subject_source"] = resolved["subject_source"]
+                    claim["antecedent_quote"] = resolved["antecedent"]
+                else:
+                    claim["context"] = {"document": subject, "section": section.title}
+                    claim["subject_source"] = "unknown"
+                claim["source"]["task_id"] = f"{slug(subject)}-llm"
+                claim["status"] = "validated"
+                facts.append(claim)
 
     merged, report = merge_facts(facts)
     for index, fact in enumerate(merged, start=1):

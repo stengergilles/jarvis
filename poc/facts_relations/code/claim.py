@@ -6,6 +6,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from quantity import normalize_value, parse_number
 from schema import slug
 
 LANGUAGE = "en"
@@ -151,14 +152,10 @@ def _predicate_supported(predicate_span: str, relation: dict[str, Any]) -> bool:
 
 def _object_supported(obj: Any, object_span: str) -> bool:
     if isinstance(obj, (int, float)) and not isinstance(obj, bool):
-        text = str(obj)
-        if text in object_span:
-            return True
-        # Accept a numeric prefix such as 2.04 in "2.04 million".
-        for number in re.findall(r"\d+(?:[.,]\d+)?", object_span):
-            if abs(float(number.replace(",", ".")) - float(obj)) < 1e-9:
-                return True
-        return False
+        parsed = parse_number(object_span)
+        if parsed is not None:
+            return abs(parsed[0] - float(obj)) <= max(0.5, abs(parsed[0]) * 1e-6)
+        return str(obj) in object_span
     if isinstance(obj, list):
         return all(str(item).lower() in object_span.lower() for item in obj)
     return lower(str(obj)) in lower(object_span) or lower(object_span) in lower(str(obj))
@@ -188,7 +185,16 @@ def validate_claim(
     subject_span = norm_space(str(item.get("subject_span") or ""))
     predicate_span = norm_space(str(item.get("predicate_span") or ""))
     object_span = norm_space(str(item.get("object_span") or ""))
-    obj = item.get("object")
+    raw_obj = item["value"] if "value" in item else item.get("object")
+    normalized, normalized_unit, normalized_qualifiers, precision, value_error = normalize_value(
+        raw_obj,
+        item.get("unit"),
+        object_span,
+        relation,
+    )
+    if value_error:
+        errors.append(value_error)
+    obj = normalized
     if not _span_in_span(subject_span, quote) and _span_in_span(subject, quote):
         subject_span = subject
     if not _span_in_span(predicate_span, quote) and relation:
@@ -197,10 +203,10 @@ def validate_claim(
                 predicate_span = alias
                 break
     if not _span_in_span(object_span, quote):
-        if isinstance(obj, str) and _span_in_span(obj, quote):
-            object_span = obj
-        elif isinstance(obj, (int, float)) and not isinstance(obj, bool) and _span_in_span(str(obj), quote):
-            object_span = str(obj)
+        if isinstance(raw_obj, str) and _span_in_span(raw_obj, quote):
+            object_span = raw_obj
+        elif isinstance(raw_obj, (int, float)) and not isinstance(raw_obj, bool) and _span_in_span(str(raw_obj), quote):
+            object_span = str(raw_obj)
 
     if not _span_in_span(subject_span, quote):
         errors.append("subject_span_not_in_quote")
@@ -212,7 +218,7 @@ def validate_claim(
         errors.append("object_span_not_in_quote")
     if relation and not _predicate_supported(predicate_span, relation):
         errors.append("predicate_not_allowed")
-    if not _object_supported(obj, object_span):
+    if not value_error and not _object_supported(obj, object_span):
         errors.append("object_not_in_object_span")
     if section_id and str(item.get("section") or section_id) != section_id:
         errors.append("wrong_section")
@@ -223,8 +229,11 @@ def validate_claim(
         "subject": subject,
         "relation": relation_name,
         "value": obj,
-        "unit": item.get("unit") or relation.get("unit"),
-        "qualifiers": item.get("qualifiers") if isinstance(item.get("qualifiers"), dict) else {},
+        "unit": normalized_unit,
+        "precision": precision,
+        "qualifiers": {**normalized_qualifiers, **(
+            item.get("qualifiers") if isinstance(item.get("qualifiers"), dict) else {}
+        )},
         "claim": {
             "subject_span": subject_span,
             "predicate_span": predicate_span,

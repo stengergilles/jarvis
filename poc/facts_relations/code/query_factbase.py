@@ -255,14 +255,18 @@ def format_value(fact: dict[str, Any]) -> str:
     value = fact.get("value")
     text = ", ".join(str(item) for item in value) if isinstance(value, list) else str(value)
     unit = fact.get("unit")
-    if unit:
+    if unit and unit.lower() not in text.lower():
         text += f" {unit}"
     qualifiers = fact.get("qualifiers") or {}
+    if qualifiers.get("at_least"):
+        text = "at least " + text
+    elif qualifiers.get("at_most"):
+        text = "at most " + text
+    elif qualifiers.get("approximate"):
+        text = "approximately " + text
     details = []
     if qualifiers.get("date"):
         details.append(str(qualifiers["date"]))
-    if qualifiers.get("approximate"):
-        text = "approximately " + text
     if details:
         text += " (" + ", ".join(details) + ")"
     return text
