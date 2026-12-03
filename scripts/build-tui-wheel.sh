@@ -12,8 +12,8 @@ OUT="${OUT:-$ROOT/dist/tui}"
 
 "$PYTHON" "$ROOT/scripts/check-version.py"
 "$PYTHON" -m pip install -q --upgrade build wheel
-rm -rf "$OUT"
 mkdir -p "$OUT"
+find "$OUT" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 "$PYTHON" -m build --wheel --outdir "$OUT" "$ROOT"
 wheel="$(find "$OUT" -maxdepth 1 -name '*.whl' | head -1)"
 if [[ -z "$wheel" ]]; then
