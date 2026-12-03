@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "document_id": "paris",
+  "language": "en",
+  "contracts": [
+    {
+      "relation": "area",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "arrondissements",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "capital_of",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "first_mentioned_as",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "list_with_qualifiers",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "historical_roman_name",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "metropolitan_population",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "latest_per_scope",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "nickname",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "population",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "latest_per_scope",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "river",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "document_id": "brussels",
+  "subject": "Brussels",
+  "facts": [
+    {
+      "subject": "Brussels",
+      "relation": "has_municipalities_count",
+      "value": "19 municipalities",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "comprising",
+        "object_span": "19 municipalities"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s001",
+        "sentence": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium.",
+        "previous_sentence": null,
+        "paragraph": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium. The Brussels-Capital Region is located in the central portion of the country. It is a part of both the French Community of Belgium and the Flemish Community, and is separate from the Flemish Region (Flanders), within which it forms an enclave, and the Walloon Region (Wallonia), located less than 4 km (2.5 mi) south.\nBrussels grew from a small rural settlement on the river Senne to become an important city-region in Europe. Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches. Because of this, its name is sometimes used metonymically to describe the EU and its institutions. The secretariat of the Benelux and the headquarters of NATO are also located in Brussels.\nBrussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income. The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million. Its five times larger metropolitan area has over 2.5 million people, which makes it the largest in Belgium. It is also part of a large diamond-shaped conurbation, extending towards the cities of Ghent, Antwerp and Leuven, as well as the province of Walloon Brabant, in total home to over 5 million people. As Belgium's economic capital and a top financial centre in Western Europe with Euronext Brussels, Brussels is classified as an Alpha global city. It is also a national and international hub for rail, road and air traffic, and is sometimes considered, together with Belgium, as Europe's geographic, economic and cultural crossroads. The Brussels Metro is the only rapid transit system in Belgium. In addition, both its airport and railway stations are the busiest in the country.\nHistorically Dutch-speaking, Brussels saw a language shift to French from the late 19th century. Since its creation in 1989, the Brussels-Capital Region has been officially bilingual in French and Dutch, although French is the majority language and lingua franca. Brussels is also increasingly becoming multilingual. English is spoken widely and many migrants and expatriates speak other languages as well. The Region is governed by the Dilliès government, a broad bilingual coalition of seven parties.\nBrussels is known for its cuisine and gastronomic offer (including its local waffle, its chocolate, French fries and numerous types of beers), as well as its historical and architectural landmarks; some of them are registered as UNESCO World Heritage Sites. Principal attractions include its historic Grand-Place/Grote Markt (main square), Manneken Pis, the Atomium, and cultural institutions such as La Monnaie/De Munt and the Museums of Art and History. Due to its long tradition of Belgian comics, Brussels is also hailed as a capital of the comic strip."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f001",
+      "local_id": "f001",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "hosts_eu_institutions",
+      "value": [
+        "administrative-legislative",
+        "executive-political",
+        "legislative branches"
+      ],
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "home to numerous international organisations",
+        "object_span": "principal EU institutions, including its administrative-legislative, executive-political, and legislative branches"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s005",
+        "sentence": "Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants.",
+        "previous_sentence": "Brussels grew from a small rural settlement on the river Senne to become an important city-region in Europe.",
+        "paragraph": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium. The Brussels-Capital Region is located in the central portion of the country. It is a part of both the French Community of Belgium and the Flemish Community, and is separate from the Flemish Region (Flanders), within which it forms an enclave, and the Walloon Region (Wallonia), located less than 4 km (2.5 mi) south.\nBrussels grew from a small rural settlement on the river Senne to become an important city-region in Europe. Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches. Because of this, its name is sometimes used metonymically to describe the EU and its institutions. The secretariat of the Benelux and the headquarters of NATO are also located in Brussels.\nBrussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income. The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million. Its five times larger metropolitan area has over 2.5 million people, which makes it the largest in Belgium. It is also part of a large diamond-shaped conurbation, extending towards the cities of Ghent, Antwerp and Leuven, as well as the province of Walloon Brabant, in total home to over 5 million people. As Belgium's economic capital and a top financial centre in Western Europe with Euronext Brussels, Brussels is classified as an Alpha global city. It is also a national and international hub for rail, road and air traffic, and is sometimes considered, together with Belgium, as Europe's geographic, economic and cultural crossroads. The Brussels Metro is the only rapid transit system in Belgium. In addition, both its airport and railway stations are the busiest in the country.\nHistorically Dutch-speaking, Brussels saw a language shift to French from the late 19th century. Since its creation in 1989, the Brussels-Capital Region has been officially bilingual in French and Dutch, although French is the majority language and lingua franca. Brussels is also increasingly becoming multilingual. English is spoken widely and many migrants and expatriates speak other languages as well. The Region is governed by the Dilliès government, a broad bilingual coalition of seven parties.\nBrussels is known for its cuisine and gastronomic offer (including its local waffle, its chocolate, French fries and numerous types of beers), as well as its historical and architectural landmarks; some of them are registered as UNESCO World Heritage Sites. Principal attractions include its historic Grand-Place/Grote Markt (main square), Manneken Pis, the Atomium, and cultural institutions such as La Monnaie/De Munt and the Museums of Art and History. Due to its long tradition of Belgian comics, Brussels is also hailed as a capital of the comic strip."
+      },
+      "subject_source": "unknown",
+      "antecedent_quote": "Brussels grew from a small rural settlement on the river Senne to become an important city-region in Europe.",
+      "id": "brussels:f002",
+      "local_id": "f002",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "has_etymology",
+      "value": "Brussels sprout",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "named after",
+        "object_span": "Brussels sprout"
+      },
+      "source": {
+        "section_id": "Cuisine",
+        "section": "Cuisine",
+        "quote": "The Brussels sprout, which has long been popular in Brussels, and may have originated there, is also named after the city.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s014",
+        "section": "Cuisine",
+        "paragraph_id": "s014-p001",
+        "sentence_id": "s014-p001-s002",
+        "sentence": "The Brussels sprout, which has long been popular in Brussels, and may have originated there, is also named after the city.",
+        "previous_sentence": "Brussels is well known for its local waffle, its chocolate, French fries and numerous types of beers.",
+        "paragraph": "Brussels is well known for its local waffle, its chocolate, French fries and numerous types of beers. The Brussels sprout, which has long been popular in Brussels, and may have originated there, is also named after the city.\nOwing to Brussels' cosmopolitan population, almost every national cuisine in the world can be found there. The gastronomic offer includes approximately 1,800 restaurants (including three 2-starred and ten 1-starred Michelin restaurants), and a number of bars. Alongside the traditional restaurants, there are many cafés, bistros and the usual range of international fast food chains. The cafés are similar to bars, and offer beer and light dishes; coffee houses are called salons de thé (literally \"tea salons\"). Also widespread are brasseries, which usually offer a variety of beers and typical national dishes.\nBelgian cuisine is known among connoisseurs as one of the best in Europe. It is characterised by the combination of French cuisine with the more hearty Flemish fare. Notable specialities include Brussels waffles (gaufres) and mussels (usually as moules-frites, served with fries). The city is a stronghold of chocolate and praline manufacturers with renowned companies like Côte d'Or, Neuhaus, Leonidas and Godiva. Pralines were first introduced in 1912 by Jean Neuhaus II, a Belgian chocolatier of Swiss origin, in the Royal Saint-Hubert Galleries. Numerous friteries are spread throughout the city, and in tourist areas, fresh hot waffles are also sold on the street.\nAs well as other Belgian beers, the spontaneously fermented lambic style, brewed in and around Brussels, is widely available there and in the nearby Senne valley where the wild yeasts that ferment it have their origin. Kriek, a cherry lambic, is available in almost every bar or restaurant in Brussels.\nBrussels is known as the birthplace of the Belgian endive. The technique for growing blanched endives was accidentally discovered in the 1850s at the Botanical Garden of Brussels in Saint-Josse-ten-Noode."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f007",
+      "local_id": "f007",
+      "document_id": "brussels"
+    },
+    {
+      "local_id": "bf101",
+      "document_id": "brussels",
+      "subject": "Brussels",
+      "relation": "capital_of",
+      "value": "Belgium",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "capital of",
+        "object_span": "Belgium"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium.",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "brussels:bf101"
+    },
+    {
+      "local_id": "bf102",
+      "document_id": "brussels",
+      "subject": "Brussels",
+      "relation": "population",
+      "value": 1200000,
+      "unit": "people",
+      "qualifiers": {
+        "scope": "region",
+        "approximate": true
+      },
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "population",
+        "object_span": "over 1.2 million"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "brussels:bf102"
+    },
+    {
+      "local_id": "bf103",
+      "document_id": "brussels",
+      "subject": "Brussels",
+      "relation": "area",
+      "value": 162.0,
+      "unit": "km2",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "covers",
+        "object_span": "162 km2"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "brussels:bf103"
+    },
+    {
+      "local_id": "bf104",
+      "document_id": "brussels",
+      "subject": "Brussels",
+      "relation": "river",
+      "value": "Senne",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "on the river",
+        "object_span": "Senne"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Brussels grew from a small rural settlement on the river Senne to become an important city-region in Europe.",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "brussels:bf104"
+    }
+  ]
+}

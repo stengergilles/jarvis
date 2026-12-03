@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "documents": {
+    "paris": {
+      "document_id": "paris",
+      "subject": "Paris",
+      "subject_id": "subject:paris",
+      "title": "Paris",
+      "language": "en",
+      "revid": 1389201706,
+      "source_file": "factbase/documents/paris/source/article.txt",
+      "fact_count": 10,
+      "used_relation_count": 9,
+      "schema_relation_count": 15,
+      "contract_count": 9,
+      "source_url": "https://en.wikipedia.org/wiki/Paris"
+    },
+    "brussels": {
+      "document_id": "brussels",
+      "subject": "Brussels",
+      "subject_id": "subject:brussels",
+      "title": "Brussels",
+      "language": "en",
+      "revid": 1389182151,
+      "source_file": "factbase/documents/brussels/source/article.txt",
+      "fact_count": 7,
+      "used_relation_count": 7,
+      "schema_relation_count": 12,
+      "contract_count": 7,
+      "source_url": "https://en.wikipedia.org/wiki/Brussels"
+    }
+  }
+}

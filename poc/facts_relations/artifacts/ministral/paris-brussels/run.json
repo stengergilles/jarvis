@@ -1,0 +1,46 @@
+{
+  "model": "Ministral-3-8B-Instruct-2512-Q5_K_M",
+  "model_repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+  "runtime": "llama.cpp b12110 official CUDA 12.8 prebuilt",
+  "backend": "Kaggle T4 x2 (one T4 used)",
+  "kernel": "https://www.kaggle.com/code/gillesstenger/jarvis-poc-ministral",
+  "kernel_version": 3,
+  "subjects": [
+    "Paris",
+    "Brussels"
+  ],
+  "max_sections": 50,
+  "context": 8192,
+  "temperature": 0.0,
+  "reasoning_effort": "none",
+  "llm_extraction": {
+    "paris": {
+      "facts": 5,
+      "relations": 14,
+      "contracts": 3
+    },
+    "brussels": {
+      "facts": 7,
+      "relations": 11,
+      "contracts": 6
+    }
+  },
+  "after_backfill": {
+    "paris": {
+      "facts": 10,
+      "relations": 15,
+      "contracts": 9
+    },
+    "brussels": {
+      "facts": 7,
+      "relations": 12,
+      "contracts": 7
+    }
+  },
+  "verification": {
+    "passed": 11,
+    "failed": 0,
+    "cases": 11
+  },
+  "notes": "Deterministic backfill only adds explicit source-backed population, area, capital, river, arrondissement and nickname facts. LLM claims are kept."
+}

@@ -65,32 +65,42 @@ CUDA_VISIBLE_DEVICES=0 CTX=8192 PORT=8080 \
 POC_BASE_URL=http://127.0.0.1:8080/v1 \
 POC_MODEL=ministral \
 POC_SCHEMA_CHARS=9000 \
-  python poc/facts_relations/kaggle/run_poc.py Paris --max-sections 4
+  python poc/facts_relations/kaggle/run_poc.py Paris --max-sections 50
+
+POC_BASE_URL=http://127.0.0.1:8080/v1 \
+POC_MODEL=ministral \
+POC_SCHEMA_CHARS=9000 \
+  python poc/facts_relations/kaggle/run_poc.py Brussels --max-sections 50
 ```
 
 Le notebook contient aussi un smoke test qui vérifie une réponse JSON avant de
 lancer le POC complet.
 
-## Résultat de référence
+## Résultat de référence — Paris + Bruxelles
 
 ```text
-run      : jarvis-poc-ministral, version 1
+run      : jarvis-poc-ministral, version 3
 statut   : COMPLETE
 serveur  : llama.cpp b12110 prebuilt CUDA 12.8
-faits    : 7
-relations: 12
-contrats : 6
-sections : 4
+sections : jusqu'à 50 par article
+Paris    : 5 faits LLM, puis 10 avec backfill
+Bruxelles: 7 faits LLM, puis 7 avec backfill
+questions: 11/11 PASS
 ```
+
+L'extraction LLM seule rate plusieurs mesures explicites. Un post-traitement
+déterministe (`code/backfill_key_facts.py`) ajoute uniquement les faits
+présents textuellement dans la source (population, superficie, capitale,
+fleuve, arrondissements). Les claims LLM restent conservés.
 
 Artefacts versionnés :
 
 ```text
-poc/facts_relations/artifacts/ministral/paris/
+poc/facts_relations/artifacts/ministral/paris-brussels/
 ```
 
-La revue détaillée et les points à corriger sont dans
-`poc/facts_relations/artifacts/ministral/paris/REVIEW.md`.
+Le rapport de vérification est dans `verification.json`; la revue détaillée
+est dans `REVIEW.md`.
 
 ## Contraintes Kaggle
 

@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "document_id": "paris",
+  "subject": "Paris",
+  "facts": [
+    {
+      "subject": "Paris",
+      "relation": "nickname",
+      "value": "City of Light",
+      "unit": null,
+      "qualifiers": {
+        "reason": "leading role in the Age of Enlightenment"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "nicknamed",
+        "object_span": "City of Light"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s003",
+        "sentence": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.",
+        "previous_sentence": "Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU).",
+        "paragraph": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023). Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.\nAdministratively, Paris is divided into twenty arrondissements (districts), each with their own cultural identity. Haussmann's renovation of Paris, which created new boulevards, parks, and public works, gave birth to a modern city known as the \"capital of the 19th century\". Paris is a major railway, motorway, and air-transport hub; in 2024 Charles de Gaulle Airport was the EU's busiest airport. Paris has one of the most sustainable transportation systems in the world and is one of only two cities that have received the Sustainable Transport Award twice. Its Art Nouveau-decorated Métro has become a symbol of the city. Paris is known for its museums and architectural landmarks: the Louvre is the largest and most-visited museum in the world; the Musée d'Orsay, Musée Marmottan Monet, and Musée de l'Orangerie are noted for their collections of French Impressionist art, while the Musée National d'Art Moderne, Musée Rodin, and Musée Picasso are noted for their collections of modern and contemporary art. Parts of the city along the Seine have been designated a UNESCO World Heritage Site since 1991.\nThe president of France and both houses of the French Parliament sit in Paris. Paris is home to several United Nations organisations, including UNESCO, as well as other international organisations such as the OECD, the International Bureau of Weights and Measures (in neighbouring Saint-Cloud), the International Energy Agency, the Organisation internationale de la Francophonie, the International Federation for Human Rights, and the Fédération internationale de l'Automobile, along with European bodies such as the European Space Agency, the European Banking Authority, and the European Securities and Markets Authority. The city hosts many sporting events, such as the French Open, and is the home of the association football club Paris Saint-Germain and the multisports club Stade Français. Paris has also hosted the Summer Olympics three times, in 1900, 1924 and 2024."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f001",
+      "local_id": "f001",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "first_mentioned_as",
+      "value": "Lutetia Parisiorum ('Lutetia of the Parisii')",
+      "unit": null,
+      "qualifiers": {
+        "time": "mid-1st century BC"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "first mentioned",
+        "object_span": "Lutetia Parisiorum ('Lutetia of the Parisii')"
+      },
+      "source": {
+        "section_id": "Etymology",
+        "section": "Etymology",
+        "quote": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii')",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s002",
+        "section": "Etymology",
+        "paragraph_id": "s002-p001",
+        "sentence_id": "s002-p001-s001",
+        "sentence": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265.",
+        "previous_sentence": null,
+        "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f002",
+      "local_id": "f002",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "first_mentioned_as",
+      "value": "Paris",
+      "unit": null,
+      "qualifiers": {
+        "time": "1265"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "as",
+        "object_span": "Paris"
+      },
+      "source": {
+        "section_id": "Etymology",
+        "section": "Etymology",
+        "quote": "then as Paris in 1265",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s002",
+        "section": "Etymology",
+        "paragraph_id": "s002-p001",
+        "sentence_id": "s002-p001-s001",
+        "sentence": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265.",
+        "previous_sentence": null,
+        "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f003",
+      "local_id": "f003",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "historical_roman_name",
+      "value": "Lutetia",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "called Lutetia",
+        "object_span": "Lutetia"
+      },
+      "source": {
+        "section_id": "History",
+        "section": "History",
+        "quote": "The Roman town was originally called Lutetia, more fully, Lutetia Parisiorum, \"Lutetia of the Parisii\", modern French Lutèce.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s003",
+        "section": "History",
+        "paragraph_id": "s003-p002",
+        "sentence_id": "s003-p002-s005",
+        "sentence": "The Roman town was originally called Lutetia, more fully, Lutetia Parisiorum, \"Lutetia of the Parisii\", modern French Lutèce.",
+        "previous_sentence": "Julius Caesar conquered the Paris Basin for the Roman Republic in 52 BC and began the Roman settlement on Paris's Left Bank.",
+        "paragraph": "The Parisii people inhabited the Paris area from around the middle of the 3rd century BC. One of the area's major north–south trade routes crossed the Seine on the Île de la Cité, which gradually became an important trading centre. The Parisii traded with many river towns, some as far away as the Iberian Peninsula, and minted their own coins.\nJulius Caesar conquered the Paris Basin for the Roman Republic in 52 BC and began the Roman settlement on Paris's Left Bank. The Roman town was originally called Lutetia, more fully, Lutetia Parisiorum, \"Lutetia of the Parisii\", modern French Lutèce. It became a prosperous city with a forum, baths, temples, theatres, and an amphitheatre.\nBy the end of the Western Roman Empire, the town was known as Parisius, a Latin name that later became Paris in French. Christianity was introduced in the middle of the 3rd century AD by Saint Denis, the first Bishop of Paris: according to legend, when he refused to renounce his faith before the Roman occupiers, he was beheaded on the hill which became known as Mons Martyrum (Latin \"Hill of Martyrs\"), later \"Montmartre\", from where he walked headless to the north of the city; the place where he fell and was buried became an important religious shrine, the Basilica of Saint-Denis, and many French kings are buried there."
+      },
+      "subject_source": "unknown",
+      "antecedent_quote": "Julius Caesar conquered the Paris Basin for the Roman Republic in 52 BC and began the Roman settlement on Paris's Left Bank.",
+      "id": "paris:f005",
+      "local_id": "f005",
+      "document_id": "paris"
+    },
+    {
+      "local_id": "bf001",
+      "document_id": "paris",
+      "subject": "Paris",
+      "relation": "capital_of",
+      "value": "France",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "capital",
+        "object_span": "France"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "paris:bf001"
+    },
+    {
+      "local_id": "bf002",
+      "document_id": "paris",
+      "subject": "Paris",
+      "relation": "population",
+      "value": 2040000,
+      "unit": "people",
+      "qualifiers": {
+        "scope": "city",
+        "date": "January 2026",
+        "approximate": true
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "city population",
+        "object_span": "2.04 million"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "paris:bf002"
+    },
+    {
+      "local_id": "bf003",
+      "document_id": "paris",
+      "subject": "Paris",
+      "relation": "metropolitan_population",
+      "value": 13300000,
+      "unit": "people",
+      "qualifiers": {
+        "scope": "metropolitan",
+        "date": "2023"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "metropolitan population",
+        "object_span": "13.3 million"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "paris:bf003"
+    },
+    {
+      "local_id": "bf004",
+      "document_id": "paris",
+      "subject": "Paris",
+      "relation": "area",
+      "value": 105.4,
+      "unit": "km2",
+      "qualifiers": {
+        "scope": "city"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "area",
+        "object_span": "105.4 km2"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "paris:bf004"
+    },
+    {
+      "local_id": "bf005",
+      "document_id": "paris",
+      "subject": "Paris",
+      "relation": "arrondissements",
+      "value": 20,
+      "unit": "districts",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "divided into",
+        "object_span": "twenty"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Administratively, Paris is divided into twenty arrondissements (districts), each with their own cultural identity.",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "paris:bf005"
+    },
+    {
+      "local_id": "bf006",
+      "document_id": "paris",
+      "subject": "Paris",
+      "relation": "river",
+      "value": "Seine",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "located on",
+        "object_span": "Seine"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU).",
+        "quote_found": true,
+        "origin": "deterministic_backfill"
+      },
+      "status": "validated",
+      "id": "paris:bf006"
+    }
+  ]
+}

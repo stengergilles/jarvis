@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "document_id": "brussels",
+  "language": "en",
+  "relations": [
+    {
+      "name": "has_official_name",
+      "description": "The official name of the region as per its constitution.",
+      "subject_type": "region",
+      "object_type": "text",
+      "predicate_aliases": [
+        "officially known as",
+        "named"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "river",
+      "description": "The central location within Belgium and its proximity to other regions.",
+      "subject_type": "region",
+      "object_type": "text",
+      "predicate_aliases": [
+        "located in",
+        "positioned within",
+        "central to",
+        "located on",
+        "on the river",
+        "river"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_etymology",
+      "description": "The linguistic origin of the name 'Brussels' based on Old Dutch.",
+      "subject_type": "region",
+      "object_type": "text",
+      "predicate_aliases": [
+        "originates from",
+        "derived from",
+        "named after"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_average_elevation",
+      "description": "The mean height above sea level for the region.",
+      "subject_type": "region",
+      "object_type": "number",
+      "predicate_aliases": [
+        "elevation of",
+        "average height",
+        "mean altitude"
+      ],
+      "value_type": "number",
+      "unit": "meters",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "population",
+      "description": "The current estimated population of the Brussels-Capital Region.",
+      "subject_type": "region",
+      "object_type": "number",
+      "predicate_aliases": [
+        "population of",
+        "inhabitants",
+        "people living in",
+        "population",
+        "population of Brussels",
+        "city population"
+      ],
+      "value_type": "number",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_municipalities_count",
+      "description": "The number of municipalities within the Brussels-Capital Region.",
+      "subject_type": "region",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "comprising",
+        "includes",
+        "has municipalities"
+      ],
+      "value_type": "integer",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "is_bilingual_enclave_in",
+      "description": "The linguistic and geographical status of Brussels within Flanders.",
+      "subject_type": "region",
+      "object_type": "region",
+      "predicate_aliases": [
+        "enclave of",
+        "linguistically part of",
+        "geographically within"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "hosts_eu_institutions",
+      "description": "The major political institutions of the European Union located in Brussels.",
+      "subject_type": "region",
+      "object_type": "list",
+      "predicate_aliases": [
+        "home to",
+        "hosts",
+        "seat of"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "has_international_organizations",
+      "description": "Major international organizations headquartered in Brussels.",
+      "subject_type": "region",
+      "object_type": "list",
+      "predicate_aliases": [
+        "headquarters of",
+        "home to",
+        "hosts"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "capital_of",
+      "description": "The constitutional designation of Brussels as the capital of Belgium.",
+      "subject_type": "region",
+      "object_type": "boolean",
+      "predicate_aliases": [
+        "constitutionally the capital of",
+        "designated as capital",
+        "established as capital",
+        "capital of Belgium",
+        "national capital",
+        "capital of"
+      ],
+      "value_type": "boolean",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "area",
+      "description": "The broader urban area encompassing Brussels beyond its administrative limits.",
+      "subject_type": "region",
+      "object_type": "text",
+      "predicate_aliases": [
+        "extends to",
+        "includes",
+        "covers",
+        "area",
+        "area of Brussels",
+        "city area"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "arrondissements",
+      "description": "The number of arrondissements in the city.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "arrondissements",
+        "districts"
+      ],
+      "value_type": "integer",
+      "unit": "districts",
+      "aliases": [],
+      "language": "en"
+    }
+  ]
+}

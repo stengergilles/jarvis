@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "document_id": "paris",
+  "language": "en",
+  "relations": [
+    {
+      "name": "capital_of",
+      "description": "Identifies the sovereign state of which Paris is the capital.",
+      "subject_type": "city",
+      "object_type": "country",
+      "predicate_aliases": [
+        "capital of",
+        "national capital",
+        "country's capital"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "metropolitan_population",
+      "description": "The total population of the metropolitan area as of the latest available data.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "metropolitan population",
+        "population of the metro area",
+        "total metro population",
+        "metro population"
+      ],
+      "value_type": "integer",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "population",
+      "description": "The population count of the city proper as of the latest available data.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "city population",
+        "population of Paris",
+        "population within city limits",
+        "population",
+        "population of"
+      ],
+      "value_type": "integer",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "area",
+      "description": "The geographic area of the city proper, excluding outlying parks.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "area of Paris",
+        "city area",
+        "land area",
+        "area",
+        "covers"
+      ],
+      "value_type": "number",
+      "unit": "km²",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "metropolitan_area_rank_in_eu",
+      "description": "The rank of Paris's metropolitan area among EU cities by population.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "rank in EU metropolitan areas",
+        "EU metropolitan population rank",
+        "position in EU cities by population"
+      ],
+      "value_type": "integer",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "nickname",
+      "description": "The most well-known informal name for Paris, derived from its historical significance.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "nicknamed",
+        "commonly known as",
+        "famous as"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "arrondissements",
+      "description": "The number of administrative districts (arrondissements) that divide Paris.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "number of arrondissements",
+        "districts in Paris",
+        "administrative divisions",
+        "arrondissements",
+        "districts"
+      ],
+      "value_type": "integer",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "elevation_lowest_point",
+      "description": "The lowest elevation above sea level within the city limits.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "lowest elevation",
+        "minimum elevation",
+        "sea level height"
+      ],
+      "value_type": "number",
+      "unit": "m",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "elevation_highest_point",
+      "description": "The highest elevation above sea level within the city limits.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "highest elevation",
+        "maximum elevation",
+        "peak elevation"
+      ],
+      "value_type": "number",
+      "unit": "m",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "population_density",
+      "description": "The population density of the city proper, excluding parks.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "population density",
+        "residents per hectare",
+        "density of population"
+      ],
+      "value_type": "number",
+      "unit": "residents/hectare",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "first_mentioned_as",
+      "description": "The earliest known name for the city in historical records.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "first mentioned as",
+        "original name",
+        "earliest recorded name"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "historical_roman_name",
+      "description": "The name of the city during the Roman period.",
+      "subject_type": "city",
+      "object_type": "text",
+      "predicate_aliases": [
+        "Roman name",
+        "name during Roman occupation",
+        "Lutetia"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "major_sports_club",
+      "description": "The most prominent sports club based in Paris.",
+      "subject_type": "city",
+      "object_type": "entity",
+      "predicate_aliases": [
+        "major sports club",
+        "famous sports team",
+        "leading sports organization"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "sustainable_transport_percentage",
+      "description": "The percentage of trips made using sustainable modes of transport (walking, cycling, public transport).",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "sustainable transport share",
+        "green transport percentage",
+        "trips by sustainable means"
+      ],
+      "value_type": "number",
+      "unit": "%",
+      "aliases": [],
+      "language": "en"
+    },
+    {
+      "name": "river",
+      "description": "The river on which the city is primarily located.",
+      "subject_type": "city",
+      "object_type": "river",
+      "predicate_aliases": [
+        "located on",
+        "on the river",
+        "river"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en"
+    }
+  ]
+}

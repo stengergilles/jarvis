@@ -1,0 +1,14 @@
+{
+  "document_id": "brussels",
+  "subject": "Brussels",
+  "subject_id": "subject:brussels",
+  "title": "Brussels",
+  "language": "en",
+  "revid": 1389182151,
+  "source_file": "factbase/documents/brussels/source/article.txt",
+  "fact_count": 7,
+  "used_relation_count": 7,
+  "schema_relation_count": 12,
+  "contract_count": 7,
+  "source_url": "https://en.wikipedia.org/wiki/Brussels"
+}

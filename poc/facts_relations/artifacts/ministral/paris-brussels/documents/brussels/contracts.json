@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "document_id": "brussels",
+  "language": "en",
+  "contracts": [
+    {
+      "relation": "area",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "capital_of",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "has_etymology",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "has_municipalities_count",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "hosts_eu_institutions",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "population",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "river",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    }
+  ]
+}
