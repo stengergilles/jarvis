@@ -94,6 +94,8 @@ Rules:
 - one relation per concept;
 - do not create separate relations for scopes of the same measure;
 - use qualifiers for scope, date and unit;
+- include a distinct relation for every explicitly measured value (population, area, density, elevation, date) that the article states;
+- value_type must match object_type: use boolean only for a yes/no property, never for a country, region or entity;
 - predicate aliases must be surface forms likely to appear in a quote;
 - do not turn an external organisation, person, place, or operator into the article subject;
 - no explanations outside JSON.
@@ -136,13 +138,15 @@ Schema:
 
 Rules:
 - the subject must be {subject};
+- subject_span must be exactly the subject surface form (for example "{subject}"), never a whole sentence;
 - subject_span, predicate_span and object_span must be exact substrings of quote;
+- object_span must use the exact surface form from the quote; do not rewrite "twenty" as "20" in the span;
 - the quote must assert the claim, not merely mention entities;
 - if the quote is about another entity, do not extract it as a claim about {subject};
 - predicate must match one of that relation's predicate_aliases;
+- extract every explicit numeric fact in the section, including city and metropolitan population, area, density and dates;
 - one claim per fact;
-- numbers as numbers where possible;
-- put date, scope and unit in qualifiers;
+- numbers as numbers where possible, and put units/date/scope in qualifiers;
 - section must be exactly SECTION_ID;
 - no inference, no outside knowledge;
 - no explanations outside JSON.

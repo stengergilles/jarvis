@@ -227,6 +227,10 @@ def scope_value(fact: dict[str, Any]) -> str:
     return normalize_scope(str((fact.get("qualifiers") or {}).get("scope") or ""))
 
 
+def is_capital_relation(relation_name: str) -> bool:
+    return relation_name in {"capital_of", "has_capital_status"} or relation_name.endswith("_capital_status")
+
+
 def format_value(fact: dict[str, Any]) -> str:
     value = fact.get("value")
     text = ", ".join(str(item) for item in value) if isinstance(value, list) else str(value)
@@ -276,7 +280,7 @@ def answer_one(
             "facts": [],
         }
 
-    if relation_name == "capital_of" and "capital of" in question.lower():
+    if is_capital_relation(relation_name) and "capital of" in question.lower():
         for fact in candidates:
             return {
                 "status": "answered",
@@ -374,7 +378,7 @@ def answer_question(
     object_phrase = detect_object(question, relation_name, bundles, subjects)
 
     if not subjects:
-        if relation_name == "capital_of" and "capital of" in question.lower():
+        if is_capital_relation(relation_name) and "capital of" in question.lower():
             results = [
                 answer_one(
                     question,
