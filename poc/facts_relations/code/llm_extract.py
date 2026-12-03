@@ -12,7 +12,8 @@ from extract_compact import MODEL, request_json
 from fact_merge import merge_facts
 from jarvis.api_llm import OpenAICompatClient
 from jarvis.config import Config
-from schema import slug
+from schema import relation_for, slug
+from schema_registry import canonicalize_relations, load_registry, registry_prompt
 
 BASE = Path(__file__).resolve().parent
 SKIP_SECTIONS = {
@@ -68,8 +69,9 @@ def schema_text(document: Document, subject: str, max_total_chars: int | None = 
     return "\n\n".join(blocks)
 
 
-def schema_prompt(document: Document, subject: str, max_relations: int = 15) -> str:
+def schema_prompt(document: Document, subject: str, known_relations: list[dict[str, Any]] | None = None, max_relations: int = 15) -> str:
     text = schema_text(document, subject)
+    known = registry_prompt(known_relations or [])
     return f"""Design a claim-level relation schema for the English Wikipedia article about {subject}.
 You choose the relation names yourself. There is no pre-existing vocabulary.
 Respond only with JSON.
@@ -89,7 +91,7 @@ Schema:
 }}]}}
 
 Rules:
-- derive relations from this article, not from another article's schema;
+- derive relations from this article;
 - 6 to {max_relations} relations maximum;
 - one relation per concept;
 - do not create separate relations for scopes of the same measure;
@@ -99,6 +101,15 @@ Rules:
 - predicate aliases must be surface forms likely to appear in a quote;
 - do not turn an external organisation, person, place, or operator into the article subject;
 - no explanations outside JSON.
+
+KNOWN CANONICAL RELATIONS (reuse these whenever the concept matches exactly):
+{known}
+
+Rules for the known catalog:
+- do not create a synonym of a known relation;
+- if the article needs a genuinely new concept, add it with a new snake_case name;
+- if a known relation has a different scope or unit, use qualifiers rather than a new name;
+- the known catalog is authoritative for names, value types and units.
 
 TEXT:
 {text}
@@ -211,8 +222,19 @@ def extract_document(
     relation_caller = relation_caller or (lambda prompt, max_tokens: request_json(client, prompt, max_tokens))
     facts_caller = facts_caller or (lambda prompt, max_tokens: request_json(client, prompt, max_tokens))
 
-    schema_raw = relation_caller(schema_prompt(document, subject), 2200)
-    relations = normalize_claim_relations(schema_raw.get("relations") if isinstance(schema_raw, dict) else [])
+    known_relations = load_registry()
+    schema_raw = relation_caller(
+        schema_prompt(document, subject, known_relations=known_relations),
+        2200,
+    )
+    candidates = normalize_claim_relations(
+        schema_raw.get("relations") if isinstance(schema_raw, dict) else []
+    )
+    relations, _registry = canonicalize_relations(candidates, subject=subject)
+    # The registry is the allowed vocabulary for the fact pass. Include all
+    # canonical and previously discovered relations, not only the subset the
+    # schema model happened to return for this article.
+    relations = list(_registry)
     if not relations:
         raise RuntimeError("schema discovery returned no relations")
 
@@ -229,6 +251,8 @@ def extract_document(
         for item in ((raw.get("facts") or []) if isinstance(raw, dict) else []):
             if not isinstance(item, dict):
                 continue
+            item = dict(item)
+            item["predicate"] = relation_for(str(item.get("predicate") or ""), relations)
             claim, errors = validate_claim(
                 item,
                 text,
