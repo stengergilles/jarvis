@@ -1,51 +1,58 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Kaggle GPU cell: build upstream llama.cpp and start Ministral 3 8B instruct.
+# Kaggle GPU cell: use the official upstream CUDA prebuilt for Ministral.
+# No CUDA build is needed for this model: the llama.cpp release already
+# supports the mistral3 architecture.
 # Usage: bash setup_ministral.sh [working-dir]
 # Optional: CUDA_VISIBLE_DEVICES=0 PORT=8080 CTX=8192
 ROOT="${1:-/kaggle/working}"
 PORT="${PORT:-8080}"
 CTX="${CTX:-8192}"
-REPO="$ROOT/llama.cpp"
 MODEL_DIR="$ROOT/models"
-LLAMA_COMMIT="${LLAMA_COMMIT:-32da68d07783210475f622c2a9ac0dc004b3d570}"
 MODEL="$MODEL_DIR/Ministral-3-8B-Instruct-2512-Q5_K_M.gguf"
+LLAMA_RELEASE="${LLAMA_RELEASE:-b12110}"
+PREBUILT="$ROOT/llama-prebuilt"
 
-mkdir -p "$ROOT" "$MODEL_DIR"
+mkdir -p "$ROOT" "$MODEL_DIR" "$PREBUILT"
 
-# Kaggle's CUDA 13 image exposes the driver only as libcuda.so.1. CMake's
-# CUDAToolkit package looks for an unversioned libcuda.so to create
-# CUDA::cuda_driver, so provide the standard stub name without replacing the
-# real driver.
-if [ ! -e /usr/local/cuda/lib64/libcuda.so ]; then
-  DRIVER_LIB="$(ldconfig -p 2>/dev/null | awk '$1 == "libcuda.so.1" {print $NF; exit}')"
-  if [ -n "$DRIVER_LIB" ]; then
-    mkdir -p /usr/local/cuda/lib64/stubs
-    ln -sf "$DRIVER_LIB" /usr/local/cuda/lib64/stubs/libcuda.so
-    ln -sf "$DRIVER_LIB" /usr/local/cuda/lib64/libcuda.so
-  fi
+# Official Linux CUDA binaries from the upstream llama.cpp release.
+# cudart is shipped separately because the Kaggle image may not expose the
+# same CUDA runtime version to a non-system build.
+if [ ! -x "$PREBUILT/llama-server" ]; then
+  for asset in \
+    "llama-${LLAMA_RELEASE}-bin-ubuntu-cuda-12.8-x64.tar.gz" \
+    "cudart-llama-${LLAMA_RELEASE}-bin-ubuntu-cuda-12.8-x64.tar.gz"
+  do
+    target="$PREBUILT/$asset"
+    if [ ! -f "$target" ]; then
+      curl -fL --retry 3 -o "$target" \
+        "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_RELEASE}/${asset}"
+    fi
+    tar -xzf "$target" -C "$PREBUILT"
+  done
 fi
-export CMAKE_LIBRARY_PATH="/usr/local/cuda/lib64/stubs:/usr/local/cuda/lib64:${CMAKE_LIBRARY_PATH:-}"
 
-if [ ! -d "$REPO/.git" ]; then
-  git clone https://github.com/ggml-org/llama.cpp.git "$REPO"
+SERVER_BIN="$(find "$PREBUILT" -type f -name llama-server -perm -111 | head -n 1)"
+if [ -z "$SERVER_BIN" ]; then
+  SERVER_BIN="$(find "$PREBUILT" -type f -name llama-server | head -n 1)"
+  chmod +x "$SERVER_BIN"
 fi
-git -C "$REPO" checkout "$LLAMA_COMMIT"
-cd "$REPO"
-cmake -B build-cuda -DGGML_CUDA=ON -DGGML_CUDA_NO_VMM=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-cuda --target llama-server -j "$(nproc)"
+[ -n "$SERVER_BIN" ] || { echo "prebuilt llama-server not found" >&2; exit 1; }
+
+LIB_DIRS="$(find "$PREBUILT" -type f \( -name '*.so' -o -name '*.so.*' \) -printf '%h\n' | sort -u | paste -sd: -)"
+export LD_LIBRARY_PATH="${LIB_DIRS}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 python -m pip install -q -U huggingface_hub
 if [ ! -f "$MODEL" ]; then
   hf download mistralai/Ministral-3-8B-Instruct-2512-GGUF \
-    --include '*Q5_K_M.gguf' --local-dir "$MODEL_DIR"
+    Ministral-3-8B-Instruct-2512-Q5_K_M.gguf --local-dir "$MODEL_DIR"
 fi
 
 pkill -f 'llama-server.*Ministral-3-8B' 2>/dev/null || true
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}" \
-  nohup "$REPO/build-cuda/bin/llama-server" \
-    -m "$MODEL" -ngl 99 -fa 1 -c "$CTX" -np 1 --jinja \
+  nohup "$SERVER_BIN" \
+    -m "$MODEL" -ngl 99 -fa on -c "$CTX" -np 1 --jinja \
     --host 127.0.0.1 --port "$PORT" \
     > "$ROOT/ministral-server.log" 2>&1 &
 echo $! > "$ROOT/ministral-server.pid"
