@@ -49,7 +49,7 @@ fi
 pkill -f 'llama-server.*Olala-v1.0-mini' 2>/dev/null || true
 CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}" \
   nohup "$REPO/build-cuda/bin/llama-server" \
-    -m "$MODEL" -ngl 99 -fa 1 -c "$CTX" -np 1 \
+    -m "$MODEL" -ngl 99 -fa 1 -c "$CTX" -np 1 --jinja \
     --host 127.0.0.1 --port "$PORT" \
     > "$ROOT/olala-server.log" 2>&1 &
 echo $! > "$ROOT/olala-server.pid"

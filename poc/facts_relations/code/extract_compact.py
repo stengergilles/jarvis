@@ -121,6 +121,7 @@ def request_json(client: OpenAICompatClient, prompt: str, max_tokens: int) -> di
         "temperature": 0.0,
         "stream": False,
         "response_format": {"type": "json_object"},
+        "reasoning_effort": os.environ.get("POC_REASONING_EFFORT", "none"),
     }
     try:
         data = client._request("POST", client.chat_url, payload, timeout=client.timeout, retries=0)
