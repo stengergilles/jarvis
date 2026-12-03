@@ -27,8 +27,9 @@
       "subject_type": "city",
       "object_type": "integer",
       "predicate_aliases": [
+        "metro population",
         "metropolitan population",
-        "metro population"
+        "population of the urban area"
       ],
       "value_type": "integer",
       "unit": "people",
@@ -145,7 +146,8 @@
       "object_type": "number",
       "predicate_aliases": [
         "population density",
-        "residents per"
+        "residents per",
+        "residents per square kilometre"
       ],
       "value_type": "number",
       "unit": "residents per square kilometre",
@@ -178,14 +180,16 @@
       "subject_type": "city",
       "object_type": "integer",
       "predicate_aliases": [
-        "municipalities",
-        "comprising"
+        "comprising",
+        "comprising municipalities",
+        "has municipalities",
+        "municipalities"
       ],
       "value_type": "integer",
       "unit": "municipalities",
       "aliases": [
-        "municipalities_count",
-        "has_municipalities_count"
+        "has_municipalities_count",
+        "municipalities_count"
       ],
       "language": "en",
       "status": "canonical",
@@ -237,15 +241,18 @@
       "subject_type": "city",
       "object_type": "text",
       "predicate_aliases": [
+        "derived from",
         "etymology",
+        "etymology of",
         "name derives",
-        "derived from"
+        "name derives from",
+        "origin of the name"
       ],
       "value_type": "text",
       "unit": null,
       "aliases": [
-        "has_etymology",
-        "etymological_origin"
+        "etymological_origin",
+        "has_etymology"
       ],
       "language": "en",
       "status": "canonical",
@@ -287,6 +294,322 @@
       "language": "en",
       "status": "canonical",
       "first_seen": "core"
+    },
+    {
+      "name": "metropolitan_area_rank_in_eu",
+      "description": "The rank of Paris's metropolitan area population within the European Union.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "largest metropolitan area in the EU",
+        "ranked as the largest metropolitan area in the EU"
+      ],
+      "value_type": "integer",
+      "unit": "rank",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "population_change_rate",
+      "description": "The percentage change in population over a specified period.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "population change",
+        "population decline",
+        "de-densification"
+      ],
+      "value_type": "number",
+      "unit": "percent",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "population_density_excluding_parks",
+      "description": "The population density of Paris excluding parks and green spaces.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "population density excluding parks",
+        "density without parks"
+      ],
+      "value_type": "number",
+      "unit": "residents per hectare",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "municipalities_in_eu_rank",
+      "description": "The rank of Paris as the largest municipality in the European Union by area.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "largest municipality in the EU",
+        "ranked as the largest municipality in the EU"
+      ],
+      "value_type": "integer",
+      "unit": "rank",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "economic_sector_distribution",
+      "description": "The percentage distribution of enterprises by economic sector in Paris.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "economic sector distribution",
+        "enterprise sector breakdown",
+        "percentage of enterprises in"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "sustainable_transport_mode_share",
+      "description": "The percentage share of trips made by each sustainable transport mode in Paris.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "sustainable transport mode share",
+        "percentage of trips by mode",
+        "transportation mode distribution"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "historical_architectural_preservation",
+      "description": "Whether Paris has historically preserved its architecture despite wars or catastrophes.",
+      "subject_type": "city",
+      "object_type": "boolean",
+      "predicate_aliases": [
+        "historically preserved architecture",
+        "rarely destroyed by catastrophe or war",
+        "architecture preserved"
+      ],
+      "value_type": "boolean",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "major_sports_clubs",
+      "description": "The major sports clubs based in Paris.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "major sports clubs",
+        "home to",
+        "famous sports clubs"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "historical_urban_landmarks",
+      "description": "The historically significant islands and landforms that form the core of Paris.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "core islands of Paris",
+        "core urban landmarks",
+        "historical landmarks",
+        "historical urban landmarks",
+        "original islands"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "major_geographical_features",
+      "description": "The prominent geographical features of Paris, including hills and riverbends.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "major geographical features",
+        "prominent hills",
+        "geographical landmarks"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "transport_hub_capabilities",
+      "description": "The types of transport infrastructure Paris serves as a hub for.",
+      "subject_type": "city",
+      "object_type": "list",
+      "predicate_aliases": [
+        "transport hub capabilities",
+        "major transport hub",
+        "serves as a hub for"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "sustainable_transport_awards",
+      "description": "The number of times Paris has received the Sustainable Transport Award.",
+      "subject_type": "city",
+      "object_type": "integer",
+      "predicate_aliases": [
+        "Sustainable Transport Award",
+        "awarded sustainable transport",
+        "received the award"
+      ],
+      "value_type": "integer",
+      "unit": "awards",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "official_regional_name",
+      "description": "The official name of the Brussels administrative region as per Belgian law.",
+      "subject_type": "region",
+      "object_type": "text",
+      "predicate_aliases": [
+        "officially named",
+        "known officially as"
+      ],
+      "value_type": "text",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "geographical_enclave_status",
+      "description": "Whether the Brussels-Capital Region is geographically an enclave within another region.",
+      "subject_type": "region",
+      "object_type": "boolean",
+      "predicate_aliases": [
+        "forms an enclave within",
+        "geographically enclaved by"
+      ],
+      "value_type": "boolean",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "average_elevation",
+      "description": "The average elevation of the Brussels-Capital Region above sea level.",
+      "subject_type": "region",
+      "object_type": "number",
+      "predicate_aliases": [
+        "average elevation",
+        "elevation of"
+      ],
+      "value_type": "number",
+      "unit": "m",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "major_river",
+      "description": "The primary river flowing through the Brussels-Capital Region.",
+      "subject_type": "region",
+      "object_type": "river",
+      "predicate_aliases": [
+        "flows through",
+        "river in",
+        "located on the river"
+      ],
+      "value_type": "entity",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "international_organisations_hosted",
+      "description": "The number of major international organisations headquartered in Brussels.",
+      "subject_type": "region",
+      "object_type": "list",
+      "predicate_aliases": [
+        "hosts international organisations",
+        "home to international organisations"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "linguistic_communities",
+      "description": "The linguistic communities (French and Flemish) governing Brussels.",
+      "subject_type": "region",
+      "object_type": "list",
+      "predicate_aliases": [
+        "governed by linguistic communities",
+        "linguistic communities in"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "eu_institutions_hosted",
+      "description": "The major European Union institutions headquartered in Brussels.",
+      "subject_type": "region",
+      "object_type": "list",
+      "predicate_aliases": [
+        "hosts EU institutions",
+        "home to EU institutions"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
     }
   ]
 }

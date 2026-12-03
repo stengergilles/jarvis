@@ -6,9 +6,9 @@
   "language": "en",
   "revid": 1389201706,
   "source_file": "factbase/documents/paris/source/article.txt",
-  "fact_count": 5,
-  "used_relation_count": 3,
-  "schema_relation_count": 14,
-  "contract_count": 3,
+  "fact_count": 11,
+  "used_relation_count": 9,
+  "schema_relation_count": 27,
+  "contract_count": 9,
   "source_url": "https://en.wikipedia.org/wiki/Paris"
 }

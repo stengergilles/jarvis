@@ -6,9 +6,9 @@
   "language": "en",
   "revid": 1389182151,
   "source_file": "factbase/documents/brussels/source/article.txt",
-  "fact_count": 7,
-  "used_relation_count": 6,
-  "schema_relation_count": 11,
-  "contract_count": 6,
+  "fact_count": 15,
+  "used_relation_count": 7,
+  "schema_relation_count": 34,
+  "contract_count": 7,
   "source_url": "https://en.wikipedia.org/wiki/Brussels"
 }

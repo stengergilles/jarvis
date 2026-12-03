@@ -4,35 +4,7 @@
   "language": "en",
   "contracts": [
     {
-      "relation": "has_etymology",
-      "question_types": [
-        "what",
-        "which",
-        "yes_no"
-      ],
-      "default_scope": null,
-      "temporal_policy": "all",
-      "ambiguity_policy": "scalar",
-      "conflict_policy": "show_all_sources",
-      "max_items": 2,
-      "multi_valued": false
-    },
-    {
-      "relation": "has_geographical_position",
-      "question_types": [
-        "what",
-        "which",
-        "yes_no"
-      ],
-      "default_scope": null,
-      "temporal_policy": "all",
-      "ambiguity_policy": "scalar",
-      "conflict_policy": "show_all_sources",
-      "max_items": 2,
-      "multi_valued": false
-    },
-    {
-      "relation": "has_municipalities_count",
+      "relation": "area",
       "question_types": [
         "how_many"
       ],
@@ -44,7 +16,47 @@
       "multi_valued": false
     },
     {
-      "relation": "has_population",
+      "relation": "capital_of",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "list_with_qualifiers",
+      "conflict_policy": "show_all_sources",
+      "max_items": 4,
+      "multi_valued": false
+    },
+    {
+      "relation": "elevation",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "etymology",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "municipalities",
       "question_types": [
         "how_many"
       ],
@@ -52,11 +64,11 @@
       "temporal_policy": "all",
       "ambiguity_policy": "list_with_qualifiers",
       "conflict_policy": "show_all_sources",
-      "max_items": 2,
+      "max_items": 4,
       "multi_valued": false
     },
     {
-      "relation": "has_urban_area_extent",
+      "relation": "official_name",
       "question_types": [
         "what",
         "which",
@@ -70,15 +82,13 @@
       "multi_valued": false
     },
     {
-      "relation": "hosts_eu_institutions",
+      "relation": "population",
       "question_types": [
-        "what",
-        "which",
-        "yes_no"
+        "how_many"
       ],
       "default_scope": null,
       "temporal_policy": "all",
-      "ambiguity_policy": "scalar",
+      "ambiguity_policy": "list_with_qualifiers",
       "conflict_policy": "show_all_sources",
       "max_items": 2,
       "multi_valued": false

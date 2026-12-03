@@ -4,7 +4,7 @@
   "runtime": "llama.cpp b12110 official CUDA 12.8 prebuilt",
   "backend": "Kaggle T4 x2 (one T4 used)",
   "kernel": "https://www.kaggle.com/code/gillesstenger/jarvis-poc-ministral",
-  "kernel_version": 3,
+  "kernel_version": 4,
   "subjects": [
     "Paris",
     "Brussels"
@@ -13,22 +13,23 @@
   "context": 8192,
   "temperature": 0.0,
   "reasoning_effort": "none",
+  "schema_registry": "shared canonical registry, 34 entries after run",
   "llm_extraction": {
     "paris": {
-      "facts": 5,
-      "relations": 14,
-      "contracts": 3
+      "facts": 11,
+      "relations": 27,
+      "contracts": 9
     },
     "brussels": {
-      "facts": 7,
-      "relations": 11,
-      "contracts": 6
+      "facts": 15,
+      "relations": 34,
+      "contracts": 7
     }
   },
   "verification": {
-    "passed": 2,
-    "failed": 9,
+    "passed": 6,
+    "failed": 5,
     "cases": 11
   },
-  "notes": "Raw LLM extraction only. No deterministic backfill."
+  "notes": "Raw LLM extraction only, shared relation registry. No deterministic backfill."
 }

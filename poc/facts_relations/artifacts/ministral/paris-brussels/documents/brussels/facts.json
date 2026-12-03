@@ -5,14 +5,14 @@
   "facts": [
     {
       "subject": "Brussels",
-      "relation": "has_municipalities_count",
-      "value": "19 municipalities",
+      "relation": "official_name",
+      "value": "Brussels-Capital Region",
       "unit": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "comprising",
-        "object_span": "19 municipalities"
+        "predicate_span": "officially the Brussels-Capital Region",
+        "object_span": "Brussels-Capital Region"
       },
       "source": {
         "section_id": "Introduction",
@@ -41,23 +41,21 @@
     },
     {
       "subject": "Brussels",
-      "relation": "hosts_eu_institutions",
-      "value": [
-        "administrative-legislative",
-        "executive-political",
-        "legislative branches"
-      ],
-      "unit": null,
-      "qualifiers": {},
+      "relation": "municipalities",
+      "value": "19",
+      "unit": "municipalities",
+      "qualifiers": {
+        "type": "municipalities"
+      },
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "home to numerous international organisations",
-        "object_span": "principal EU institutions, including its administrative-legislative, executive-political, and legislative branches"
+        "predicate_span": "comprising 19 municipalities",
+        "object_span": "19"
       },
       "source": {
         "section_id": "Introduction",
         "section": "Introduction",
-        "quote": "Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches.",
+        "quote": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "brussels-llm"
@@ -68,27 +66,29 @@
         "section_id": "s001",
         "section": "Introduction",
         "paragraph_id": "s001-p001",
-        "sentence_id": "s001-p001-s005",
-        "sentence": "Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants.",
-        "previous_sentence": "Brussels grew from a small rural settlement on the river Senne to become an important city-region in Europe.",
+        "sentence_id": "s001-p001-s001",
+        "sentence": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium.",
+        "previous_sentence": null,
         "paragraph": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium. The Brussels-Capital Region is located in the central portion of the country. It is a part of both the French Community of Belgium and the Flemish Community, and is separate from the Flemish Region (Flanders), within which it forms an enclave, and the Walloon Region (Wallonia), located less than 4 km (2.5 mi) south.\nBrussels grew from a small rural settlement on the river Senne to become an important city-region in Europe. Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches. Because of this, its name is sometimes used metonymically to describe the EU and its institutions. The secretariat of the Benelux and the headquarters of NATO are also located in Brussels.\nBrussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income. The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million. Its five times larger metropolitan area has over 2.5 million people, which makes it the largest in Belgium. It is also part of a large diamond-shaped conurbation, extending towards the cities of Ghent, Antwerp and Leuven, as well as the province of Walloon Brabant, in total home to over 5 million people. As Belgium's economic capital and a top financial centre in Western Europe with Euronext Brussels, Brussels is classified as an Alpha global city. It is also a national and international hub for rail, road and air traffic, and is sometimes considered, together with Belgium, as Europe's geographic, economic and cultural crossroads. The Brussels Metro is the only rapid transit system in Belgium. In addition, both its airport and railway stations are the busiest in the country.\nHistorically Dutch-speaking, Brussels saw a language shift to French from the late 19th century. Since its creation in 1989, the Brussels-Capital Region has been officially bilingual in French and Dutch, although French is the majority language and lingua franca. Brussels is also increasingly becoming multilingual. English is spoken widely and many migrants and expatriates speak other languages as well. The Region is governed by the Dilliès government, a broad bilingual coalition of seven parties.\nBrussels is known for its cuisine and gastronomic offer (including its local waffle, its chocolate, French fries and numerous types of beers), as well as its historical and architectural landmarks; some of them are registered as UNESCO World Heritage Sites. Principal attractions include its historic Grand-Place/Grote Markt (main square), Manneken Pis, the Atomium, and cultural institutions such as La Monnaie/De Munt and the Museums of Art and History. Due to its long tradition of Belgian comics, Brussels is also hailed as a capital of the comic strip."
       },
-      "subject_source": "unknown",
-      "antecedent_quote": "Brussels grew from a small rural settlement on the river Senne to become an important city-region in Europe.",
+      "subject_source": "explicit",
+      "antecedent_quote": null,
       "id": "brussels:f002",
       "local_id": "f002",
       "document_id": "brussels"
     },
     {
       "subject": "Brussels",
-      "relation": "has_urban_area_extent",
-      "value": "162 km2",
-      "unit": "km2",
-      "qualifiers": {},
+      "relation": "population",
+      "value": "over 1.2 million",
+      "unit": "people",
+      "qualifiers": {
+        "unit": "people"
+      },
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "covers",
-        "object_span": "162 km2"
+        "predicate_span": "has a population of over 1.2 million",
+        "object_span": "over 1.2 million"
       },
       "source": {
         "section_id": "Introduction",
@@ -117,14 +117,16 @@
     },
     {
       "subject": "Brussels",
-      "relation": "has_population",
-      "value": "over 1.2 million",
-      "unit": null,
-      "qualifiers": {},
+      "relation": "area",
+      "value": "162",
+      "unit": "km2",
+      "qualifiers": {
+        "unit": "km²"
+      },
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "has a population of",
-        "object_span": "over 1.2 million"
+        "predicate_span": "covers 162 km2",
+        "object_span": "162"
       },
       "source": {
         "section_id": "Introduction",
@@ -153,19 +155,21 @@
     },
     {
       "subject": "Brussels",
-      "relation": "has_geographical_position",
-      "value": "the Brussels-Capital Region",
+      "relation": "etymology",
+      "value": "the Old Dutch Bruocsella, Broekzele or Broeksel",
       "unit": null,
-      "qualifiers": {},
+      "qualifiers": {
+        "meaning": "'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'"
+      },
       "claim": {
-        "subject_span": "Brussels-Capital Region",
-        "predicate_span": "located in",
-        "object_span": "the Brussels-Capital Region"
+        "subject_span": "Brussels",
+        "predicate_span": "derives from",
+        "object_span": "the Old Dutch Bruocsella, Broekzele or Broeksel"
       },
       "source": {
-        "section_id": "Municipalities",
-        "section": "Municipalities",
-        "quote": "In 1831, Belgium was divided into 2,739 municipalities, including the 19 currently located in the Brussels-Capital Region.",
+        "section_id": "Toponymy",
+        "section": "Toponymy",
+        "quote": "The most common theory of the origin of the name Brussels is that it derives from the Old Dutch Bruocsella, Broekzele or Broeksel, meaning 'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "brussels-llm"
@@ -173,13 +177,13 @@
       "status": "validated",
       "context": {
         "document": "Brussels",
-        "section_id": "s006",
-        "section": "Municipalities",
-        "paragraph_id": "s006-p001",
-        "sentence_id": "s006-p001-s003",
-        "sentence": "In 1831, Belgium was divided into 2,739 municipalities, including the 19 currently located in the Brussels-Capital Region.",
-        "previous_sentence": "Municipal administration is also conducted by a mayor, a council, and an executive.",
-        "paragraph": "The 19 municipalities (French: communes, Dutch: gemeenten) of the Brussels-Capital Region are political subdivisions with individual responsibilities for the handling of local level duties, such as law enforcement and the upkeep of schools and roads within its borders. Municipal administration is also conducted by a mayor, a council, and an executive.\nIn 1831, Belgium was divided into 2,739 municipalities, including the 19 currently located in the Brussels-Capital Region. Unlike most of the municipalities in Belgium, the ones now located in the Brussels-Capital Region were not merged with others during mergers occurring in 1964, 1970, and 1975. However, a few neighbouring municipalities have been merged into the City of Brussels, including Laeken, Haren and Neder-Over-Heembeek in 1921. These comprise the northern bulge in the municipality. To the south-east is a strip of land along the Avenue Louise/Louizalaan that, in addition to the Bois de la Cambre/Ter Kamerenbos, was annexed from Ixelles in 1864. The Université libre de Bruxelles (ULB)'s Solbosch/Solbos campus is also located in part in the City of Brussels, partially accounting for the bulge at its south-eastern end.\nThe largest municipality in area and population is the City of Brussels, covering 33.09 km2 (12.8 sq mi) and with 198,314 inhabitants; the least populous is Koekelberg with 22,648 inhabitants. The smallest in area is Saint-Josse-ten-Noode, which is only 1.16 km2 (0.4 sq mi), but still has the highest population density in the region, with 23,486/km2 (60,830/sq mi). Watermael-Boitsfort has the lowest population density in the region, with 1,953/km2 (5,060/sq mi).\nThe division of the highly urbanised region into 19 municipalities is somewhat controversial, as most people consider it to be one city. Some politicians mock the \"19 baronies\" and advocate merging the municipalities under one city council and one mayor. This would reduce the number of politicians needed to govern Brussels, and centralise decision-making power, thus lowering the overall running costs. The current municipalities could be transformed into districts with limited responsibilities, similar to the current structure of Antwerp, or to structures of other capitals like the boroughs in London or arrondissements in Paris, to keep politics close to the citizen.\nIn the 2010s, Molenbeek-Saint-Jean gained international attention as the base for Islamist terrorists who carried out attacks in both Paris and Brussels."
+        "section_id": "s002",
+        "section": "Toponymy",
+        "paragraph_id": "s002-p001",
+        "sentence_id": "s002-p001-s001",
+        "sentence": "=== Etymology === The most common theory of the origin of the name Brussels is that it derives from the Old Dutch Bruocsella, Broekzele or Broeksel, meaning 'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'.",
+        "previous_sentence": null,
+        "paragraph": "=== Etymology ===\nThe most common theory of the origin of the name Brussels is that it derives from the Old Dutch Bruocsella, Broekzele or Broeksel, meaning 'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'. Saint Vindicianus, the Bishop of Cambrai, made the first recorded reference to the place Brosella in 695, when it was still a hamlet. The names of all the municipalities in the Brussels-Capital Region are also of Dutch origin, except for Evere, which is possibly Celtic or Old Frankish."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
@@ -189,19 +193,235 @@
     },
     {
       "subject": "Brussels",
-      "relation": "has_population",
-      "value": "around 1.2 million",
+      "relation": "capital_of",
+      "value": "Burgundian Netherlands",
       "unit": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "has a population of",
-        "object_span": "around 1.2 million"
+        "predicate_span": "Princely Capital of the prosperous Burgundian Netherlands",
+        "object_span": "Burgundian Netherlands"
+      },
+      "source": {
+        "section_id": "History",
+        "section": "History",
+        "quote": "Brussels flourished as the Princely Capital of the prosperous Burgundian Netherlands, also known as the Seventeen Provinces.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s003",
+        "section": "History",
+        "paragraph_id": "s003-p005",
+        "sentence_id": "s003-p005-s004",
+        "sentence": "Brabant was integrated into this composite state, and Brussels flourished as the Princely Capital of the prosperous Burgundian Netherlands, also known as the Seventeen Provinces.",
+        "previous_sentence": "Through the marriage of his daughter Mary of Burgundy (who was born in Brussels) to Holy Roman Emperor Maximilian I, the Low Countries fell under Habsburg sovereignty.",
+        "paragraph": "In the 14th century, the marriage between heiress Margaret III, Countess of Flanders, and Philip the Bold, Duke of Burgundy, produced a new Duke of Brabant of the House of Valois, namely Anthony, their son. In 1477, the Burgundian duke Charles the Bold perished in the Battle of Nancy. Through the marriage of his daughter Mary of Burgundy (who was born in Brussels) to Holy Roman Emperor Maximilian I, the Low Countries fell under Habsburg sovereignty. Brabant was integrated into this composite state, and Brussels flourished as the Princely Capital of the prosperous Burgundian Netherlands, also known as the Seventeen Provinces. After the death of Mary in 1482, her son Philip the Handsome succeeded as Duke of Burgundy and Brabant.\nPhilip died in 1506, and he was succeeded by his son Charles V who then also became King of Spain (crowned in the Cathedral of St. Michael and St. Gudula) and even Holy Roman Emperor at the death of his grandfather Maximilian I in 1519. Charles was now the ruler of a Habsburg Empire \"on which the sun never sets\" with Brussels serving as one of his main capitals. It was in the Coudenberg Palace that Charles V was declared of age in 1515, and it was there in 1555 that he abdicated all of his possessions and passed the Habsburg Netherlands to King Philip II of Spain. This palace, famous all over Europe, had greatly expanded since it had first become the seat of the Dukes of Brabant, but it was destroyed by fire in 1731."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f006",
+      "local_id": "f006",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "elevation",
+      "value": "57 m (187 ft)",
+      "unit": "m",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "average elevation",
+        "object_span": "57 m (187 ft)"
+      },
+      "source": {
+        "section_id": "Geography",
+        "section": "Geography",
+        "quote": "Its average elevation is 57 m (187 ft) above sea level, varying from a low point in the valley of the almost completely covered Senne, which cuts the Brussels-Capital Region from east to west, up to high points in the Sonian Forest, on its southeastern side.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s004",
+        "section": "Geography",
+        "paragraph_id": "s004-p002",
+        "sentence_id": "s004-p002-s003",
+        "sentence": "Its average elevation is 57 m (187 ft) above sea level, varying from a low point in the valley of the almost completely covered Senne, which cuts the Brussels-Capital Region from east to west, up to high points in the Sonian Forest, on its southeastern side.",
+        "previous_sentence": "It is located in the heartland of the Brabantian Plateau, about 45 km (28 mi) south of Antwerp (Flanders), and 50 km (31 mi) north of Charleroi (Wallonia).",
+        "paragraph": "Brussels lies in the north-central part of Belgium, about 110 km (68 mi) from the Belgian coast and about 180 km (110 mi) from the country's southern tip. It is located in the heartland of the Brabantian Plateau, about 45 km (28 mi) south of Antwerp (Flanders), and 50 km (31 mi) north of Charleroi (Wallonia). Its average elevation is 57 m (187 ft) above sea level, varying from a low point in the valley of the almost completely covered Senne, which cuts the Brussels-Capital Region from east to west, up to high points in the Sonian Forest, on its southeastern side. In addition to the Senne, tributary streams such as the Maelbeek and the Woluwe, to the east of the region, account for significant elevation differences. Brussels' central boulevards are 15 m (49 ft) above sea level. Contrary to popular belief, the highest point (at 127.5 m (418 ft)) is not near the Place de l'Altitude Cent/Hoogte Honderdplein in Forest, but at the Drève des Deux Montages/Tweebergendreef in the Sonian Forest."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f007",
+      "local_id": "f007",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "capital_of",
+      "value": "Belgium",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "capital",
+        "object_span": "Belgium"
+      },
+      "source": {
+        "section_id": "As a capital",
+        "section": "As a capital",
+        "quote": "Despite its name, the Brussels-Capital Region is not the capital of Belgium. Article 194 of the Belgian Constitution establishes that the capital is the City of Brussels, the municipality in the region that forms the city's core.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s005",
+        "section": "As a capital",
+        "paragraph_id": "s005-p001",
+        "sentence_id": "s005-p001-s001",
+        "sentence": "Despite its name, the Brussels-Capital Region is not the capital of Belgium.",
+        "previous_sentence": null,
+        "paragraph": "Despite its name, the Brussels-Capital Region is not the capital of Belgium. Article 194 of the Belgian Constitution establishes that the capital is the City of Brussels, the municipality in the region that forms the city's core.\nThe City of Brussels is home to many national institutions. The Royal Palace of Brussels, where the King of the Belgians exercises his prerogatives as head of state, is situated alongside Brussels Park. On the opposite side of the park is the Palace of the Nation, the seat of the Belgian Federal Parliament. The office of the Prime Minister of Belgium, colloquially called Law Street 16 (French: 16, rue de la Loi, Dutch: Wetstraat 16), is located adjacent to this building. It is also where the Council of Ministers holds its meetings. The Court of Cassation, Belgium's supreme court, has its seat in the Palace of Justice. Other important institutions in the City of Brussels are the Constitutional Court, the Council of State, the Court of Audit, the Royal Belgian Mint and the National Bank of Belgium.\nThe City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community. The Flemish Parliament and Flemish Government have their seats in Brussels, and so do the Parliament of the French Community and the Government of the French Community."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f008",
+      "local_id": "f008",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "capital_of",
+      "value": "French Community of Belgium",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "capital",
+        "object_span": "French Community of Belgium"
+      },
+      "source": {
+        "section_id": "As a capital",
+        "section": "As a capital",
+        "quote": "The City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s005",
+        "section": "As a capital",
+        "paragraph_id": "s005-p001",
+        "sentence_id": "s005-p001-s010",
+        "sentence": "The City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community.",
+        "previous_sentence": "Other important institutions in the City of Brussels are the Constitutional Court, the Council of State, the Court of Audit, the Royal Belgian Mint and the National Bank of Belgium.",
+        "paragraph": "Despite its name, the Brussels-Capital Region is not the capital of Belgium. Article 194 of the Belgian Constitution establishes that the capital is the City of Brussels, the municipality in the region that forms the city's core.\nThe City of Brussels is home to many national institutions. The Royal Palace of Brussels, where the King of the Belgians exercises his prerogatives as head of state, is situated alongside Brussels Park. On the opposite side of the park is the Palace of the Nation, the seat of the Belgian Federal Parliament. The office of the Prime Minister of Belgium, colloquially called Law Street 16 (French: 16, rue de la Loi, Dutch: Wetstraat 16), is located adjacent to this building. It is also where the Council of Ministers holds its meetings. The Court of Cassation, Belgium's supreme court, has its seat in the Palace of Justice. Other important institutions in the City of Brussels are the Constitutional Court, the Council of State, the Court of Audit, the Royal Belgian Mint and the National Bank of Belgium.\nThe City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community. The Flemish Parliament and Flemish Government have their seats in Brussels, and so do the Parliament of the French Community and the Government of the French Community."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f009",
+      "local_id": "f009",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "capital_of",
+      "value": "Flemish Community",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "capital",
+        "object_span": "Flemish Community"
+      },
+      "source": {
+        "section_id": "As a capital",
+        "section": "As a capital",
+        "quote": "The City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s005",
+        "section": "As a capital",
+        "paragraph_id": "s005-p001",
+        "sentence_id": "s005-p001-s010",
+        "sentence": "The City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community.",
+        "previous_sentence": "Other important institutions in the City of Brussels are the Constitutional Court, the Council of State, the Court of Audit, the Royal Belgian Mint and the National Bank of Belgium.",
+        "paragraph": "Despite its name, the Brussels-Capital Region is not the capital of Belgium. Article 194 of the Belgian Constitution establishes that the capital is the City of Brussels, the municipality in the region that forms the city's core.\nThe City of Brussels is home to many national institutions. The Royal Palace of Brussels, where the King of the Belgians exercises his prerogatives as head of state, is situated alongside Brussels Park. On the opposite side of the park is the Palace of the Nation, the seat of the Belgian Federal Parliament. The office of the Prime Minister of Belgium, colloquially called Law Street 16 (French: 16, rue de la Loi, Dutch: Wetstraat 16), is located adjacent to this building. It is also where the Council of Ministers holds its meetings. The Court of Cassation, Belgium's supreme court, has its seat in the Palace of Justice. Other important institutions in the City of Brussels are the Constitutional Court, the Council of State, the Court of Audit, the Royal Belgian Mint and the National Bank of Belgium.\nThe City of Brussels is also the capital of both the French Community of Belgium and the Flemish Community. The Flemish Parliament and Flemish Government have their seats in Brussels, and so do the Parliament of the French Community and the Government of the French Community."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f010",
+      "local_id": "f010",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "municipalities",
+      "value": "19",
+      "unit": "municipalities",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "19 municipalities",
+        "object_span": "19"
+      },
+      "source": {
+        "section_id": "Brussels-Capital Region",
+        "section": "Brussels-Capital Region",
+        "quote": "Before the creation of the Brussels-Capital Region, regional competences in the 19 municipalities were performed by the Brussels Agglomeration.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s007",
+        "section": "Brussels-Capital Region",
+        "paragraph_id": "s007-p005",
+        "sentence_id": "s007-p005-s001",
+        "sentence": "=== Agglomeration === Before the creation of the Brussels-Capital Region, regional competences in the 19 municipalities were performed by the Brussels Agglomeration.",
+        "previous_sentence": null,
+        "paragraph": "=== Agglomeration ===\nBefore the creation of the Brussels-Capital Region, regional competences in the 19 municipalities were performed by the Brussels Agglomeration. The Brussels Agglomeration was an administrative division established in 1971. This decentralised administrative public body also assumed jurisdiction over areas that, elsewhere in Belgium, were exercised by municipalities or provinces.\nThe Brussels Agglomeration had a separate legislative council, but the by-laws it enacted did not have legislative status. The only election of the council took place on 21 November 1971. The working of the council was subject to many difficulties caused by the linguistic and socio-economic tensions between the two communities.\nAfter the creation of the Brussels-Capital Region, the Brussels Agglomeration was never formally abolished, although it no longer has a purpose."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f011",
+      "local_id": "f011",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "population",
+      "value": "1.2 million",
+      "unit": "people",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "has a population of around",
+        "object_span": "1.2 million"
       },
       "source": {
         "section_id": "Demographics",
         "section": "Demographics",
-        "quote": "The Brussels-Capital Region has a population of around 1.2 million and has witnessed, in recent years, a remarkable increase in its population.",
+        "quote": "The Brussels-Capital Region has a population of around 1.2 million",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "brussels-llm"
@@ -219,25 +439,27 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f006",
-      "local_id": "f006",
+      "id": "brussels:f012",
+      "local_id": "f012",
       "document_id": "brussels"
     },
     {
       "subject": "Brussels",
-      "relation": "has_etymology",
-      "value": "Brussels sprout",
-      "unit": null,
-      "qualifiers": {},
+      "relation": "municipalities",
+      "value": "30%",
+      "unit": "municipalities",
+      "qualifiers": {
+        "scope": "first ring"
+      },
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "named after",
-        "object_span": "Brussels sprout"
+        "predicate_span": "30% of the municipalities in the first ring",
+        "object_span": "30%"
       },
       "source": {
-        "section_id": "Cuisine",
-        "section": "Cuisine",
-        "quote": "The Brussels sprout, which has long been popular in Brussels, and may have originated there, is also named after the city.",
+        "section_id": "Parks and green spaces",
+        "section": "Parks and green spaces",
+        "quote": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "brussels-llm"
@@ -245,18 +467,92 @@
       "status": "validated",
       "context": {
         "document": "Brussels",
-        "section_id": "s014",
-        "section": "Cuisine",
-        "paragraph_id": "s014-p001",
-        "sentence_id": "s014-p001-s002",
-        "sentence": "The Brussels sprout, which has long been popular in Brussels, and may have originated there, is also named after the city.",
-        "previous_sentence": "Brussels is well known for its local waffle, its chocolate, French fries and numerous types of beers.",
-        "paragraph": "Brussels is well known for its local waffle, its chocolate, French fries and numerous types of beers. The Brussels sprout, which has long been popular in Brussels, and may have originated there, is also named after the city.\nOwing to Brussels' cosmopolitan population, almost every national cuisine in the world can be found there. The gastronomic offer includes approximately 1,800 restaurants (including three 2-starred and ten 1-starred Michelin restaurants), and a number of bars. Alongside the traditional restaurants, there are many cafés, bistros and the usual range of international fast food chains. The cafés are similar to bars, and offer beer and light dishes; coffee houses are called salons de thé (literally \"tea salons\"). Also widespread are brasseries, which usually offer a variety of beers and typical national dishes.\nBelgian cuisine is known among connoisseurs as one of the best in Europe. It is characterised by the combination of French cuisine with the more hearty Flemish fare. Notable specialities include Brussels waffles (gaufres) and mussels (usually as moules-frites, served with fries). The city is a stronghold of chocolate and praline manufacturers with renowned companies like Côte d'Or, Neuhaus, Leonidas and Godiva. Pralines were first introduced in 1912 by Jean Neuhaus II, a Belgian chocolatier of Swiss origin, in the Royal Saint-Hubert Galleries. Numerous friteries are spread throughout the city, and in tourist areas, fresh hot waffles are also sold on the street.\nAs well as other Belgian beers, the spontaneously fermented lambic style, brewed in and around Brussels, is widely available there and in the nearby Senne valley where the wild yeasts that ferment it have their origin. Kriek, a cherry lambic, is available in almost every bar or restaurant in Brussels.\nBrussels is known as the birthplace of the Belgian endive. The technique for growing blanched endives was accidentally discovered in the 1850s at the Botanical Garden of Brussels in Saint-Josse-ten-Noode."
+        "section_id": "s022",
+        "section": "Parks and green spaces",
+        "paragraph_id": "s022-p001",
+        "sentence_id": "s022-p001-s002",
+        "sentence": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
+        "previous_sentence": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces.",
+        "paragraph": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces. Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.\nMany parks and gardens, both public and privately owned, are scattered throughout the city. In addition to this, the Sonian Forest is located in its southern part and stretches out over the three Belgian regions. As of 2017, it has been inscribed as a UNESCO World Heritage Site, the only Belgian component to the multinational inscription 'Primeval Beech Forests of the Carpathians and Other Regions of Europe'."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f007",
-      "local_id": "f007",
+      "id": "brussels:f013",
+      "local_id": "f013",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "municipalities",
+      "value": "71%",
+      "unit": "municipalities",
+      "qualifiers": {
+        "scope": "second ring"
+      },
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "71% of the municipalities in the second ring",
+        "object_span": "71%"
+      },
+      "source": {
+        "section_id": "Parks and green spaces",
+        "section": "Parks and green spaces",
+        "quote": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s022",
+        "section": "Parks and green spaces",
+        "paragraph_id": "s022-p001",
+        "sentence_id": "s022-p001-s002",
+        "sentence": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
+        "previous_sentence": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces.",
+        "paragraph": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces. Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.\nMany parks and gardens, both public and privately owned, are scattered throughout the city. In addition to this, the Sonian Forest is located in its southern part and stretches out over the three Belgian regions. As of 2017, it has been inscribed as a UNESCO World Heritage Site, the only Belgian component to the multinational inscription 'Primeval Beech Forests of the Carpathians and Other Regions of Europe'."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f014",
+      "local_id": "f014",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "municipalities",
+      "value": "several",
+      "unit": "municipalities",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "municipalities within the Brussels-Capital Region",
+        "object_span": "several"
+      },
+      "source": {
+        "section_id": "Partner cities and regions",
+        "section": "Partner cities and regions",
+        "quote": "Several of the municipalities within the Brussels-Capital Region have symbolic twin city agreements with municipalities elsewhere, but the Brussels Region itself has none.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s023",
+        "section": "Partner cities and regions",
+        "paragraph_id": "s023-p001",
+        "sentence_id": "s023-p001-s001",
+        "sentence": "Several of the municipalities within the Brussels-Capital Region have symbolic twin city agreements with municipalities elsewhere, but the Brussels Region itself has none.",
+        "previous_sentence": null,
+        "paragraph": "Several of the municipalities within the Brussels-Capital Region have symbolic twin city agreements with municipalities elsewhere, but the Brussels Region itself has none. Besides cooperation with many other cities and regions through such institutions as the Assembly of European Regions and the European Forum for Urban Security, Brussels has direct bilateral cooperation or development agreements with the following cities and regions:"
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f015",
+      "local_id": "f015",
       "document_id": "brussels"
     }
   ]

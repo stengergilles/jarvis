@@ -79,19 +79,22 @@ lancer le POC complet.
 ## Résultat de référence — Paris + Bruxelles
 
 ```text
-run      : jarvis-poc-ministral, version 3
+run      : jarvis-poc-ministral, version 4
 statut   : COMPLETE
 serveur  : llama.cpp b12110 prebuilt CUDA 12.8
 sections : jusqu'à 50 par article
-Paris    : 5 faits, 14 relations, 3 contrats
-Bruxelles: 7 faits, 11 relations, 6 contrats
-questions: 2/11 PASS
+registre : 34 relations canoniques/découvertes
+Paris    : 11 faits, 27 relations, 9 contrats
+Bruxelles: 15 faits, 34 relations, 7 contrats
+questions: 6/11 PASS
 ```
 
-L'extraction LLM seule rate plusieurs mesures explicites et les schémas
-divergent entre Paris et Bruxelles. Aucun backfill n'est utilisé : les
-échecs doivent être corrigés dans l'extraction, pas par une réécriture
-manuelle des faits.
+Le registre de relations est chargé avant chaque sujet et enrichi après
+découverte. Les schémas Paris/Bruxelles sont ainsi alignés sur les mêmes
+noms canoniques, ce qui a fait passer la vérification de 2/11 à 6/11.
+Les échecs restants sont des problèmes de rappel du modèle, pas de
+divergence de schéma ; ils seront traités par des passes ciblées et des
+retries, avec le même modèle.
 
 Artefacts versionnés :
 

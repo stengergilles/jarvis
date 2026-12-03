@@ -1,32 +1,52 @@
 # Ministral — base combinée Paris + Bruxelles
 
-Run Kaggle complet, version 3, **sans backfill**.
+Run Kaggle version 4, **sans backfill**.
 
 ```text
 modèle     Ministral-3-8B-Instruct-2512-Q5_K_M
 runtime    llama.cpp b12110, prebuilt CUDA 12.8
 contexte   8192
 sections   jusqu'à 50 par article
-Paris      5 faits, 14 relations, 3 contrats
-Bruxelles  7 faits, 11 relations, 6 contrats
+registre   34 relations canoniques/découvertes
+Paris      11 faits, 27 relations, 9 contrats
+Bruxelles  15 faits, 34 relations, 7 contrats
 ```
 
-## Constat
+## Ce que le registre partagé a corrigé
 
-L'extraction LLM seule est insuffisante pour les questions de base. Les
-mesures explicites (population, superficie), la capitale et le fleuve ne sont
-pas ou mal extraits. La vérification combinée ne passe que 2 cas sur 11.
+Le schéma de Paris est présenté à Bruxelles, et les concepts déjà connus sont
+réutilisés :
 
-Le backfill déterministe a été retiré : la base contient uniquement les
-claims produits par Ministral. Les échecs de vérification doivent être
-traités par une amélioration de l'extraction avec le même modèle, pas par
-une correction manuelle des faits.
+```text
+population
+area
+capital_of
+river
+arrondissements
+nickname
+elevation
+...
+```
 
-## Prochain plan
+Les variantes proposées par le modèle (`city_population`, `has_population`,
+`city_area`, `has_urban_area_extent`, `capital_of_country`,
+`has_legal_capital_status`, etc.) sont résolues vers ces relations canoniques.
+La vérification passe de 2/11 à 6/11 sans ajouter de faits manuellement.
 
-Sans changer de modèle :
+## Échecs restants
 
-1. renforcer le schéma et le prompt d'extraction ;
-2. ajouter des passes ciblées pour les relations manquantes ;
-3. ajouter des retries par section quand la réponse est vide ;
-4. relancer Paris/Bruxelles et refaire les 11 questions.
+```text
+population de Paris       absente
+comparaison populations   Paris manquant
+superficie de Paris       scopes 87/78 extraits, pas 105,4
+fleuve de Paris           absent
+population de Bruxelles   deux valeurs approximatives en conflit
+```
+
+Ces échecs sont des problèmes de rappel et de formulation du modèle, pas de
+divergence de schéma. Le plan continue avec le même modèle :
+
+1. passe ciblée sur les relations manquantes ;
+2. retries par section quand `facts` est vide ;
+3. découpage plus fin des sections longues ;
+4. relance Paris/Bruxelles et vérification.

@@ -4,7 +4,31 @@
   "language": "en",
   "contracts": [
     {
-      "relation": "first_mentioned_as",
+      "relation": "area",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "latest_per_scope",
+      "ambiguity_policy": "list_with_qualifiers",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "arrondissements",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "capital_of",
       "question_types": [
         "what",
         "which",
@@ -12,13 +36,53 @@
       ],
       "default_scope": null,
       "temporal_policy": "all",
-      "ambiguity_policy": "list_with_qualifiers",
+      "ambiguity_policy": "scalar",
       "conflict_policy": "show_all_sources",
       "max_items": 2,
       "multi_valued": false
     },
     {
-      "relation": "historical_roman_name",
+      "relation": "elevation",
+      "question_types": [
+        "how_many"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "etymology",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "international_organisations",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "major_sports_clubs",
       "question_types": [
         "what",
         "which",
@@ -40,7 +104,21 @@
       ],
       "default_scope": null,
       "temporal_policy": "all",
-      "ambiguity_policy": "list_with_qualifiers",
+      "ambiguity_policy": "scalar",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
+      "relation": "sports_club",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "scalar",
       "conflict_policy": "show_all_sources",
       "max_items": 2,
       "multi_valued": false

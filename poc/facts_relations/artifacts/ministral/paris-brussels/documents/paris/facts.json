@@ -5,21 +5,57 @@
   "facts": [
     {
       "subject": "Paris",
-      "relation": "nickname",
-      "value": "City of Light",
+      "relation": "capital_of",
+      "value": "France",
       "unit": null,
-      "qualifiers": {
-        "reason": "leading role in the Age of Enlightenment"
-      },
+      "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "nicknamed",
-        "object_span": "City of Light"
+        "predicate_span": "capital",
+        "object_span": "France"
       },
       "source": {
         "section_id": "Introduction",
         "section": "Introduction",
-        "quote": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.",
+        "quote": "Paris is the capital and largest city of France",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s001",
+        "sentence": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
+        "previous_sentence": null,
+        "paragraph": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023). Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.\nAdministratively, Paris is divided into twenty arrondissements (districts), each with their own cultural identity. Haussmann's renovation of Paris, which created new boulevards, parks, and public works, gave birth to a modern city known as the \"capital of the 19th century\". Paris is a major railway, motorway, and air-transport hub; in 2024 Charles de Gaulle Airport was the EU's busiest airport. Paris has one of the most sustainable transportation systems in the world and is one of only two cities that have received the Sustainable Transport Award twice. Its Art Nouveau-decorated Métro has become a symbol of the city. Paris is known for its museums and architectural landmarks: the Louvre is the largest and most-visited museum in the world; the Musée d'Orsay, Musée Marmottan Monet, and Musée de l'Orangerie are noted for their collections of French Impressionist art, while the Musée National d'Art Moderne, Musée Rodin, and Musée Picasso are noted for their collections of modern and contemporary art. Parts of the city along the Seine have been designated a UNESCO World Heritage Site since 1991.\nThe president of France and both houses of the French Parliament sit in Paris. Paris is home to several United Nations organisations, including UNESCO, as well as other international organisations such as the OECD, the International Bureau of Weights and Measures (in neighbouring Saint-Cloud), the International Energy Agency, the Organisation internationale de la Francophonie, the International Federation for Human Rights, and the Fédération internationale de l'Automobile, along with European bodies such as the European Space Agency, the European Banking Authority, and the European Securities and Markets Authority. The city hosts many sporting events, such as the French Open, and is the home of the association football club Paris Saint-Germain and the multisports club Stade Français. Paris has also hosted the Summer Olympics three times, in 1900, 1924 and 2024."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f001",
+      "local_id": "f001",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "nickname",
+      "value": "the \"City of Light\"",
+      "unit": null,
+      "qualifiers": {
+        "reason": "mainly due to its leading role in the Age of Enlightenment"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "nicknamed",
+        "object_span": "\"City of Light\""
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -37,65 +73,25 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "paris:f001",
-      "local_id": "f001",
-      "document_id": "paris"
-    },
-    {
-      "subject": "Paris",
-      "relation": "first_mentioned_as",
-      "value": "Lutetia Parisiorum ('Lutetia of the Parisii')",
-      "unit": null,
-      "qualifiers": {
-        "time": "mid-1st century BC"
-      },
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "first mentioned",
-        "object_span": "Lutetia Parisiorum ('Lutetia of the Parisii')"
-      },
-      "source": {
-        "section_id": "Etymology",
-        "section": "Etymology",
-        "quote": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii')",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "paris-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Paris",
-        "section_id": "s002",
-        "section": "Etymology",
-        "paragraph_id": "s002-p001",
-        "sentence_id": "s002-p001-s001",
-        "sentence": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265.",
-        "previous_sentence": null,
-        "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
       "id": "paris:f002",
       "local_id": "f002",
       "document_id": "paris"
     },
     {
       "subject": "Paris",
-      "relation": "first_mentioned_as",
-      "value": "Paris",
+      "relation": "etymology",
+      "value": "its early inhabitants, the Parisii",
       "unit": null,
-      "qualifiers": {
-        "time": "1265"
-      },
+      "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "as",
-        "object_span": "Paris"
+        "predicate_span": "derived from",
+        "object_span": "its early inhabitants, the Parisii"
       },
       "source": {
         "section_id": "Etymology",
         "section": "Etymology",
-        "quote": "then as Paris in 1265",
+        "quote": "The name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -106,9 +102,9 @@
         "section_id": "s002",
         "section": "Etymology",
         "paragraph_id": "s002-p001",
-        "sentence_id": "s002-p001-s001",
-        "sentence": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265.",
-        "previous_sentence": null,
+        "sentence_id": "s002-p001-s003",
+        "sentence": "The name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period.",
+        "previous_sentence": "During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').",
         "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
       },
       "subject_source": "explicit",
@@ -119,21 +115,21 @@
     },
     {
       "subject": "Paris",
-      "relation": "nickname",
-      "value": "Parisians",
-      "unit": null,
+      "relation": "area",
+      "value": "about 87 km2 (34 sq mi)",
+      "unit": "km2",
       "qualifiers": {
-        "language": "English"
+        "scope": "excluding the outlying parks of Bois de Boulogne and Bois de Vincennes"
       },
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "as",
-        "object_span": "Parisians"
+        "predicate_span": "covers",
+        "object_span": "about 87 km2 (34 sq mi)"
       },
       "source": {
-        "section_id": "Etymology",
-        "section": "Etymology",
-        "quote": "and as \"Parisians\" in English",
+        "section_id": "Geography",
+        "section": "Geography",
+        "quote": "Excluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -141,35 +137,37 @@
       "status": "validated",
       "context": {
         "document": "Paris",
-        "section_id": "s002",
-        "section": "Etymology",
-        "paragraph_id": "s002-p001",
-        "sentence_id": "s002-p001-s008",
-        "sentence": "Residents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English.",
-        "previous_sentence": "Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.",
-        "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
+        "section_id": "s004",
+        "section": "Geography",
+        "paragraph_id": "s004-p001",
+        "sentence_id": "s004-p001-s006",
+        "sentence": "Excluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique.",
+        "previous_sentence": "Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).",
+        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
       },
-      "subject_source": "explicit_reference",
-      "antecedent_quote": "Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.",
+      "subject_source": "explicit",
+      "antecedent_quote": null,
       "id": "paris:f004",
       "local_id": "f004",
       "document_id": "paris"
     },
     {
       "subject": "Paris",
-      "relation": "historical_roman_name",
-      "value": "Lutetia",
-      "unit": null,
-      "qualifiers": {},
+      "relation": "elevation",
+      "value": "35 m (115 ft)",
+      "unit": "m",
+      "qualifiers": {
+        "scope": "lowest point"
+      },
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "called Lutetia",
-        "object_span": "Lutetia"
+        "predicate_span": "above sea level",
+        "object_span": "35 m (115 ft)"
       },
       "source": {
-        "section_id": "History",
-        "section": "History",
-        "quote": "The Roman town was originally called Lutetia, more fully, Lutetia Parisiorum, \"Lutetia of the Parisii\", modern French Lutèce.",
+        "section_id": "Geography",
+        "section": "Geography",
+        "quote": "Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -177,18 +175,248 @@
       "status": "validated",
       "context": {
         "document": "Paris",
-        "section_id": "s003",
-        "section": "History",
-        "paragraph_id": "s003-p002",
-        "sentence_id": "s003-p002-s005",
-        "sentence": "The Roman town was originally called Lutetia, more fully, Lutetia Parisiorum, \"Lutetia of the Parisii\", modern French Lutèce.",
-        "previous_sentence": "Julius Caesar conquered the Paris Basin for the Roman Republic in 52 BC and began the Roman settlement on Paris's Left Bank.",
-        "paragraph": "The Parisii people inhabited the Paris area from around the middle of the 3rd century BC. One of the area's major north–south trade routes crossed the Seine on the Île de la Cité, which gradually became an important trading centre. The Parisii traded with many river towns, some as far away as the Iberian Peninsula, and minted their own coins.\nJulius Caesar conquered the Paris Basin for the Roman Republic in 52 BC and began the Roman settlement on Paris's Left Bank. The Roman town was originally called Lutetia, more fully, Lutetia Parisiorum, \"Lutetia of the Parisii\", modern French Lutèce. It became a prosperous city with a forum, baths, temples, theatres, and an amphitheatre.\nBy the end of the Western Roman Empire, the town was known as Parisius, a Latin name that later became Paris in French. Christianity was introduced in the middle of the 3rd century AD by Saint Denis, the first Bishop of Paris: according to legend, when he refused to renounce his faith before the Roman occupiers, he was beheaded on the hill which became known as Mons Martyrum (Latin \"Hill of Martyrs\"), later \"Montmartre\", from where he walked headless to the north of the city; the place where he fell and was buried became an important religious shrine, the Basilica of Saint-Denis, and many French kings are buried there."
+        "section_id": "s004",
+        "section": "Geography",
+        "paragraph_id": "s004-p001",
+        "sentence_id": "s004-p001-s004",
+        "sentence": "Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level.",
+        "previous_sentence": "Paris is spread widely on both banks of the river.",
+        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
       },
-      "subject_source": "unknown",
-      "antecedent_quote": "Julius Caesar conquered the Paris Basin for the Roman Republic in 52 BC and began the Roman settlement on Paris's Left Bank.",
+      "subject_source": "explicit",
+      "antecedent_quote": null,
       "id": "paris:f005",
       "local_id": "f005",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "arrondissements",
+      "value": "20",
+      "unit": "districts",
+      "qualifiers": {
+        "scope": "clockwise-spiralling municipal boroughs"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "arrondissements",
+        "object_span": "20"
+      },
+      "source": {
+        "section_id": "Geography",
+        "section": "Geography",
+        "quote": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s004",
+        "section": "Geography",
+        "paragraph_id": "s004-p001",
+        "sentence_id": "s004-p001-s007",
+        "sentence": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
+        "previous_sentence": "Excluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique.",
+        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f006",
+      "local_id": "f006",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "area",
+      "value": "78 km2 (30 sq mi)",
+      "unit": "km2",
+      "qualifiers": {
+        "scope": "from the 1860 annexation",
+        "date": "1860"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "area",
+        "object_span": "78 km2 (30 sq mi)"
+      },
+      "source": {
+        "section_id": "Geography",
+        "section": "Geography",
+        "quote": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s004",
+        "section": "Geography",
+        "paragraph_id": "s004-p001",
+        "sentence_id": "s004-p001-s007",
+        "sentence": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
+        "previous_sentence": "Excluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique.",
+        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f007",
+      "local_id": "f007",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "arrondissements",
+      "value": "20",
+      "unit": "districts",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "20 arrondissements",
+        "object_span": "20"
+      },
+      "source": {
+        "section_id": "Administration",
+        "section": "Administration",
+        "quote": "The voters of each of the city's 20 arrondissements elect members to the Conseil de Paris",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s005",
+        "section": "Administration",
+        "paragraph_id": "s005-p003",
+        "sentence_id": "s005-p003-s002",
+        "sentence": "The voters of each of the city's 20 arrondissements elect members to the Conseil de Paris (Council of Paris), which elects the mayor.",
+        "previous_sentence": "The mayor of Paris is elected indirectly by Paris voters.",
+        "paragraph": "The mayor of Paris is elected indirectly by Paris voters. The voters of each of the city's 20 arrondissements elect members to the Conseil de Paris (Council of Paris), which elects the mayor. The council is composed of 163 members. Each arrondissement is allocated a number of seats proportional to its population, from 10 members for each of the least-populated arrondissements to 34 members for the most populated. The council is elected using closed list proportional representation in a two-round system.\nParty lists winning an absolute majority in the first round – or at least a plurality in the second round – automatically win half the seats of an arrondissement. The remaining half of the seats are distributed proportionally to all lists which win at least 5% of the vote, using the highest averages method. This ensures that the winning party or coalition always wins a majority of the seats, even if they do not win an absolute majority of the vote.\nBefore the 2020 Paris municipal election, each of Paris's 20 arrondissements had its own town hall and a directly elected council (conseil d'arrondissement), which elects an arrondissement mayor. The council of each arrondissement is composed of members of the Conseil de Paris, and members who serve only on the council of the arrondissement. The number of deputy mayors in each arrondissement varies depending on its population. As of 1996, there were 20 arrondissement mayors and 120 deputy mayors. The creation of Paris Centre, a unified administrative division with a single mayor covering the first four arrondissements, took effect with the said 2020 election. The other 16 arrondissements continue to have their own mayors."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f008",
+      "local_id": "f008",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "major_sports_clubs",
+      "value": "the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "major sports clubs are",
+        "object_span": "the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France"
+      },
+      "source": {
+        "section_id": "Sports",
+        "section": "Sports",
+        "quote": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s010",
+        "section": "Sports",
+        "paragraph_id": "s010-p001",
+        "sentence_id": "s010-p001-s001",
+        "sentence": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France.",
+        "previous_sentence": null,
+        "paragraph": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France. The 80,000-seat Stade de France, built for the 1998 FIFA World Cup, is located just north of Paris in the commune of Saint-Denis. It is used for football, rugby union, and track and field athletics. It hosts the France national football team for friendlies and major tournaments qualifiers, the French national rugby team's home matches of the Six Nations Championship, and several important matches of the Stade Français rugby team. The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.\nRugby league is not as popular in Paris as in other areas of France. Despite this, the capital has hosted several major events in the sport's history since the country's first game, an exhibition match between the Australia national team and a British League Select XIII, in December 1933. The Rugby League World Cup was first held in 1954 with the Parc des Princes hosting the opening match and the final in which France finished as runners-up to Great Britain. The newly rebuilt Parc des Princes was later used for a group game of the 1972 Rugby League World Cup. A rugby league department of PSG was created to participate in the Super League. In 2006, Catalans Dragons became the first French side to enter the British rugby league system following PSG's withdrawal."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f009",
+      "local_id": "f009",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "sports_club",
+      "value": "Paris FC and Red Star FC",
+      "unit": null,
+      "qualifiers": {
+        "scope": [
+          "city and closer suburbs"
+        ]
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "football club",
+        "object_span": "Paris FC and Red Star FC"
+      },
+      "source": {
+        "section_id": "Sports",
+        "section": "Sports",
+        "quote": "The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s010",
+        "section": "Sports",
+        "paragraph_id": "s010-p001",
+        "sentence_id": "s010-p001-s005",
+        "sentence": "The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.",
+        "previous_sentence": "It hosts the France national football team for friendlies and major tournaments qualifiers, the French national rugby team's home matches of the Six Nations Championship, and several important matches of the Stade Français rugby team.",
+        "paragraph": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France. The 80,000-seat Stade de France, built for the 1998 FIFA World Cup, is located just north of Paris in the commune of Saint-Denis. It is used for football, rugby union, and track and field athletics. It hosts the France national football team for friendlies and major tournaments qualifiers, the French national rugby team's home matches of the Six Nations Championship, and several important matches of the Stade Français rugby team. The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.\nRugby league is not as popular in Paris as in other areas of France. Despite this, the capital has hosted several major events in the sport's history since the country's first game, an exhibition match between the Australia national team and a British League Select XIII, in December 1933. The Rugby League World Cup was first held in 1954 with the Parc des Princes hosting the opening match and the final in which France finished as runners-up to Great Britain. The newly rebuilt Parc des Princes was later used for a group game of the 1972 Rugby League World Cup. A rugby league department of PSG was created to participate in the Super League. In 2006, Catalans Dragons became the first French side to enter the British rugby league system following PSG's withdrawal."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f010",
+      "local_id": "f010",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "international_organisations",
+      "value": [
+        "European Space Agency",
+        "International Energy Agency",
+        "European Securities and Markets Authority",
+        "European Banking Authority"
+      ],
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "hosts the headquarters of",
+        "object_span": "European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority"
+      },
+      "source": {
+        "section_id": "International relations",
+        "section": "International relations",
+        "quote": "Paris hosts the headquarters of the European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s012",
+        "section": "International relations",
+        "paragraph_id": "s012-p001",
+        "sentence_id": "s012-p001-s003",
+        "sentence": "Paris hosts the headquarters of the European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority.",
+        "previous_sentence": "Paris is also the home of the Organisation for Economic Co-operation and Development (OECD).",
+        "paragraph": "=== International organisations ===\nThe United Nations Educational, Scientific and Cultural Organization (UNESCO) has had its headquarters in Paris since November 1958. Paris is also the home of the Organisation for Economic Co-operation and Development (OECD). Paris hosts the headquarters of the European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f011",
+      "local_id": "f011",
       "document_id": "paris"
     }
   ]
