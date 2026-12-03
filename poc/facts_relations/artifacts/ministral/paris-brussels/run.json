@@ -31,5 +31,5 @@
     "failed": 5,
     "cases": 11
   },
-  "notes": "Raw LLM extraction only, shared relation registry. No deterministic backfill."
+  "notes": "Raw LLM extraction only, shared relation registry."
 }

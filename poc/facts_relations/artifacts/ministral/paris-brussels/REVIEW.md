@@ -1,6 +1,6 @@
 # Ministral — base combinée Paris + Bruxelles
 
-Run Kaggle version 4, **sans backfill**.
+Run Kaggle version 4.
 
 ```text
 modèle     Ministral-3-8B-Instruct-2512-Q5_K_M
