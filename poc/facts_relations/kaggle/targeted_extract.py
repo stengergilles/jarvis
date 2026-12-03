@@ -106,7 +106,8 @@ Respond only with JSON:
     by_title = {section.title.casefold(): section.title for section in document.sections}
     result = []
     for title in selected:
-        canonical = by_title.get(str(title).strip().casefold())
+        cleaned = str(title).strip().strip("[]").strip()
+        canonical = by_title.get(cleaned.casefold())
         if canonical and canonical not in result:
             result.append(canonical)
     return result
