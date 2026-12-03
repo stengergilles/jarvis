@@ -139,8 +139,15 @@ def detect_object(
     )
     if relation is None:
         return None
-    if relation.get("value_type") in {"integer", "number"}:
-        # For measurements the object is the answer, not a filter argument.
+    if relation.get("value_type") in {"integer", "number"} or relation_name in {
+        "river",
+        "population",
+        "area",
+        "nickname",
+        "arrondissements",
+    }:
+        # For measurements and direct properties the value is the answer,
+        # not a filter argument.
         return None
 
     known_values: list[str] = []
@@ -241,7 +248,7 @@ def scope_value(fact: dict[str, Any]) -> str:
 
 
 def is_capital_relation(relation_name: str) -> bool:
-    return relation_name in {"capital_of", "has_capital_status"} or relation_name.endswith("_capital_status")
+    return "capital" in relation_name
 
 
 def format_value(fact: dict[str, Any]) -> str:

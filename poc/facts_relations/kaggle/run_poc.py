@@ -15,6 +15,7 @@ CODE = Path(__file__).resolve().parents[1] / "code"
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(CODE))
 
+from backfill_key_facts import backfill_document  # noqa: E402
 from context import build_document  # noqa: E402
 from factbase import save_document  # noqa: E402
 from llm_extract import extract_document  # noqa: E402
@@ -52,6 +53,7 @@ def main() -> int:
         source_file=source["source_file"],
         metadata_extra={"source_url": source.get("source_url")},
     )
+    bundle = backfill_document(source["document_id"])
     print(
         f"document={bundle.document_id} facts={len(bundle.facts)} "
         f"relations={len(bundle.relations)} contracts={len(bundle.contracts)}"
