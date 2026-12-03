@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -15,8 +16,7 @@ sys.path.insert(0, str(REPO))
 from jarvis.api_llm import OpenAICompatClient  # noqa: E402
 from jarvis.config import Config  # noqa: E402
 
-MODEL = "particle-ai/particle-1:free"
-KEY_FILE = Path("/data/data/com.termux/files/home/.openrouter_key")
+MODEL = os.environ.get("POC_MODEL", "local-model")
 
 
 def strip_accents(value: str) -> str:
@@ -230,15 +230,13 @@ def normalize_facts(raw: Any, text: str, relation_names: set[str]) -> tuple[list
 
 def main() -> int:
     text = load_input()
-    key = KEY_FILE.read_text(encoding="utf-8").strip()
     cfg = Config(
         llm_provider="openai_compatible",
-        llm_base_url="https://openrouter.ai/api/v1",
+        llm_base_url="http://127.0.0.1:8080/v1",
         llm_model=MODEL,
-        llm_api_key=key,
+        llm_api_key=os.environ.get("POC_API_KEY", ""),
         llm_timeout=150,
         memory_enabled=False,
-        remote_llm_enabled=False,
         file_roots=["/tmp"],
         audit_log=str(BASE / "audit.log"),
         history_file=str(BASE / "history"),

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,6 @@ from factbase import BASE, load_bundle
 from jarvis.api_llm import OpenAICompatClient
 from jarvis.config import Config
 
-KEY_FILE = Path("/data/data/com.termux/files/home/.openrouter_key")
 SOURCE = BASE / "factbase" / "documents" / "lyon" / "source" / "article.txt"
 RELATIONS_PATH = BASE / "relations_claim_context_v10.json"
 CONTRACTS_PATH = BASE / "answer_contracts_v10.json"
@@ -27,15 +27,13 @@ SELECTED = [
 
 
 def make_client() -> OpenAICompatClient:
-    key = KEY_FILE.read_text(encoding="utf-8").strip()
     cfg = Config(
         llm_provider="openai_compatible",
-        llm_base_url="https://openrouter.ai/api/v1",
+        llm_base_url="http://127.0.0.1:8080/v1",
         llm_model=MODEL,
-        llm_api_key=key,
+        llm_api_key=os.environ.get("POC_API_KEY", ""),
         llm_timeout=150,
         memory_enabled=False,
-        remote_llm_enabled=False,
         file_roots=["/tmp"],
         audit_log=str(BASE / "lyon-audit.log"),
         history_file=str(BASE / "lyon-history"),

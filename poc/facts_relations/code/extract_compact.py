@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -8,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 BASE = Path(__file__).resolve().parent
-REPO = Path("/data/data/com.termux/files/home/jarvis")
+REPO = Path(os.environ.get("JARVIS_REPO", Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(REPO))
 
 from jarvis.api_llm import OpenAICompatClient  # noqa: E402
@@ -21,8 +22,7 @@ from schema import (  # noqa: E402
     slug,
 )
 
-MODEL = "particle-ai/particle-1:free"
-KEY_FILE = Path("/data/data/com.termux/files/home/.openrouter_key")
+MODEL = os.environ.get("POC_MODEL", "local-model")
 SECTION_ID = "Introduction"
 APPROX_RE = re.compile(
     r"\b(about|around|approximately|estimated|some|nearly|more than|less than)\b",
@@ -115,7 +115,7 @@ TEXT:
 
 def request_json(client: OpenAICompatClient, prompt: str, max_tokens: int) -> dict[str, Any]:
     payload = {
-        "model": MODEL,
+        "model": getattr(client, "model", MODEL),
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens,
         "temperature": 0.0,
@@ -244,15 +244,13 @@ def normalize_facts(
 
 def main() -> int:
     text = (BASE / "input.txt").read_text(encoding="utf-8")
-    key = KEY_FILE.read_text(encoding="utf-8").strip()
     cfg = Config(
         llm_provider="openai_compatible",
-        llm_base_url="https://openrouter.ai/api/v1",
+        llm_base_url=os.environ.get("POC_BASE_URL", "http://127.0.0.1:8080/v1"),
         llm_model=MODEL,
-        llm_api_key=key,
+        llm_api_key=os.environ.get("POC_API_KEY", ""),
         llm_timeout=120,
         memory_enabled=False,
-        remote_llm_enabled=False,
         file_roots=["/tmp"],
         audit_log=str(BASE / "audit.log"),
         history_file=str(BASE / "history"),

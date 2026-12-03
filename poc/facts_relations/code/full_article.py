@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -124,15 +125,13 @@ def main() -> int:
         digest_parts.append(f"## {title}\n{body[:900]}")
     digest = "\n\n".join(digest_parts)
 
-    key = Path("/data/data/com.termux/files/home/.openrouter_key").read_text(encoding="utf-8").strip()
     cfg = Config(
         llm_provider="openai_compatible",
-        llm_base_url="https://openrouter.ai/api/v1",
+        llm_base_url="http://127.0.0.1:8080/v1",
         llm_model=MODEL,
-        llm_api_key=key,
+        llm_api_key=os.environ.get("POC_API_KEY", ""),
         llm_timeout=150,
         memory_enabled=False,
-        remote_llm_enabled=False,
         file_roots=["/tmp"],
         audit_log=str(BASE / "full-audit.log"),
         history_file=str(BASE / "full-history"),

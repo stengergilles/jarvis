@@ -8,3 +8,5 @@ Règles :
 - ne jamais committer de clé ;
 - écrire les résultats dans `/kaggle/working/artifacts/` ;
 - versionner les notebooks, pas les secrets.
+
+Guide complet : `../KAGGLE.md`.

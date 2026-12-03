@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Callable
@@ -14,7 +15,6 @@ from jarvis.config import Config
 from schema import slug
 
 BASE = Path(__file__).resolve().parent
-KEY_FILE = Path("/data/data/com.termux/files/home/.openrouter_key")
 SKIP_SECTIONS = {
     "See also",
     "Notes",
@@ -26,15 +26,17 @@ SKIP_SECTIONS = {
 
 
 def make_client() -> OpenAICompatClient:
-    key = KEY_FILE.read_text(encoding="utf-8").strip()
+    """Client for a Kaggle-local llama-server OpenAI-compatible endpoint."""
+    base_url = os.environ.get("POC_BASE_URL", "http://127.0.0.1:8080/v1")
+    model = os.environ.get("POC_MODEL", "local-model")
+    api_key = os.environ.get("POC_API_KEY", "")
     cfg = Config(
         llm_provider="openai_compatible",
-        llm_base_url="https://openrouter.ai/api/v1",
-        llm_model=MODEL,
-        llm_api_key=key,
-        llm_timeout=150,
+        llm_base_url=base_url,
+        llm_model=model,
+        llm_api_key=api_key,
+        llm_timeout=300,
         memory_enabled=False,
-        remote_llm_enabled=False,
         file_roots=["/tmp"],
         audit_log=str(BASE / "ingest-audit.log"),
         history_file=str(BASE / "ingest-history"),

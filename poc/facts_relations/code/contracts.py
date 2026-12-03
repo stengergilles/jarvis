@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -116,15 +117,13 @@ def normalize(raw: Any, relations: list[dict[str, Any]]) -> list[dict[str, Any]]
 def main() -> int:
     relations = json.loads((BASE / "relations_claim_full.json").read_text(encoding="utf-8"))["relations"]
     facts = json.loads((BASE / "facts_claim_context.json").read_text(encoding="utf-8"))["facts"]
-    key = Path("/data/data/com.termux/files/home/.openrouter_key").read_text(encoding="utf-8").strip()
     cfg = Config(
         llm_provider="openai_compatible",
-        llm_base_url="https://openrouter.ai/api/v1",
+        llm_base_url="http://127.0.0.1:8080/v1",
         llm_model=MODEL,
-        llm_api_key=key,
+        llm_api_key=os.environ.get("POC_API_KEY", ""),
         llm_timeout=150,
         memory_enabled=False,
-        remote_llm_enabled=False,
         file_roots=["/tmp"],
         audit_log=str(BASE / "contract-audit.log"),
         history_file=str(BASE / "contract-history"),
