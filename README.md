@@ -1,32 +1,104 @@
 # Jarvis
 
+[![Build APK](https://github.com/stengergilles/jarvis/actions/workflows/build-apk.yml/badge.svg)](https://github.com/stengergilles/jarvis/actions/workflows/build-apk.yml)
+[![Build TUI](https://github.com/stengergilles/jarvis/actions/workflows/build-tui.yml/badge.svg)](https://github.com/stengergilles/jarvis/actions/workflows/build-tui.yml)
+[![Release](https://img.shields.io/github/v/release/stengergilles/jarvis?label=release)](https://github.com/stengergilles/jarvis/releases/latest)
+
 Agent personnel en Python, avec TUI et APK Android. Le backend LLM est une API
 compatible OpenAI ; l'APK est API-only et ne contient aucun runtime LLM local.
 
-## Backend LLM
-
-Fournisseurs supportés :
+## Release courante
 
 ```text
-OpenRouter
-API compatible OpenAI Chat Completions
+v0.2.75
 ```
 
-La clé API est stockée dans la configuration privée (`0600`), jamais dans le
-dépôt ni dans l'APK.
+Elle contient :
 
-## Installation TUI
+```text
+APK Android arm64
+TUI Linux x86_64
+TUI Linux aarch64 / PRoot
+TUI Termux
+```
+
+## Installation depuis la release
+
+Téléchargement avec GitHub CLI :
+
+```bash
+mkdir -p jarvis-0.2.75
+gh release download v0.2.75 \
+  --repo stengergilles/jarvis \
+  -D jarvis-0.2.75
+cd jarvis-0.2.75
+sha256sum -c SHA256SUMS
+```
+
+Ou depuis la page GitHub :
+
+```text
+https://github.com/stengergilles/jarvis/releases/latest
+```
+
+### APK Android
+
+Télécharger :
+
+```text
+jarvis-0.2.75-arm64-v8a-debug.apk
+```
+
+Vérifier :
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+Installer :
+
+```bash
+termux-open jarvis-0.2.75-arm64-v8a-debug.apk
+```
+
+ou ouvrir le fichier depuis le gestionnaire de fichiers Android.
+L'installation nécessite l'autorisation « installer des applications inconnues »
+pour le gestionnaire de fichiers ou Termux.
+
+### TUI Linux x86_64
 
 ```bash
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -U pip
-python -m pip install -e .
+python -m pip install jarvis_agent-0.2.75-py3-none-manylinux_2_28_x86_64.whl
 jarvis --selftest
 jarvis
 ```
 
-Configuration :
+### TUI Linux aarch64 / PRoot
+
+Dans Ubuntu PRoot aarch64 :
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -U pip
+python -m pip install jarvis_agent-0.2.75-py3-none-linux_aarch64.whl
+jarvis --selftest
+```
+
+### TUI Termux
+
+```bash
+bash install-termux.sh jarvis_agent-0.2.75-py3-none-any.whl
+```
+
+La wheel Jarvis est pure Python. Les dépendances natives (`spacy`, `thinc`,
+`blis`, etc.) doivent être fournies par Termux/TUR ou un wheelhouse Android
+dédié.
+
+## Configuration
 
 ```bash
 jarvis --config /chemin/config.json
@@ -45,66 +117,31 @@ Fichier minimal :
 }
 ```
 
-## APK Android
+La clé API est stockée dans la configuration privée (`0600`), jamais dans le
+dépôt ni dans l'APK.
 
-L'APK est construite par GitHub Actions. Guide complet :
-`docs/GITHUB_CI.md`.
+## CI
 
-Le workflow :
-
-```text
-.github/workflows/build-apk.yml
-```
-
-Il produit :
+Derniers builds validés :
 
 ```text
-jarvis-apk-<version>
+Build APK #47064853351 : success — 24m02s
+Build TUI #47061710299 : success — 1m32s
 ```
 
-L'APK ne contient :
-
-- ni backend LLM local ;
-- ni tunnel SSH ;
-- ni modèle GGUF ;
-- ni runtime `llama.cpp` ;
-- ni clé SSH ou clé API.
-
-## TUI multi-cibles
-
-Workflow :
+Workflows :
 
 ```text
-.github/workflows/build-tui.yml
+.github/workflows/build-apk.yml   → APK
+.github/workflows/build-tui.yml   → wheels TUI x86_64, aarch64, Termux
 ```
 
-Artefacts :
-
-```text
-jarvis-tui-linux-x86_64-<version>
-jarvis-tui-proot-aarch64-<version>
-jarvis-tui-termux-<version>
-```
-
-Les trois artefacts utilisent la même version source. Le paquet Termux est une
-wheel Python générique ; les dépendances natives spaCy doivent venir de
-Termux/TUR ou d'un wheelhouse Android dédié.
-
-## Version
-
-```text
-0.2.75
-```
-
-La cohérence est vérifiée par :
-
-```bash
-python scripts/check-version.py
-```
+Guide complet : `docs/GITHUB_CI.md`.
 
 ## Tests
 
 ```bash
+python scripts/check-version.py
 python -m unittest discover -s tests -q
 ```
 
