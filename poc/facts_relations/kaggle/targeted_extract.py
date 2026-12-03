@@ -77,9 +77,9 @@ DEFINITION = {relation.get("description")}
 OBJECT TYPE = {relation.get("object_type")}
 VALUE TYPE = {relation.get("value_type")}
 
-Choose the sections that could contain an explicit statement for this
-relation. It is allowed to choose zero sections. Do not choose a section
-just because it shares a word with the relation.
+Choose 1 to 3 sections that could contain an explicit statement for this
+relation. Do not choose a section just because it shares a word with the
+relation.
 
 SECTIONS:
 {section_summaries(document)}
@@ -88,11 +88,28 @@ Respond only with JSON:
 {{"sections":["exact section title", "..."]}}
 """
     raw = request_json(client, prompt, 900)
+    print("selector raw:", json.dumps(raw, ensure_ascii=False)[:2000], flush=True)
     selected = raw.get("sections") if isinstance(raw, dict) else None
+    if isinstance(selected, str):
+        selected = [selected]
+    if not isinstance(selected, list) or not selected:
+        # One retry, explicitly requiring a semantic choice rather than an
+        # empty list. This is still an LLM choice, not a keyword filter.
+        retry = prompt + "\nSelect 1 to 3 sections. Do not return an empty list."
+        raw = request_json(client, retry, 900)
+        print("selector retry raw:", json.dumps(raw, ensure_ascii=False)[:2000], flush=True)
+        selected = raw.get("sections") if isinstance(raw, dict) else None
+        if isinstance(selected, str):
+            selected = [selected]
     if not isinstance(selected, list):
         return []
-    titles = {section.title for section in document.sections}
-    return [str(title) for title in selected if str(title) in titles]
+    by_title = {section.title.casefold(): section.title for section in document.sections}
+    result = []
+    for title in selected:
+        canonical = by_title.get(str(title).strip().casefold())
+        if canonical and canonical not in result:
+            result.append(canonical)
+    return result
 
 
 def targeted_prompt(text: str, relation: dict[str, Any], subject: str, section_title: str) -> str:
