@@ -13,6 +13,21 @@ OLALA_LLAMA_COMMIT="${OLALA_LLAMA_COMMIT:-bd20ca9b471fdcb3f03b75f82d3cf575414bc5
 MODEL="$MODEL_DIR/Olala-v1.0-mini-7A1B-bf16.gguf"
 
 mkdir -p "$ROOT" "$MODEL_DIR"
+
+# Kaggle's CUDA 13 image exposes the driver only as libcuda.so.1. CMake's
+# CUDAToolkit package looks for an unversioned libcuda.so to create
+# CUDA::cuda_driver, so provide the standard stub name without replacing the
+# real driver.
+if [ ! -e /usr/local/cuda/lib64/libcuda.so ]; then
+  DRIVER_LIB="$(ldconfig -p 2>/dev/null | awk '$1 == "libcuda.so.1" {print $NF; exit}')"
+  if [ -n "$DRIVER_LIB" ]; then
+    mkdir -p /usr/local/cuda/lib64/stubs
+    ln -sf "$DRIVER_LIB" /usr/local/cuda/lib64/stubs/libcuda.so
+    ln -sf "$DRIVER_LIB" /usr/local/cuda/lib64/libcuda.so
+  fi
+fi
+export CMAKE_LIBRARY_PATH="/usr/local/cuda/lib64/stubs:/usr/local/cuda/lib64:${CMAKE_LIBRARY_PATH:-}"
+
 if [ ! -d "$REPO/.git" ]; then
   git clone -b olala-master https://github.com/OVHai-LLM/llama.cpp.git "$REPO"
 fi
