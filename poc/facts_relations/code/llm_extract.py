@@ -226,7 +226,7 @@ def extract_document(
     for section in sections:
         text = section_text(section)[:3500]
         raw = facts_caller(facts_prompt(text, relations, subject, section.title), 2200)
-        for item in raw.get("facts") if isinstance(raw, dict) else []:
+        for item in ((raw.get("facts") or []) if isinstance(raw, dict) else []):
             if not isinstance(item, dict):
                 continue
             claim, errors = validate_claim(
