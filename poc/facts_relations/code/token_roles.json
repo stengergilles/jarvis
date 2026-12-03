@@ -1,0 +1,40 @@
+{
+  "description": "Generic token classes used to normalize relation names. These are linguistic/semantic classes, not suffix or prefix lists.",
+  "function": [
+    "of",
+    "and",
+    "or",
+    "in",
+    "for",
+    "by",
+    "with",
+    "to",
+    "from",
+    "on",
+    "the",
+    "a",
+    "an",
+    "per"
+  ],
+  "shape": [
+    "list",
+    "array",
+    "set",
+    "collection",
+    "sequence"
+  ],
+  "measure": [
+    "count",
+    "number",
+    "total",
+    "amount",
+    "quantity",
+    "sum"
+  ],
+  "group": [
+    "group",
+    "grouping",
+    "collection",
+    "set"
+  ]
+}

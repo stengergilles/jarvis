@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "predicates": {
+    "call": {
+      "kind": "action",
+      "roles": {
+        "patient": {
+          "type": "person|phone",
+          "required": true
+        }
+      }
+    },
+    "inform": {
+      "kind": "content",
+      "roles": {
+        "recipient": {
+          "type": "person",
+          "required": false
+        },
+        "content": {
+          "type": "clause|text",
+          "required": true
+        }
+      }
+    },
+    "send_sms": {
+      "kind": "action",
+      "roles": {
+        "recipient": {
+          "type": "person",
+          "required": true
+        },
+        "content": {
+          "type": "clause|text",
+          "required": true
+        }
+      }
+    },
+    "read": {
+      "kind": "action",
+      "roles": {
+        "path": {
+          "type": "path",
+          "required": true
+        }
+      }
+    },
+    "write": {
+      "kind": "action",
+      "roles": {
+        "path": {
+          "type": "path",
+          "required": true
+        },
+        "content": {
+          "type": "text|clause|previous_result",
+          "required": true
+        }
+      }
+    },
+    "answer": {
+      "kind": "answer",
+      "roles": {
+        "content": {
+          "type": "text|clause",
+          "required": true
+        }
+      }
+    },
+    "capital": {
+      "kind": "answer",
+      "roles": {
+        "country": {
+          "type": "country",
+          "required": true
+        }
+      }
+    }
+  }
+}

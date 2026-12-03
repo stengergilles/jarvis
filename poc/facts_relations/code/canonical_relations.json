@@ -1,0 +1,74 @@
+{
+  "version": 3,
+  "language": "en",
+  "description": "Canonical machine relation names. Aliases are English. The active POC is English-only.",
+  "relations": [
+    {
+      "name": "population",
+      "value_type": "integer",
+      "unit": "inhabitants",
+      "description": "Number of inhabitants of an entity.",
+      "aliases": [
+        "population",
+        "inhabitants",
+        "number of inhabitants",
+        "metropolitan population",
+        "metro population"
+      ]
+    },
+    {
+      "name": "area",
+      "value_type": "number",
+      "unit": "km²",
+      "description": "Area of an entity.",
+      "aliases": ["area", "surface", "extent"]
+    },
+    {
+      "name": "country",
+      "value_type": "entity",
+      "description": "Country in which an entity is located.",
+      "aliases": ["country", "nation"]
+    },
+    {
+      "name": "region",
+      "value_type": "entity",
+      "description": "Administrative region of an entity.",
+      "aliases": ["region", "administrative region"]
+    },
+    {
+      "name": "arrondissements_count",
+      "value_type": "integer",
+      "description": "Number of arrondissements of a city.",
+      "aliases": ["arrondissements", "number of arrondissements"]
+    },
+    {
+      "name": "foreign_tourists_annual",
+      "value_type": "integer",
+      "unit": "tourists",
+      "description": "Annual number of foreign tourists.",
+      "aliases": [
+        "foreign tourists",
+        "annual foreign tourists",
+        "international tourist arrivals"
+      ]
+    },
+    {
+      "name": "unesco_sites",
+      "value_type": "list",
+      "description": "Sites inscribed on the UNESCO World Heritage list.",
+      "aliases": ["unesco sites", "world heritage sites"]
+    },
+    {
+      "name": "capital_of",
+      "value_type": "entity",
+      "description": "Entity whose capital the subject is.",
+      "aliases": ["capital of", "capital"]
+    }
+  ],
+  "relation_rewrites": {
+    "metropolitan_population": {
+      "relation": "population",
+      "qualifiers": {"scope": "metropolitan"}
+    }
+  }
+}

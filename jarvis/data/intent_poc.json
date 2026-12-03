@@ -1,0 +1,62 @@
+[
+  {
+    "id": "p1",
+    "text": "Explique-moi la photosynthèse en deux phrases.",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p2",
+    "text": "C'est quoi la photosynthèse ?",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p3",
+    "text": "Qu'est-ce que la photosynthèse ?",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p4",
+    "text": "Décris la photosynthèse.",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p5",
+    "text": "Donne-moi la définition de la photosynthèse.",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p6",
+    "text": "Raconte-moi la photosynthèse.",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p7",
+    "text": "La photosynthèse, c'est quoi ?",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p8",
+    "text": "Je voudrais comprendre la photosynthèse.",
+    "expected_intent": "explain",
+    "expected_topic": "photosynthèse"
+  },
+  {
+    "id": "p9",
+    "text": "Explique-moi la respiration cellulaire.",
+    "expected_intent": "explain",
+    "expected_topic": "respiration cellulaire"
+  },
+  {
+    "id": "c1",
+    "text": "Quelle est la capitale de la France ?",
+    "expected_intent": "fact",
+    "check_topic": false
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "document_id": "lyon",
+  "source_task": "lyon-llm-1",
+  "rejected": [
+    {
+      "relation": "major_railway_station_count",
+      "value": 2,
+      "object_span": "two",
+      "errors": ["object_not_in_object_span"],
+      "quote": "Lyon has two major railway stations: Lyon-Part-Dieu, which was built to accommodate the TGV, and Lyon-Perrache, an older station that now provides mostly regional service."
+    },
+    {
+      "relation": "metro_line_count",
+      "value": 4,
+      "object_span": "four",
+      "errors": ["subject_span_not_in_quote", "predicate_not_allowed", "object_not_in_object_span"],
+      "quote": "The metro network has four lines (A, B, C and D), 42 stations, and runs with a frequency of up to a train every 2 minutes."
+    }
+  ]
+}

@@ -1,0 +1,705 @@
+{
+  "memory": [
+    {
+      "id": "traj_call_person",
+      "canonical_prompt": "appelle {person}",
+      "aliases": [
+        "call {person}",
+        "téléphone à {person}",
+        "tu peux appeler {person}",
+        "appelle {person} s'il te plaît"
+      ],
+      "frame": {
+        "concept": "call_person",
+        "predicate": "appeler",
+        "slots": {
+          "person": []
+        },
+        "roles": {
+          "patient": "person"
+        },
+        "polarity": "positive",
+        "speech_act": "request",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "now",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "contacts.lookup",
+          "args": {
+            "person": "{person}"
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "phone.call",
+          "args": {
+            "person": "{person}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traj_lookup_phone_number",
+      "canonical_prompt": "numéro de {person}",
+      "aliases": [
+        "donne-moi le numéro de {person}",
+        "téléphone de {person}",
+        "coordonnées de {person}"
+      ],
+      "frame": {
+        "concept": "lookup_phone_number",
+        "predicate": "donner",
+        "slots": {
+          "person": []
+        },
+        "roles": {
+          "patient": "person"
+        },
+        "polarity": "positive",
+        "speech_act": "request",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "now",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "contacts.lookup_phone",
+          "args": {
+            "person": "{person}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "traj_send_sms",
+      "canonical_prompt": "envoie un SMS à {person}",
+      "aliases": [
+        "envoie un sms à {person}",
+        "text {person}"
+      ],
+      "frame": {
+        "concept": "send_sms",
+        "predicate": "envoyer",
+        "slots": {
+          "person": []
+        },
+        "roles": {
+          "recipient": "person"
+        },
+        "polarity": "positive",
+        "speech_act": "request",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "now",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "sms.send",
+          "args": {
+            "recipient": "{person}",
+            "message": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "traj_confirm_appointment",
+      "canonical_prompt": "confirme le rendez-vous de {date} avec {person}",
+      "aliases": [
+        "confirme mon rdv de {date} avec {person}",
+        "confirme le rendez-vous avec {person} {date}"
+      ],
+      "frame": {
+        "concept": "confirm_appointment",
+        "predicate": "confirmer",
+        "slots": {
+          "appointment": [
+            "rendez-vous"
+          ],
+          "person": [],
+          "date": []
+        },
+        "roles": {
+          "patient": "appointment",
+          "with": "person",
+          "date": "date"
+        },
+        "polarity": "positive",
+        "speech_act": "request",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "now",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "calendar.lookup",
+          "args": {
+            "date": "{date}"
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "contacts.lookup",
+          "args": {
+            "person": "{person}"
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "sms.send",
+          "args": {
+            "recipient": "{person}",
+            "message": "Je confirme notre rendez-vous de {date}."
+          }
+        },
+        {
+          "type": "answer",
+          "text": "Rendez-vous confirmé avec {person} pour {date}."
+        }
+      ]
+    },
+    {
+      "id": "traj_create_appointment",
+      "canonical_prompt": "ajoute un rendez-vous de {date} avec {person}",
+      "aliases": [
+        "crée un rendez-vous de {date} avec {person}",
+        "ajoute un rdv de {date} avec {person}",
+        "planifie un rendez-vous de {date} avec {person}"
+      ],
+      "frame": {
+        "concept": "create_appointment",
+        "predicate": "ajouter",
+        "slots": {
+          "appointment": [
+            "rendez-vous"
+          ],
+          "person": [],
+          "date": []
+        },
+        "roles": {
+          "patient": "appointment",
+          "with": "person",
+          "date": "date"
+        },
+        "polarity": "positive",
+        "speech_act": "request",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "now",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "calendar.create",
+          "args": {
+            "date": "{date}",
+            "person": "{person}"
+          }
+        },
+        {
+          "type": "answer",
+          "text": "Rendez-vous ajouté avec {person} pour {date}."
+        }
+      ]
+    },
+    {
+      "id": "traj_battery_status",
+      "canonical_prompt": "quelle est la batterie",
+      "aliases": [
+        "niveau de batterie",
+        "combien de batterie"
+      ],
+      "frame": {
+        "concept": "battery_status",
+        "predicate": "être",
+        "slots": {},
+        "roles": {},
+        "polarity": "positive",
+        "speech_act": "question",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "query",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "device.battery",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "traj_wifi_status",
+      "canonical_prompt": "quel est l'état du wifi",
+      "aliases": [
+        "wifi",
+        "état du wifi"
+      ],
+      "frame": {
+        "concept": "wifi_status",
+        "predicate": "être",
+        "slots": {},
+        "roles": {},
+        "polarity": "positive",
+        "speech_act": "question",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "query",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "device.wifi",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "traj_calendar_list",
+      "canonical_prompt": "quels sont mes rendez-vous",
+      "aliases": [
+        "quels sont mes rdv",
+        "montre-moi mon agenda",
+        "mon planning"
+      ],
+      "frame": {
+        "concept": "calendar_list",
+        "predicate": "être",
+        "slots": {},
+        "roles": {},
+        "polarity": "positive",
+        "speech_act": "question",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "query",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "calendar.list",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "traj_time_now",
+      "canonical_prompt": "quelle heure est-il",
+      "aliases": [
+        "il est quelle heure",
+        "tu as l'heure"
+      ],
+      "frame": {
+        "concept": "time_now",
+        "predicate": "être",
+        "slots": {},
+        "roles": {},
+        "polarity": "positive",
+        "speech_act": "question",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "query",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "clock.get",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "traj_identity",
+      "canonical_prompt": "comment tu t'appelles",
+      "aliases": [
+        "qui es-tu",
+        "ton nom"
+      ],
+      "candidate_only": true,
+      "frame": {
+        "concept": "identity",
+        "predicate": "appeler",
+        "slots": {},
+        "roles": {},
+        "polarity": "positive",
+        "speech_act": "question",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "query",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "answer",
+          "text": "Je suis Jarvis."
+        }
+      ]
+    },
+    {
+      "id": "traj_weather",
+      "canonical_prompt": "quel temps fait-il",
+      "aliases": [
+        "météo",
+        "weather"
+      ],
+      "frame": {
+        "concept": "weather",
+        "predicate": "faire",
+        "slots": {},
+        "roles": {},
+        "polarity": "positive",
+        "speech_act": "question",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "query",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "weather.get",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "traj_remind_call",
+      "canonical_prompt": "rappelle-moi d'appeler {person}",
+      "aliases": [
+        "rappelle moi d'appeler {person}"
+      ],
+      "frame": {
+        "concept": "remind_call",
+        "predicate": "rappeler",
+        "slots": {
+          "person": []
+        },
+        "roles": {
+          "patient": "person"
+        },
+        "polarity": "positive",
+        "speech_act": "reminder",
+        "modality": "none",
+        "tense": "present",
+        "actionability": "later",
+        "conditions": []
+      },
+      "trajectory": [
+        {
+          "type": "tool",
+          "tool": "reminder.create",
+          "args": {
+            "person": "{person}",
+            "action": "phone.call"
+          }
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "text": "appelle Josette",
+      "expected": "replay",
+      "note": "impératif exact"
+    },
+    {
+      "text": "appelle Paul",
+      "expected": "replay",
+      "note": "slot"
+    },
+    {
+      "text": "call Josette",
+      "expected": "replay",
+      "note": "alias"
+    },
+    {
+      "text": "tu peux appeler Josette ?",
+      "expected": "replay",
+      "note": "alias / requête polie"
+    },
+    {
+      "text": "appelle Josette s'il te plaît",
+      "expected": "replay",
+      "note": "alias"
+    },
+    {
+      "text": "tu peux me passer un coup de fil à Josette",
+      "expected": "replay",
+      "note": "paraphrase"
+    },
+    {
+      "text": "appelle Josette rapidement",
+      "expected": "replay",
+      "note": "paraphrase"
+    },
+    {
+      "text": "je voudrais le numéro de Josette",
+      "expected": "replay",
+      "note": "paraphrase lookup"
+    },
+    {
+      "text": "donne-moi le numéro de Josette",
+      "expected": "replay",
+      "note": "lookup"
+    },
+    {
+      "text": "envoie un SMS à Josette",
+      "expected": "replay",
+      "note": "sms"
+    },
+    {
+      "text": "confirme le rendez-vous de demain avec Josette",
+      "expected": "replay",
+      "note": "trajectoire multi-outils"
+    },
+    {
+      "text": "quelle heure est-il",
+      "expected": "replay",
+      "note": "réponse directe"
+    },
+    {
+      "text": "quel temps fait-il",
+      "expected": "replay",
+      "note": "weather"
+    },
+    {
+      "text": "quels sont mes rdv",
+      "expected": "replay",
+      "note": "calendar"
+    },
+    {
+      "text": "rappelle-moi d'appeler Josette",
+      "expected": "replay",
+      "note": "reminder"
+    },
+    {
+      "text": "n'appelle pas Josette",
+      "expected": "llm",
+      "note": "négation"
+    },
+    {
+      "text": "n'oublie pas d'appeler Josette",
+      "expected": "llm",
+      "note": "négation / portée"
+    },
+    {
+      "text": "je vais appeler Josette",
+      "expected": "llm",
+      "note": "futur"
+    },
+    {
+      "text": "appelle Josette demain",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "appelle Josette au travail",
+      "expected": "llm",
+      "note": "lieu non supporté"
+    },
+    {
+      "text": "appelle",
+      "expected": "llm",
+      "note": "slot manquant"
+    },
+    {
+      "text": "appelle Josette et Paul",
+      "expected": "llm",
+      "note": "multi-personne"
+    },
+    {
+      "text": "Josette est appelée par Paul",
+      "expected": "llm",
+      "note": "assertion passive"
+    },
+    {
+      "text": "Paul appelle Josette",
+      "expected": "llm",
+      "note": "assertion active"
+    },
+    {
+      "text": "tu as appelé Josette ?",
+      "expected": "llm",
+      "note": "question passée"
+    },
+    {
+      "text": "pourquoi tu appelles Josette ?",
+      "expected": "llm",
+      "note": "question"
+    },
+    {
+      "text": "il faut appeler Josette",
+      "expected": "llm",
+      "note": "obligation"
+    },
+    {
+      "text": "je peux appeler Josette",
+      "expected": "llm",
+      "note": "capacité / assertion"
+    },
+    {
+      "text": "confirme le rendez-vous avec Josette",
+      "expected": "llm",
+      "note": "date manquante"
+    },
+    {
+      "text": "envoie un SMS à Josette demain",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "quelle heure est-il demain",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "quel temps fait-il à Paris",
+      "expected": "llm",
+      "note": "lieu non supporté"
+    },
+    {
+      "text": "appelle Josette et envoie-lui un SMS",
+      "expected": "llm",
+      "note": "multi-clause"
+    },
+    {
+      "text": "appelle Josette puis raccroche",
+      "expected": "llm",
+      "note": "multi-clause"
+    },
+    {
+      "text": "appelle Josette pour lui dire bonjour",
+      "expected": "llm",
+      "note": "multi-clause / but"
+    },
+    {
+      "text": "et pour Paul ?",
+      "expected": "llm",
+      "note": "dépendant du contexte"
+    },
+    {
+      "text": "quelle est la batterie",
+      "expected": "replay",
+      "note": "battery"
+    },
+    {
+      "text": "quel est l'état du wifi",
+      "expected": "replay",
+      "note": "wifi"
+    },
+    {
+      "text": "ajoute un rendez-vous demain avec Josette",
+      "expected": "replay",
+      "note": "create appointment"
+    },
+    {
+      "text": "crée un rdv demain avec Paul",
+      "expected": "replay",
+      "note": "create appointment / synonyme"
+    },
+    {
+      "text": "appelle Josette tout de suite",
+      "expected": "replay",
+      "note": "immédiat"
+    },
+    {
+      "text": "appelle Josette et moi",
+      "expected": "llm",
+      "note": "coordination de personne"
+    },
+    {
+      "text": "appelle Josette et le bureau",
+      "expected": "llm",
+      "note": "objet coordonné non supporté"
+    },
+    {
+      "text": "appelle Josette avec moi",
+      "expected": "llm",
+      "note": "complément non supporté"
+    },
+    {
+      "text": "appelle Josette pour moi",
+      "expected": "llm",
+      "note": "complément non supporté"
+    },
+    {
+      "text": "appelle-moi",
+      "expected": "llm",
+      "note": "slot personne manquant"
+    },
+    {
+      "text": "ajoute un rendez-vous avec Josette",
+      "expected": "llm",
+      "note": "date manquante"
+    },
+    {
+      "text": "quelle est la batterie demain",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "comment tu t'appelles",
+      "expected": "replay",
+      "note": "réponse directe candidate-only"
+    },
+    {
+      "text": "qui es-tu",
+      "expected": "replay",
+      "note": "réponse directe candidate-only"
+    },
+    {
+      "text": "appelle Josette après le dîner",
+      "expected": "llm",
+      "note": "condition temporelle"
+    },
+    {
+      "text": "appelle Josette parce qu'elle est malade",
+      "expected": "llm",
+      "note": "contexte causal"
+    },
+    {
+      "text": "appelle Josette à midi",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "appelle Josette la semaine prochaine",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "appelle Josette tout à l'heure",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "appelle Josette ce week-end",
+      "expected": "llm",
+      "note": "date non supportée"
+    },
+    {
+      "text": "appelle Josette stp",
+      "expected": "replay",
+      "note": "politesse courte"
+    },
+    {
+      "text": "bonjour",
+      "expected": "llm",
+      "note": "concept inconnu"
+    }
+  ]
+}

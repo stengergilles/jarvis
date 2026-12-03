@@ -1,0 +1,33 @@
+{
+  "task_id": "administration-1",
+  "status": "candidate_only",
+  "candidates": [
+    {
+      "relation": "number_of_arrondissements",
+      "subject_type": "city",
+      "predicate_aliases": ["20 arrondissements", "number of arrondissements", "arrondissements"],
+      "object_type": "count",
+      "value_type": "integer",
+      "decision": "likely_accept_after_validation",
+      "reason": "The quote asserts that Paris has 20 arrondissements; divided_into is too specific."
+    },
+    {
+      "relation": "council_membership",
+      "subject_type": "council",
+      "predicate_aliases": ["composed of members of", "members of"],
+      "object_type": "organization",
+      "value_type": "entity",
+      "decision": "external_subject",
+      "reason": "The subject is the arrondissement council, not Paris."
+    },
+    {
+      "relation": "includes_city",
+      "subject_type": "metropolitan_area",
+      "predicate_aliases": ["includes the City of Paris"],
+      "object_type": "city",
+      "value_type": "entity",
+      "decision": "reverse_relation",
+      "reason": "The Métropole includes Paris; this is not Paris located_in_region. It should not be forced onto Paris."
+    }
+  ]
+}

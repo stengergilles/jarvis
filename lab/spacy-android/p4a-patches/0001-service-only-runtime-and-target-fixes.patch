@@ -1,0 +1,40 @@
+diff --git a/pythonforandroid/bootstraps/service_only/build/src/main/java/org/kivy/android/PythonActivity.java b/pythonforandroid/bootstraps/service_only/build/src/main/java/org/kivy/android/PythonActivity.java
+--- a/pythonforandroid/bootstraps/service_only/build/src/main/java/org/kivy/android/PythonActivity.java
++++ b/pythonforandroid/bootstraps/service_only/build/src/main/java/org/kivy/android/PythonActivity.java
+@@ -68,6 +68,7 @@
+     @Override
+     protected void onCreate(Bundle savedInstanceState) {
+         Log.v(TAG, "My oncreate running");
++        mActivity = this;
+         resourceManager = new ResourceManager(this);
+ 
+         Log.v(TAG, "Ready to unpack");
+diff --git a/pythonforandroid/bootstraps/common/build/build.py b/pythonforandroid/bootstraps/common/build/build.py
+index e2aacc7..c0ef36c 100644
+--- a/pythonforandroid/bootstraps/common/build/build.py
++++ b/pythonforandroid/bootstraps/common/build/build.py
+@@ -1055,6 +1055,11 @@ def parse_args_and_make_package(args=None):
+ 
+     args.permissions = parse_permissions(args.permissions)
+ 
++    if not hasattr(args, "orientation"):
++        args.orientation = []
++    if not hasattr(args, "manifest_orientation"):
++        args.manifest_orientation = None
++
+     args.manifest_orientation = get_manifest_orientation(
+         args.orientation, args.manifest_orientation
+     )
+diff --git a/pythonforandroid/recipe.py b/pythonforandroid/recipe.py
+index 55db2bc..c3d5c4a 100644
+--- a/pythonforandroid/recipe.py
++++ b/pythonforandroid/recipe.py
+@@ -1022,7 +1022,7 @@ class PythonRecipe(Recipe):
+ 
+         hpenv = env.copy()
+         with current_directory(self.get_build_dir(arch.arch)):
+-            shprint(self._host_recipe.pip, 'install', '.',
++            shprint(self._host_recipe.pip, 'install', '.', '--no-deps',
+                     '--compile', '--target',
+                     self.ctx.get_python_install_dir(arch.arch),
+                     _env=hpenv, *self.setup_extra_args

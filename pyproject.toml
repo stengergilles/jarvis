@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-agent"
+version = "0.2.75"
+description = "Agent Jarvis avec interface TUI et GUI, backend LLM configurable"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "certifi>=2024.2.2",
+    "ddgs==9.11.4",
+    "spacy==3.8.13",
+    "fr-core-news-md==3.8.0",
+]
+
+[project.optional-dependencies]
+gui = ["kivy>=2.3,<3"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+jarvis = "jarvis.cli:main"
+jarvis-ui = "jarvis.ui_launcher:main"
+jarvis-gui = "jarvis.gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["jarvis*"]
+
+[tool.setuptools.package-data]
+jarvis = ["data/*.json", "data/*.pub"]

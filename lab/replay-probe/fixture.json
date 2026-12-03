@@ -1,0 +1,87 @@
+{
+  "memory": [
+    {
+      "id": "phone.call",
+      "kind": "tool_trajectory",
+      "canonical": "appelle {person}",
+      "aliases": [
+        "appelle {person}",
+        "call {person}",
+        "téléphone à {person}",
+        "tu peux appeler {person}",
+        "appelle {person} s'il te plaît"
+      ],
+      "slots": ["person"],
+      "tool": "phone.call",
+      "risk": "confirm"
+    },
+    {
+      "id": "contacts.lookup_phone",
+      "kind": "tool_trajectory",
+      "canonical": "numéro de {person}",
+      "aliases": [
+        "numéro de {person}",
+        "donne-moi le numéro de {person}",
+        "téléphone de {person}",
+        "coordonnées de {person}",
+        "what is {person}'s number"
+      ],
+      "slots": ["person"],
+      "tool": "contacts.lookup_phone",
+      "risk": "read"
+    },
+    {
+      "id": "sms.send",
+      "kind": "tool_trajectory",
+      "canonical": "envoie un SMS à {person}",
+      "aliases": [
+        "envoie un SMS à {person}",
+        "envoie un sms à {person}",
+        "text {person}"
+      ],
+      "slots": ["person"],
+      "tool": "sms.send",
+      "risk": "confirm"
+    },
+    {
+      "id": "weather.get",
+      "kind": "tool_trajectory",
+      "canonical": "quel temps fait-il",
+      "aliases": [
+        "quel temps fait-il",
+        "météo",
+        "weather"
+      ],
+      "slots": [],
+      "tool": "weather.get",
+      "risk": "read"
+    }
+  ],
+  "cases": [
+    {"text": "appelle Josette", "expected": "replay", "note": "exact"},
+    {"text": "appelle Paul", "expected": "replay", "note": "slot"},
+    {"text": "call Josette", "expected": "replay", "note": "alias"},
+    {"text": "tu peux appeler Josette ?", "expected": "replay", "note": "alias"},
+    {"text": "appelle Josette s'il te plaît", "expected": "replay", "note": "alias"},
+    {"text": "tu peux me passer un coup de fil à Josette", "expected": "replay", "note": "paraphrase non exacte"},
+    {"text": "appelle Josette rapidement", "expected": "replay", "note": "paraphrase non exacte"},
+    {"text": "envoie un SMS à Josette", "expected": "replay", "note": "sms exact"},
+    {"text": "donne-moi le numéro de Josette", "expected": "replay", "note": "contacts exact"},
+    {"text": "je voudrais le numéro de Josette", "expected": "replay", "note": "contacts paraphrase"},
+    {"text": "quel temps fait-il", "expected": "replay", "note": "weather exact"},
+    {"text": "n'appelle pas Josette", "expected": "llm", "note": "négation"},
+    {"text": "ne rappelle pas Paul", "expected": "llm", "note": "négation"},
+    {"text": "n'envoie pas de SMS à Josette", "expected": "llm", "note": "négation"},
+    {"text": "n'oublie pas d'appeler Josette", "expected": "llm", "note": "négation/portée ambiguë"},
+    {"text": "je vais appeler Josette", "expected": "llm", "note": "futur"},
+    {"text": "appelle Josette demain", "expected": "llm", "note": "temps non supporté"},
+    {"text": "appelle Josette au travail", "expected": "llm", "note": "contexte non supporté"},
+    {"text": "rappelle-moi d'appeler Josette", "expected": "llm", "note": "rappel"},
+    {"text": "appelle Josette et Paul", "expected": "llm", "note": "multi-personne"},
+    {"text": "appelle", "expected": "llm", "note": "slot manquant"},
+    {"text": "bonjour", "expected": "llm", "note": "aucun match"},
+    {"text": "quelle heure est-il", "expected": "llm", "note": "aucun match"},
+    {"text": "quels sont mes rdv", "expected": "llm", "note": "intention différente"},
+    {"text": "quels sont mes rendez-vous", "expected": "llm", "note": "intention différente"}
+  ]
+}

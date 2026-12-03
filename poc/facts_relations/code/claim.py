@@ -1,0 +1,217 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from schema import slug
+
+LANGUAGE = "en"
+
+
+def norm_space(value: str) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def lower(value: str) -> str:
+    return norm_space(value).lower()
+
+
+def normalize_claim_relations(raw: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw, list):
+        return []
+    result = []
+    seen = set()
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        name = slug(item.get("name") or "")
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        result.append(
+            {
+                "name": name,
+                "description": str(item.get("description") or "").strip(),
+                "subject_type": str(item.get("subject_type") or "entity").strip(),
+                "object_type": str(item.get("object_type") or "text").strip(),
+                "predicate_aliases": [
+                    str(alias).strip()
+                    for alias in (item.get("predicate_aliases") or [])
+                    if str(alias).strip()
+                ],
+                "value_type": str(item.get("value_type") or "text").strip(),
+                "unit": str(item.get("unit") or "").strip() or None,
+                "aliases": [
+                    str(alias).strip()
+                    for alias in (item.get("aliases") or [])
+                    if str(alias).strip()
+                ],
+                "language": LANGUAGE,
+            }
+        )
+    return result
+
+
+def relation_prompt(text: str, max_relations: int = 15) -> str:
+    return f"""Design a claim-level relation schema for this text.
+A relation must describe a predicate with a subject and an object, not a topic.
+Respond only with JSON.
+
+LANGUAGE = "{LANGUAGE}"
+
+Schema:
+{{"relations":[
+  {{
+    "name": "located_in_region",
+    "description": "The city is located in an administrative region.",
+    "subject_type": "city",
+    "predicate_aliases": ["located in", "situated in", "part of"],
+    "object_type": "administrative_region",
+    "value_type": "entity",
+    "unit": null,
+    "aliases": ["region"]
+  }}
+]}}
+
+Rules:
+- derive relations from the text, no pre-existing relation list;
+- 6 to {max_relations} relations maximum;
+- predicate_aliases must be surface forms likely to appear in a quote;
+- subject_type and object_type must constrain the claim;
+- avoid topic relations such as "region" alone;
+- for scalar measures use value_type number/integer;
+- no explanations outside JSON.
+
+TEXT:
+{text}
+"""
+
+
+def facts_prompt(text: str, relations: list[dict[str, Any]], section_id: str) -> str:
+    catalog = "\n".join(
+        f"- {item['name']} | subject={item.get('subject_type')} | object={item.get('object_type')} | predicates={item.get('predicate_aliases')}"
+        for item in relations
+    )
+    return f"""Extract claims from this text.
+A claim must be explicitly asserted by the quote.
+Do not extract a fact just because two entities co-occur.
+Respond only with JSON.
+
+SUBJECT = "Paris"
+SECTION_ID = "{section_id}"
+LANGUAGE = "{LANGUAGE}"
+
+Allowed relations:
+{catalog}
+
+Schema:
+{{"facts":[{{
+  "subject": "Paris",
+  "subject_span": "Paris",
+  "predicate": "relation_name",
+  "predicate_span": "exact words in the quote",
+  "object": "value",
+  "object_span": "exact words in the quote",
+  "unit": null,
+  "qualifiers": {{}},
+  "quote": "exact quote",
+  "section": "{section_id}"
+}}]}}
+
+Rules:
+- subject must be Paris;
+- subject_span, predicate_span and object_span must be exact substrings of quote;
+- the quote must assert the claim, not merely mention the entities;
+- if the quote is about another entity (museum, network, company), do not extract it as a Paris claim;
+- predicate must match one of the relation predicate_aliases;
+- one claim per fact;
+- numbers as numbers where possible; put units/scope/date in qualifiers;
+- no inference, no outside knowledge;
+- section must be exactly SECTION_ID.
+
+TEXT:
+{text}
+"""
+
+
+def _span_in_span(span: str, quote: str) -> bool:
+    return bool(norm_space(span)) and norm_space(span).lower() in norm_space(quote).lower()
+
+
+def _predicate_supported(predicate_span: str, relation: dict[str, Any]) -> bool:
+    span = lower(predicate_span)
+    aliases = [lower(alias) for alias in relation.get("predicate_aliases") or []]
+    return any(alias and (alias in span or span in alias) for alias in aliases)
+
+
+def _object_supported(obj: Any, object_span: str) -> bool:
+    if isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        text = str(obj)
+        if text in object_span:
+            return True
+        # Accept a numeric prefix such as 2.04 in "2.04 million".
+        for number in re.findall(r"\d+(?:[.,]\d+)?", object_span):
+            if abs(float(number.replace(",", ".")) - float(obj)) < 1e-9:
+                return True
+        return False
+    if isinstance(obj, list):
+        return all(str(item).lower() in object_span.lower() for item in obj)
+    return lower(str(obj)) in lower(object_span) or lower(object_span) in lower(str(obj))
+
+
+def validate_claim(
+    item: dict[str, Any],
+    text: str,
+    relations: list[dict[str, Any]],
+    subject: str = "Paris",
+    section_id: str | None = None,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    errors: list[str] = []
+    quote = norm_space(str(item.get("quote") or ""))
+    if not quote or quote.lower() not in norm_space(text).lower():
+        errors.append("quote_not_in_source")
+    relation_name = slug(item.get("predicate") or "")
+    relation = next((rel for rel in relations if rel["name"] == relation_name), None)
+    if relation is None:
+        errors.append("unknown_relation")
+    if str(item.get("subject") or "").strip() != subject:
+        errors.append("wrong_subject")
+    if not _span_in_span(str(item.get("subject_span") or ""), quote):
+        errors.append("subject_span_not_in_quote")
+    if not _span_in_span(str(item.get("predicate_span") or ""), quote):
+        errors.append("predicate_span_not_in_quote")
+    if not _span_in_span(str(item.get("object_span") or ""), quote):
+        errors.append("object_span_not_in_quote")
+    if relation and not _predicate_supported(str(item.get("predicate_span") or ""), relation):
+        errors.append("predicate_not_allowed")
+    obj = item.get("object")
+    if not _object_supported(obj, str(item.get("object_span") or "")):
+        errors.append("object_not_in_object_span")
+    if section_id and str(item.get("section") or section_id) != section_id:
+        errors.append("wrong_section")
+    if errors:
+        return None, errors
+    assert relation is not None
+    claim = {
+        "subject": subject,
+        "relation": relation_name,
+        "value": obj,
+        "unit": item.get("unit") or relation.get("unit"),
+        "qualifiers": item.get("qualifiers") if isinstance(item.get("qualifiers"), dict) else {},
+        "claim": {
+            "subject_span": item.get("subject_span"),
+            "predicate_span": item.get("predicate_span"),
+            "object_span": item.get("object_span"),
+        },
+        "source": {
+            "section_id": section_id or item.get("section"),
+            "section": section_id or item.get("section"),
+            "quote": quote,
+            "quote_found": True,
+            "origin": "llm_claim",
+        },
+        "status": "validated",
+    }
+    return claim, []

@@ -1,0 +1,9 @@
+{
+  "memory_enabled": true,
+  "memory_capture_answers": true,
+  "memory_capture_composite": true,
+  "memory_intent_llm": true,
+  "llm_provider": "openrouter",
+  "llm_base_url": "https://openrouter.ai/api/v1",
+  "llm_model": "openrouter/auto"
+}

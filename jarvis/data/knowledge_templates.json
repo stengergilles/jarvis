@@ -1,0 +1,206 @@
+{
+  "version": 2,
+  "aliases": {
+    "capital": [
+      "capitale",
+      "capitale actuelle",
+      "capitale officielle",
+      "chef-lieu",
+      "chef lieu"
+    ],
+    "weather": [
+      "meteo",
+      "meteo actuelle",
+      "meteo du jour",
+      "conditions meteo",
+      "conditions meteorologiques",
+      "temps"
+    ],
+    "forecast": [
+      "previsions",
+      "prevision",
+      "previsions meteo",
+      "prevision meteo",
+      "previsions meteorologiques"
+    ],
+    "news": [
+      "news",
+      "actualite",
+      "actualites",
+      "actus",
+      "info",
+      "infos",
+      "nouvelle",
+      "nouvelles"
+    ]
+  },
+  "templates": [
+    {
+      "id": "fr.capital.pays.v1",
+      "predicate": "capital",
+      "slot": "country",
+      "description": "Capitale d'un pays, question nominale ou interrogative.",
+      "patterns": [
+        "^(?:la )?{capital} (?:de |du |des |d )?(?P<subject>.+)$",
+        "^(?:quelle|quel) est (?:la |le )?{capital} (?:de |du |des |d )?(?P<subject>.+)$",
+        "^(?:quelle|quel) {capital} (?:a |possede |est celle de )?(?P<subject>.+)$",
+        "^(?:quelle|quel) ville est (?:la |le )?{capital} (?:de |du |des |d )?(?P<subject>.+)$",
+        "^(?:connais tu|sais tu|peux tu me dire) (?:la |le )?{capital} (?:de |du |des |d )?(?P<subject>.+)$",
+        "^(?:dis moi|rappelle moi) (?:la |le )?{capital} (?:de |du |des |d )?(?P<subject>.+)$"
+      ],
+      "negatives": [
+        "\\b(?:historique|ancienne?|avant|apres)\\b",
+        "\\b(?:1[0-9]{3}|20[0-9]{2})\\b"
+      ],
+      "multi_subject": true
+    },
+    {
+      "id": "fr.capital.surface.v2",
+      "predicate": "capital",
+      "slot": "country",
+      "description": "Variantes de surface supplémentaires pour la capitale.",
+      "patterns": [
+        "^(?:quel est le nom de la |quelle est la ville ){capital} (?:de |du |des |d )?(?P<subject>.+)$",
+        "^(?:donne moi|donne|indique moi|indique) (?:la |le )?{capital} (?:de |du |des |d )?(?P<subject>.+)$",
+        "^(?:peux tu me dire|pourrais tu me dire|sais tu) (?:la |le )?{capital} (?:de |du |des |d )?(?P<subject>.+)$"
+      ],
+      "multi_subject": true
+    },
+    {
+      "id": "fr.weather.current.v1",
+      "predicate": "weather",
+      "tool": "weather",
+      "slot": "location",
+      "description": "Météo actuelle pour un lieu explicite.",
+      "args": {
+        "action": "current",
+        "location": "$1"
+      },
+      "patterns": [
+        "^(?:la )?(?:quel {weather}|quelle {weather}|{weather}) (?:fait il )?(?:a |au |aux |en |sur |pour )?(?P<subject>.+)$",
+        "^(?:il )?fait (?:il )?quel {weather} (?:a |au |aux |en |sur |pour )?(?P<subject>.+)$"
+      ],
+      "negatives": [
+        "\\b(?:demain|apres demain|aujourd hui|hier|ce soir|cette nuit|prochain|prochaine)\\b"
+      ]
+    },
+    {
+      "id": "fr.weather.current.surface.v2",
+      "predicate": "weather",
+      "tool": "weather",
+      "slot": "location",
+      "description": "Variantes de surface supplémentaires pour la météo actuelle.",
+      "args": {
+        "action": "current",
+        "location": "$1"
+      },
+      "patterns": [
+        "^(?:quelles? (?:sont )?les? )?temperatures? (?:a |au |aux |en |sur |pour )?(?P<subject>.+)$",
+        "^(?:il )?fait (?:il )?(?:combien|quelle temperature) (?:a |au |aux |en |sur |pour )?(?P<subject>.+)$"
+      ]
+    },
+    {
+      "id": "fr.weather.current.date.v1",
+      "predicate": "weather",
+      "tool": "weather",
+      "slot": "location",
+      "description": "Météo actuelle avec date relative explicite.",
+      "args": {
+        "action": "current",
+        "location": "$1",
+        "date": "$2"
+      },
+      "patterns": [
+        "^(?:la )?(?:quel {weather}|quelle {weather}|{weather}) (?:de |pour )?(?P<date>demain|apres demain|aujourd hui) (?:a |au |aux |en |sur |pour )?(?P<subject>.+)$",
+        "^(?:la )?(?:quel {weather}|quelle {weather}|{weather}) (?:fait il )?(?:a |au |aux |en |sur |pour )?(?P<subject>.+?) (?:de |pour )?(?P<date>demain|apres demain|aujourd hui)$",
+        "^(?:il )?fait (?:il )?quel {weather} (?:a |au |aux |en |sur |pour )?(?P<subject>.+?) (?:de |pour )?(?P<date>demain|apres demain|aujourd hui)$"
+      ],
+      "negatives": [
+        "\\b(?:fera|faisait|sera|va t il faire)\\b"
+      ]
+    },
+    {
+      "id": "fr.weather.forecast.v1",
+      "predicate": "weather",
+      "tool": "weather",
+      "slot": "location",
+      "description": "Prévisions météo pour un lieu explicite.",
+      "args": {
+        "action": "forecast",
+        "location": "$1"
+      },
+      "patterns": [
+        "^(?:les )?{forecast} (?:meteo )?(?:a |au |aux |en |sur |pour )?(?P<subject>.+)$"
+      ],
+      "negatives": [
+        "\\b(?:demain|apres demain|hier|ce soir|cette nuit|prochain|prochaine)\\b"
+      ]
+    },
+    {
+      "id": "fr.weather.forecast.date.v1",
+      "predicate": "weather",
+      "tool": "weather",
+      "slot": "location",
+      "description": "Prévisions météo avec date relative explicite.",
+      "args": {
+        "action": "forecast",
+        "location": "$1",
+        "date": "$2"
+      },
+      "patterns": [
+        "^(?:les )?{forecast} (?:meteo )?(?:de |pour )?(?P<date>demain|apres demain|aujourd hui) (?:a |au |aux |en |sur |pour )?(?P<subject>.+)$",
+        "^(?:les )?{forecast} (?:meteo )?(?:a |au |aux |en |sur |pour )?(?P<subject>.+?) (?:de |pour )?(?P<date>demain|apres demain|aujourd hui)$"
+      ],
+      "negatives": [
+        "\\b(?:fera|faisait|sera|va t il faire)\\b"
+      ]
+    },
+    {
+      "id": "fr.news.general.v1",
+      "predicate": "news",
+      "tool": "news",
+      "subject_required": false,
+      "description": "Titres d'actualité généraux.",
+      "args": {},
+      "patterns": [
+        "^(?:lis|lit|donne|montre|affiche|resume) (?:moi )?(?:les |des |la )?{news}$",
+        "^(?:quels?|quelles?) sont (?:les )?{news}$",
+        "^(?:(?:tu as|t as|avez vous) )?(?:les |des )?{news}(?: du jour| d aujourd hui)?$",
+        "^(?:les )?(?:dernieres?|derniers?) {news}$",
+        "^(?:quoi de neuf)$"
+      ]
+    },
+    {
+      "id": "fr.news.subject.v1",
+      "predicate": "news",
+      "tool": "news",
+      "slot": "subject",
+      "description": "Actualités sur un sujet explicite.",
+      "args": {
+        "subject": "$1"
+      },
+      "patterns": [
+        "^(?:lis|lit|donne|montre|affiche|resume) (?:moi )?(?:les |des |la )?{news} (?:sur|de|du|des|pour) (?P<subject>.+)$",
+        "^(?:les )?(?:dernieres?|derniers?) {news} (?:sur|de|du|des|pour) (?P<subject>.+)$",
+        "^{news} (?:sur|de|du|des|pour) (?P<subject>.+)$",
+        "^(?:des|tu as des) nouvelles de (?P<subject>.+)$",
+        "^(?:resume|fais un resume de) (?:l )?actualite (?:de|du|des|sur|pour) (?P<subject>.+)$"
+      ]
+    },
+    {
+      "id": "fr.news.subject.surface.v2",
+      "predicate": "news",
+      "tool": "news",
+      "slot": "subject",
+      "description": "Variantes de surface supplémentaires pour les actualités par sujet.",
+      "args": {
+        "subject": "$1"
+      },
+      "patterns": [
+        "^(?:parle moi|informe moi) (?:des |de la |de l )?{news} (?:sur|de|du|des|pour) (?P<subject>.+)$",
+        "^(?:quelles? sont les|quels sont les) {news} (?:sur|de|du|des|pour) (?P<subject>.+)$",
+        "^(?:je veux|je voudrais) (?:les |des )?{news} (?:sur|de|du|des|pour) (?P<subject>.+)$"
+      ]
+    }
+  ]
+}

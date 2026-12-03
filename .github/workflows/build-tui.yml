@@ -1,0 +1,88 @@
+name: Build TUI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: version
+        run: echo "version=$(python scripts/check-version.py | awk '{print $3}')" >> "$GITHUB_OUTPUT"
+
+  wheel:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: linux-x86_64
+            runner: ubuntu-24.04
+            platform_tag: manylinux_2_28_x86_64
+          - target: proot-aarch64
+            runner: ubuntu-24.04-arm
+            platform_tag: linux_aarch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel
+        env:
+          PLATFORM_TAG: ${{ matrix.platform_tag }}
+          OUT: ${{ github.workspace }}/dist/${{ matrix.target }}
+        run: |
+          python -m pip install --upgrade build wheel
+          bash scripts/build-tui-wheel.sh
+          sha256sum dist/${{ matrix.target }}/*.whl > dist/${{ matrix.target }}/SHA256SUMS
+      - name: Upload TUI wheel
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-tui-${{ matrix.target }}-${{ needs.version.outputs.version }}
+          path: dist/${{ matrix.target }}/*
+          if-no-files-found: error
+
+  termux:
+    needs: version
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pure-Python wheel in Termux aarch64
+        run: |
+          docker run --rm --platform linux/arm64 \
+            -v "$PWD:/src" -w /src \
+            termux/termux-docker:aarch64 bash -lc '
+              set -e
+              pkg update -y
+              pkg install -y python git bash
+              python -m pip install --upgrade build wheel
+              PYTHON=python PLATFORM_TAG= OUT=/src/dist/tui-termux bash scripts/build-tui-wheel.sh
+            '
+          test -n "$(find dist/tui-termux -name '*.whl' -print -quit)"
+          cp scripts/install-termux.sh dist/tui-termux/
+          cat > dist/tui-termux/README.txt <<'EOF'
+          Jarvis TUI pour Termux.
+          Installer la wheel avec scripts/install-termux.sh.
+          Les dépendances natives spaCy doivent être fournies par Termux/TUR
+          ou un wheelhouse Android dédié.
+          EOF
+          sha256sum dist/tui-termux/*.whl > dist/tui-termux/SHA256SUMS
+      - name: Upload Termux TUI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-tui-termux-${{ needs.version.outputs.version }}
+          path: dist/tui-termux/*
+          if-no-files-found: error

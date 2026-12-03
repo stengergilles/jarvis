@@ -1,0 +1,2 @@
+spacy==3.8.13
+fr-core-news-md==3.8.0
