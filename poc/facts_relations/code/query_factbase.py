@@ -90,12 +90,25 @@ def detect_relation(
 
 
 def detect_relation_by_value(question: str, bundles: list[DocumentBundle]) -> str | None:
-    """Resolve a relation from an object value explicitly named in the question."""
+    """Resolve a relation from an object value explicitly named in the question.
+
+    Subject names are values too (for example ``Paris``), but they identify the
+    document, not the relation. Ignore them so "area of Paris" cannot fall back
+    to a relation whose value happens to be Paris.
+    """
+    subject_aliases = {
+        normalize_text(alias)
+        for bundle in bundles
+        for alias in bundle.aliases()
+        if not alias.startswith("subject:") and normalize_text(alias)
+    }
     best: tuple[int, str] | None = None
     for bundle in bundles:
         for fact in bundle.facts:
             value = fact.get("value")
             if not isinstance(value, str) or not value_matches_phrase(value, question):
+                continue
+            if normalize_text(value) in subject_aliases:
                 continue
             score = len(normalize_text(value).split())
             candidate = (score, fact["relation"])
