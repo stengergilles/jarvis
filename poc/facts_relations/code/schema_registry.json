@@ -6,10 +6,18 @@
       "description": "The population of the city proper.",
       "subject_type": "city",
       "object_type": "integer",
-      "predicate_aliases": ["population", "city population", "population of"],
+      "predicate_aliases": [
+        "city population",
+        "population",
+        "population of"
+      ],
       "value_type": "integer",
       "unit": "people",
-      "aliases": ["city_population", "has_population"],
+      "aliases": [
+        "city_population",
+        "has_population"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -18,10 +26,16 @@
       "description": "The population of the metropolitan area.",
       "subject_type": "city",
       "object_type": "integer",
-      "predicate_aliases": ["metropolitan population", "metro population"],
+      "predicate_aliases": [
+        "metropolitan population",
+        "metro population"
+      ],
       "value_type": "integer",
       "unit": "people",
-      "aliases": ["metro_population"],
+      "aliases": [
+        "metro_population"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -30,10 +44,19 @@
       "description": "The area of the city proper.",
       "subject_type": "city",
       "object_type": "number",
-      "predicate_aliases": ["area", "city area", "covers"],
+      "predicate_aliases": [
+        "area",
+        "area of Paris",
+        "city area",
+        "covers"
+      ],
       "value_type": "number",
       "unit": "km2",
-      "aliases": ["city_area", "has_urban_area_extent"],
+      "aliases": [
+        "city_area",
+        "has_urban_area_extent"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -42,10 +65,18 @@
       "description": "The country whose capital is the city.",
       "subject_type": "city",
       "object_type": "country",
-      "predicate_aliases": ["capital of", "national capital"],
+      "predicate_aliases": [
+        "capital of",
+        "national capital"
+      ],
       "value_type": "entity",
       "unit": null,
-      "aliases": ["capital_of_country", "has_legal_capital_status", "capital_status"],
+      "aliases": [
+        "capital_of_country",
+        "capital_status",
+        "has_legal_capital_status"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -54,10 +85,19 @@
       "description": "The river on which the city is located.",
       "subject_type": "city",
       "object_type": "river",
-      "predicate_aliases": ["river", "located on", "on the river"],
+      "predicate_aliases": [
+        "located on",
+        "on the river",
+        "river"
+      ],
       "value_type": "entity",
       "unit": null,
-      "aliases": ["has_geographical_position", "has_geographical_location", "located_on"],
+      "aliases": [
+        "has_geographical_location",
+        "has_geographical_position",
+        "located_on"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -66,10 +106,16 @@
       "description": "The number of administrative districts in the city.",
       "subject_type": "city",
       "object_type": "integer",
-      "predicate_aliases": ["arrondissements", "districts"],
+      "predicate_aliases": [
+        "arrondissements",
+        "districts"
+      ],
       "value_type": "integer",
       "unit": "districts",
-      "aliases": ["arrondissements_count"],
+      "aliases": [
+        "arrondissements_count"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -78,10 +124,17 @@
       "description": "An informal name commonly used for the city.",
       "subject_type": "city",
       "object_type": "text",
-      "predicate_aliases": ["nickname", "nicknamed", "known as"],
+      "predicate_aliases": [
+        "nickname",
+        "nicknamed",
+        "known as"
+      ],
       "value_type": "text",
       "unit": null,
-      "aliases": ["has_nickname"],
+      "aliases": [
+        "has_nickname"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -90,10 +143,14 @@
       "description": "The population density of the city.",
       "subject_type": "city",
       "object_type": "number",
-      "predicate_aliases": ["population density", "residents per"],
+      "predicate_aliases": [
+        "population density",
+        "residents per"
+      ],
       "value_type": "number",
       "unit": "residents per square kilometre",
       "aliases": [],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -102,10 +159,16 @@
       "description": "The official name of the city or region.",
       "subject_type": "city",
       "object_type": "text",
-      "predicate_aliases": ["official name", "officially"],
+      "predicate_aliases": [
+        "official name",
+        "officially"
+      ],
       "value_type": "text",
       "unit": null,
-      "aliases": ["has_official_name"],
+      "aliases": [
+        "has_official_name"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -114,10 +177,17 @@
       "description": "The number of municipalities in the city-region.",
       "subject_type": "city",
       "object_type": "integer",
-      "predicate_aliases": ["municipalities", "comprising"],
+      "predicate_aliases": [
+        "municipalities",
+        "comprising"
+      ],
       "value_type": "integer",
       "unit": "municipalities",
-      "aliases": ["municipalities_count", "has_municipalities_count"],
+      "aliases": [
+        "municipalities_count",
+        "has_municipalities_count"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -126,10 +196,18 @@
       "description": "An elevation associated with the city, with scope in qualifiers.",
       "subject_type": "city",
       "object_type": "number",
-      "predicate_aliases": ["elevation", "above sea level"],
+      "predicate_aliases": [
+        "elevation",
+        "above sea level"
+      ],
       "value_type": "number",
       "unit": "m",
-      "aliases": ["elevation_lowest_point", "elevation_highest_point", "has_average_elevation"],
+      "aliases": [
+        "elevation_lowest_point",
+        "elevation_highest_point",
+        "has_average_elevation"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -138,10 +216,18 @@
       "description": "International organisations hosted by the city.",
       "subject_type": "city",
       "object_type": "list",
-      "predicate_aliases": ["international organisations", "hosts", "headquarters"],
+      "predicate_aliases": [
+        "international organisations",
+        "hosts",
+        "headquarters"
+      ],
       "value_type": "list",
       "unit": null,
-      "aliases": ["hosts_eu_institutions", "has_international_organizations"],
+      "aliases": [
+        "hosts_eu_institutions",
+        "has_international_organizations"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -150,10 +236,18 @@
       "description": "The linguistic origin or meaning of the city name.",
       "subject_type": "city",
       "object_type": "text",
-      "predicate_aliases": ["etymology", "name derives", "derived from"],
+      "predicate_aliases": [
+        "etymology",
+        "name derives",
+        "derived from"
+      ],
       "value_type": "text",
       "unit": null,
-      "aliases": ["has_etymology", "etymological_origin"],
+      "aliases": [
+        "has_etymology",
+        "etymological_origin"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -162,10 +256,17 @@
       "description": "A major sports club based in the city.",
       "subject_type": "city",
       "object_type": "entity",
-      "predicate_aliases": ["sports club", "football club", "home of"],
+      "predicate_aliases": [
+        "sports club",
+        "football club",
+        "home of"
+      ],
       "value_type": "entity",
       "unit": null,
-      "aliases": ["major_sports_club"],
+      "aliases": [
+        "major_sports_club"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     },
@@ -174,10 +275,16 @@
       "description": "The share or recognition of sustainable transport in the city.",
       "subject_type": "city",
       "object_type": "text",
-      "predicate_aliases": ["sustainable transport", "sustainable transportation"],
+      "predicate_aliases": [
+        "sustainable transport",
+        "sustainable transportation"
+      ],
       "value_type": "text",
       "unit": null,
-      "aliases": ["sustainable_transport_percentage"],
+      "aliases": [
+        "sustainable_transport_percentage"
+      ],
+      "language": "en",
       "status": "canonical",
       "first_seen": "core"
     }

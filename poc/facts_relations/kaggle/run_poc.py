@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -52,6 +53,9 @@ def main() -> int:
         source_file=source["source_file"],
         metadata_extra={"source_url": source.get("source_url")},
     )
+    registry = CODE / "schema_registry.json"
+    if registry.exists():
+        shutil.copy2(registry, CODE / "factbase" / "schema_registry.json")
     print(
         f"document={bundle.document_id} facts={len(bundle.facts)} "
         f"relations={len(bundle.relations)} contracts={len(bundle.contracts)}"
