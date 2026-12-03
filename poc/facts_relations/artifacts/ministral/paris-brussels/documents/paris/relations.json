@@ -4,7 +4,7 @@
   "language": "en",
   "relations": [
     {
-      "name": "capital_of",
+      "name": "capital_of_country",
       "description": "Identifies the sovereign state of which Paris is the capital.",
       "subject_type": "city",
       "object_type": "country",
@@ -26,8 +26,7 @@
       "predicate_aliases": [
         "metropolitan population",
         "population of the metro area",
-        "total metro population",
-        "metro population"
+        "total metro population"
       ],
       "value_type": "integer",
       "unit": null,
@@ -35,16 +34,14 @@
       "language": "en"
     },
     {
-      "name": "population",
+      "name": "city_population",
       "description": "The population count of the city proper as of the latest available data.",
       "subject_type": "city",
       "object_type": "integer",
       "predicate_aliases": [
         "city population",
         "population of Paris",
-        "population within city limits",
-        "population",
-        "population of"
+        "population within city limits"
       ],
       "value_type": "integer",
       "unit": null,
@@ -52,16 +49,14 @@
       "language": "en"
     },
     {
-      "name": "area",
+      "name": "city_area",
       "description": "The geographic area of the city proper, excluding outlying parks.",
       "subject_type": "city",
       "object_type": "number",
       "predicate_aliases": [
         "area of Paris",
         "city area",
-        "land area",
-        "area",
-        "covers"
+        "land area"
       ],
       "value_type": "number",
       "unit": "km²",
@@ -99,16 +94,14 @@
       "language": "en"
     },
     {
-      "name": "arrondissements",
+      "name": "arrondissements_count",
       "description": "The number of administrative districts (arrondissements) that divide Paris.",
       "subject_type": "city",
       "object_type": "integer",
       "predicate_aliases": [
         "number of arrondissements",
         "districts in Paris",
-        "administrative divisions",
-        "arrondissements",
-        "districts"
+        "administrative divisions"
       ],
       "value_type": "integer",
       "unit": null,
@@ -217,21 +210,6 @@
       ],
       "value_type": "number",
       "unit": "%",
-      "aliases": [],
-      "language": "en"
-    },
-    {
-      "name": "river",
-      "description": "The river on which the city is primarily located.",
-      "subject_type": "city",
-      "object_type": "river",
-      "predicate_aliases": [
-        "located on",
-        "on the river",
-        "river"
-      ],
-      "value_type": "entity",
-      "unit": null,
       "aliases": [],
       "language": "en"
     }

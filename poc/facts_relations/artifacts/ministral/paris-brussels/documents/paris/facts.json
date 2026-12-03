@@ -119,6 +119,44 @@
     },
     {
       "subject": "Paris",
+      "relation": "nickname",
+      "value": "Parisians",
+      "unit": null,
+      "qualifiers": {
+        "language": "English"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "as",
+        "object_span": "Parisians"
+      },
+      "source": {
+        "section_id": "Etymology",
+        "section": "Etymology",
+        "quote": "and as \"Parisians\" in English",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s002",
+        "section": "Etymology",
+        "paragraph_id": "s002-p001",
+        "sentence_id": "s002-p001-s008",
+        "sentence": "Residents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English.",
+        "previous_sentence": "Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.",
+        "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
+      },
+      "subject_source": "explicit_reference",
+      "antecedent_quote": "Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.",
+      "id": "paris:f004",
+      "local_id": "f004",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
       "relation": "historical_roman_name",
       "value": "Lutetia",
       "unit": null,
@@ -152,153 +190,6 @@
       "id": "paris:f005",
       "local_id": "f005",
       "document_id": "paris"
-    },
-    {
-      "local_id": "bf001",
-      "document_id": "paris",
-      "subject": "Paris",
-      "relation": "capital_of",
-      "value": "France",
-      "unit": null,
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "capital",
-        "object_span": "France"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "paris:bf001"
-    },
-    {
-      "local_id": "bf002",
-      "document_id": "paris",
-      "subject": "Paris",
-      "relation": "population",
-      "value": 2040000,
-      "unit": "people",
-      "qualifiers": {
-        "scope": "city",
-        "date": "January 2026",
-        "approximate": true
-      },
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "city population",
-        "object_span": "2.04 million"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "paris:bf002"
-    },
-    {
-      "local_id": "bf003",
-      "document_id": "paris",
-      "subject": "Paris",
-      "relation": "metropolitan_population",
-      "value": 13300000,
-      "unit": "people",
-      "qualifiers": {
-        "scope": "metropolitan",
-        "date": "2023"
-      },
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "metropolitan population",
-        "object_span": "13.3 million"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "paris:bf003"
-    },
-    {
-      "local_id": "bf004",
-      "document_id": "paris",
-      "subject": "Paris",
-      "relation": "area",
-      "value": 105.4,
-      "unit": "km2",
-      "qualifiers": {
-        "scope": "city"
-      },
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "area",
-        "object_span": "105.4 km2"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023).",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "paris:bf004"
-    },
-    {
-      "local_id": "bf005",
-      "document_id": "paris",
-      "subject": "Paris",
-      "relation": "arrondissements",
-      "value": 20,
-      "unit": "districts",
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "divided into",
-        "object_span": "twenty"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Administratively, Paris is divided into twenty arrondissements (districts), each with their own cultural identity.",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "paris:bf005"
-    },
-    {
-      "local_id": "bf006",
-      "document_id": "paris",
-      "subject": "Paris",
-      "relation": "river",
-      "value": "Seine",
-      "unit": null,
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "located on",
-        "object_span": "Seine"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU).",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "paris:bf006"
     }
   ]
 }

@@ -25,22 +25,10 @@
       "contracts": 6
     }
   },
-  "after_backfill": {
-    "paris": {
-      "facts": 10,
-      "relations": 15,
-      "contracts": 9
-    },
-    "brussels": {
-      "facts": 7,
-      "relations": 12,
-      "contracts": 7
-    }
-  },
   "verification": {
-    "passed": 11,
-    "failed": 0,
+    "passed": 2,
+    "failed": 9,
     "cases": 11
   },
-  "notes": "Deterministic backfill only adds explicit source-backed population, area, capital, river, arrondissement and nickname facts. LLM claims are kept."
+  "notes": "Raw LLM extraction only. No deterministic backfill."
 }

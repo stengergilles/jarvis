@@ -4,150 +4,131 @@
     "brussels"
   ],
   "case_count": 11,
-  "passed": 11,
-  "failed": 0,
+  "passed": 2,
+  "failed": 9,
   "cases": [
     {
       "question": "What is the population of Paris?",
       "expect": "Paris population with a number",
-      "passed": true,
-      "status": "answered",
-      "answer": "city: approximately 2040000 people (January 2026)",
-      "relation": "population",
+      "passed": false,
+      "status": "abstain",
+      "answer": "No fact found.",
+      "relation": "city_population",
       "subjects": [
         "Paris"
       ],
-      "facts": [
-        "paris:bf002"
-      ]
+      "facts": []
     },
     {
       "question": "What is the population of Brussels?",
       "expect": "Brussels population with a number",
-      "passed": true,
-      "status": "answered",
-      "answer": "region: approximately 1200000 people",
-      "relation": "population",
+      "passed": false,
+      "status": "conflict",
+      "answer": "default: over 1.2 million; default: around 1.2 million",
+      "relation": "has_population",
       "subjects": [
         "Brussels"
       ],
       "facts": [
-        "brussels:bf102"
+        "brussels:f004",
+        "brussels:f006"
       ]
     },
     {
       "question": "Compare the population of Paris and Brussels",
       "expect": "comparison with both subjects",
-      "passed": true,
-      "status": "comparison",
-      "answer": "Paris: city: approximately 2040000 people (January 2026); Brussels: region: approximately 1200000 people",
-      "relation": "population",
+      "passed": false,
+      "status": "abstain",
+      "answer": "No fact found for the selected subjects.",
+      "relation": "city_population",
       "subjects": [
         "Paris",
         "Brussels"
       ],
-      "facts": [
-        "paris:bf002",
-        "brussels:bf102"
-      ]
+      "facts": []
     },
     {
       "question": "What is the capital of France?",
       "expect": "Paris",
-      "passed": true,
-      "status": "answered",
-      "answer": "Paris is the capital of France.",
-      "relation": "capital_of",
-      "subjects": [
-        "Paris"
-      ],
-      "facts": [
-        "paris:bf001"
-      ]
+      "passed": false,
+      "status": "abstain",
+      "answer": "No document subject found.",
+      "relation": "capital_of_country",
+      "subjects": [],
+      "facts": []
     },
     {
       "question": "What is the capital of Belgium?",
       "expect": "Brussels",
-      "passed": true,
-      "status": "answered",
-      "answer": "Brussels is the capital of Belgium.",
-      "relation": "capital_of",
-      "subjects": [
-        "Brussels"
-      ],
-      "facts": [
-        "brussels:bf101"
-      ]
+      "passed": false,
+      "status": "abstain",
+      "answer": "No document subject found.",
+      "relation": "capital_of_country",
+      "subjects": [],
+      "facts": []
     },
     {
       "question": "What is the nickname of Paris?",
       "expect": "City of Light",
       "passed": true,
-      "status": "answered",
-      "answer": "default: City of Light",
+      "status": "conflict",
+      "answer": "default: City of Light; default: Parisians",
       "relation": "nickname",
       "subjects": [
         "Paris"
       ],
       "facts": [
-        "paris:f001"
+        "paris:f001",
+        "paris:f004"
       ]
     },
     {
       "question": "How many arrondissements does Paris have?",
       "expect": "20/twenty",
-      "passed": true,
-      "status": "answered",
-      "answer": "default: 20 districts",
-      "relation": "arrondissements",
+      "passed": false,
+      "status": "abstain",
+      "answer": "No fact found.",
+      "relation": "arrondissements_count",
       "subjects": [
         "Paris"
       ],
-      "facts": [
-        "paris:bf005"
-      ]
+      "facts": []
     },
     {
       "question": "What is the area of Paris?",
       "expect": "105.4",
-      "passed": true,
-      "status": "answered",
-      "answer": "city: 105.4 km2",
-      "relation": "area",
+      "passed": false,
+      "status": "abstain",
+      "answer": "No fact found.",
+      "relation": "city_area",
       "subjects": [
         "Paris"
       ],
-      "facts": [
-        "paris:bf004"
-      ]
+      "facts": []
     },
     {
       "question": "What is the area of Brussels?",
       "expect": "a non-empty Brussels area answer",
-      "passed": true,
-      "status": "answered",
-      "answer": "default: 162.0 km2",
-      "relation": "area",
+      "passed": false,
+      "status": "abstain",
+      "answer": "No fact found.",
+      "relation": "metropolitan_area_rank_in_eu",
       "subjects": [
         "Brussels"
       ],
-      "facts": [
-        "brussels:bf103"
-      ]
+      "facts": []
     },
     {
       "question": "What river is Paris located on?",
       "expect": "Seine",
-      "passed": true,
-      "status": "answered",
-      "answer": "default: Seine",
-      "relation": "river",
+      "passed": false,
+      "status": "abstain",
+      "answer": "No fact found.",
+      "relation": "has_geographical_position",
       "subjects": [
         "Paris"
       ],
-      "facts": [
-        "paris:bf006"
-      ]
+      "facts": []
     },
     {
       "question": "Who is the mayor of London?",

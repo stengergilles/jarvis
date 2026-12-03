@@ -83,15 +83,15 @@ run      : jarvis-poc-ministral, version 3
 statut   : COMPLETE
 serveur  : llama.cpp b12110 prebuilt CUDA 12.8
 sections : jusqu'à 50 par article
-Paris    : 5 faits LLM, puis 10 avec backfill
-Bruxelles: 7 faits LLM, puis 7 avec backfill
-questions: 11/11 PASS
+Paris    : 5 faits, 14 relations, 3 contrats
+Bruxelles: 7 faits, 11 relations, 6 contrats
+questions: 2/11 PASS
 ```
 
-L'extraction LLM seule rate plusieurs mesures explicites. Un post-traitement
-déterministe (`code/backfill_key_facts.py`) ajoute uniquement les faits
-présents textuellement dans la source (population, superficie, capitale,
-fleuve, arrondissements). Les claims LLM restent conservés.
+L'extraction LLM seule rate plusieurs mesures explicites et les schémas
+divergent entre Paris et Bruxelles. Aucun backfill n'est utilisé : les
+échecs doivent être corrigés dans l'extraction, pas par une réécriture
+manuelle des faits.
 
 Artefacts versionnés :
 

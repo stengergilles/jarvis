@@ -18,17 +18,14 @@
       "language": "en"
     },
     {
-      "name": "river",
+      "name": "has_geographical_position",
       "description": "The central location within Belgium and its proximity to other regions.",
       "subject_type": "region",
       "object_type": "text",
       "predicate_aliases": [
         "located in",
         "positioned within",
-        "central to",
-        "located on",
-        "on the river",
-        "river"
+        "central to"
       ],
       "value_type": "text",
       "unit": null,
@@ -66,17 +63,14 @@
       "language": "en"
     },
     {
-      "name": "population",
+      "name": "has_population",
       "description": "The current estimated population of the Brussels-Capital Region.",
       "subject_type": "region",
       "object_type": "number",
       "predicate_aliases": [
         "population of",
         "inhabitants",
-        "people living in",
-        "population",
-        "population of Brussels",
-        "city population"
+        "people living in"
       ],
       "value_type": "number",
       "unit": null,
@@ -144,17 +138,14 @@
       "language": "en"
     },
     {
-      "name": "capital_of",
+      "name": "has_legal_capital_status",
       "description": "The constitutional designation of Brussels as the capital of Belgium.",
       "subject_type": "region",
       "object_type": "boolean",
       "predicate_aliases": [
         "constitutionally the capital of",
         "designated as capital",
-        "established as capital",
-        "capital of Belgium",
-        "national capital",
-        "capital of"
+        "established as capital"
       ],
       "value_type": "boolean",
       "unit": null,
@@ -162,34 +153,17 @@
       "language": "en"
     },
     {
-      "name": "area",
+      "name": "has_urban_area_extent",
       "description": "The broader urban area encompassing Brussels beyond its administrative limits.",
       "subject_type": "region",
       "object_type": "text",
       "predicate_aliases": [
         "extends to",
         "includes",
-        "covers",
-        "area",
-        "area of Brussels",
-        "city area"
+        "covers"
       ],
       "value_type": "text",
       "unit": null,
-      "aliases": [],
-      "language": "en"
-    },
-    {
-      "name": "arrondissements",
-      "description": "The number of arrondissements in the city.",
-      "subject_type": "city",
-      "object_type": "integer",
-      "predicate_aliases": [
-        "arrondissements",
-        "districts"
-      ],
-      "value_type": "integer",
-      "unit": "districts",
       "aliases": [],
       "language": "en"
     }

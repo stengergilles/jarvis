@@ -81,6 +81,150 @@
     },
     {
       "subject": "Brussels",
+      "relation": "has_urban_area_extent",
+      "value": "162 km2",
+      "unit": "km2",
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "covers",
+        "object_span": "162 km2"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s010",
+        "sentence": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
+        "previous_sentence": "Brussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income.",
+        "paragraph": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium. The Brussels-Capital Region is located in the central portion of the country. It is a part of both the French Community of Belgium and the Flemish Community, and is separate from the Flemish Region (Flanders), within which it forms an enclave, and the Walloon Region (Wallonia), located less than 4 km (2.5 mi) south.\nBrussels grew from a small rural settlement on the river Senne to become an important city-region in Europe. Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches. Because of this, its name is sometimes used metonymically to describe the EU and its institutions. The secretariat of the Benelux and the headquarters of NATO are also located in Brussels.\nBrussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income. The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million. Its five times larger metropolitan area has over 2.5 million people, which makes it the largest in Belgium. It is also part of a large diamond-shaped conurbation, extending towards the cities of Ghent, Antwerp and Leuven, as well as the province of Walloon Brabant, in total home to over 5 million people. As Belgium's economic capital and a top financial centre in Western Europe with Euronext Brussels, Brussels is classified as an Alpha global city. It is also a national and international hub for rail, road and air traffic, and is sometimes considered, together with Belgium, as Europe's geographic, economic and cultural crossroads. The Brussels Metro is the only rapid transit system in Belgium. In addition, both its airport and railway stations are the busiest in the country.\nHistorically Dutch-speaking, Brussels saw a language shift to French from the late 19th century. Since its creation in 1989, the Brussels-Capital Region has been officially bilingual in French and Dutch, although French is the majority language and lingua franca. Brussels is also increasingly becoming multilingual. English is spoken widely and many migrants and expatriates speak other languages as well. The Region is governed by the Dilliès government, a broad bilingual coalition of seven parties.\nBrussels is known for its cuisine and gastronomic offer (including its local waffle, its chocolate, French fries and numerous types of beers), as well as its historical and architectural landmarks; some of them are registered as UNESCO World Heritage Sites. Principal attractions include its historic Grand-Place/Grote Markt (main square), Manneken Pis, the Atomium, and cultural institutions such as La Monnaie/De Munt and the Museums of Art and History. Due to its long tradition of Belgian comics, Brussels is also hailed as a capital of the comic strip."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f003",
+      "local_id": "f003",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "has_population",
+      "value": "over 1.2 million",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "has a population of",
+        "object_span": "over 1.2 million"
+      },
+      "source": {
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s010",
+        "sentence": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
+        "previous_sentence": "Brussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income.",
+        "paragraph": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium. The Brussels-Capital Region is located in the central portion of the country. It is a part of both the French Community of Belgium and the Flemish Community, and is separate from the Flemish Region (Flanders), within which it forms an enclave, and the Walloon Region (Wallonia), located less than 4 km (2.5 mi) south.\nBrussels grew from a small rural settlement on the river Senne to become an important city-region in Europe. Since the end of the Second World War, it has been a major centre for international politics and home to numerous international organisations, politicians, diplomats and civil servants. Brussels is the de facto capital of the European Union, as it hosts a number of principal EU institutions, including its administrative-legislative, executive-political, and legislative branches. Because of this, its name is sometimes used metonymically to describe the EU and its institutions. The secretariat of the Benelux and the headquarters of NATO are also located in Brussels.\nBrussels is the most densely populated region in Belgium, and although it has the highest GDP per capita, it has the lowest disposable household income. The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million. Its five times larger metropolitan area has over 2.5 million people, which makes it the largest in Belgium. It is also part of a large diamond-shaped conurbation, extending towards the cities of Ghent, Antwerp and Leuven, as well as the province of Walloon Brabant, in total home to over 5 million people. As Belgium's economic capital and a top financial centre in Western Europe with Euronext Brussels, Brussels is classified as an Alpha global city. It is also a national and international hub for rail, road and air traffic, and is sometimes considered, together with Belgium, as Europe's geographic, economic and cultural crossroads. The Brussels Metro is the only rapid transit system in Belgium. In addition, both its airport and railway stations are the busiest in the country.\nHistorically Dutch-speaking, Brussels saw a language shift to French from the late 19th century. Since its creation in 1989, the Brussels-Capital Region has been officially bilingual in French and Dutch, although French is the majority language and lingua franca. Brussels is also increasingly becoming multilingual. English is spoken widely and many migrants and expatriates speak other languages as well. The Region is governed by the Dilliès government, a broad bilingual coalition of seven parties.\nBrussels is known for its cuisine and gastronomic offer (including its local waffle, its chocolate, French fries and numerous types of beers), as well as its historical and architectural landmarks; some of them are registered as UNESCO World Heritage Sites. Principal attractions include its historic Grand-Place/Grote Markt (main square), Manneken Pis, the Atomium, and cultural institutions such as La Monnaie/De Munt and the Museums of Art and History. Due to its long tradition of Belgian comics, Brussels is also hailed as a capital of the comic strip."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f004",
+      "local_id": "f004",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "has_geographical_position",
+      "value": "the Brussels-Capital Region",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels-Capital Region",
+        "predicate_span": "located in",
+        "object_span": "the Brussels-Capital Region"
+      },
+      "source": {
+        "section_id": "Municipalities",
+        "section": "Municipalities",
+        "quote": "In 1831, Belgium was divided into 2,739 municipalities, including the 19 currently located in the Brussels-Capital Region.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s006",
+        "section": "Municipalities",
+        "paragraph_id": "s006-p001",
+        "sentence_id": "s006-p001-s003",
+        "sentence": "In 1831, Belgium was divided into 2,739 municipalities, including the 19 currently located in the Brussels-Capital Region.",
+        "previous_sentence": "Municipal administration is also conducted by a mayor, a council, and an executive.",
+        "paragraph": "The 19 municipalities (French: communes, Dutch: gemeenten) of the Brussels-Capital Region are political subdivisions with individual responsibilities for the handling of local level duties, such as law enforcement and the upkeep of schools and roads within its borders. Municipal administration is also conducted by a mayor, a council, and an executive.\nIn 1831, Belgium was divided into 2,739 municipalities, including the 19 currently located in the Brussels-Capital Region. Unlike most of the municipalities in Belgium, the ones now located in the Brussels-Capital Region were not merged with others during mergers occurring in 1964, 1970, and 1975. However, a few neighbouring municipalities have been merged into the City of Brussels, including Laeken, Haren and Neder-Over-Heembeek in 1921. These comprise the northern bulge in the municipality. To the south-east is a strip of land along the Avenue Louise/Louizalaan that, in addition to the Bois de la Cambre/Ter Kamerenbos, was annexed from Ixelles in 1864. The Université libre de Bruxelles (ULB)'s Solbosch/Solbos campus is also located in part in the City of Brussels, partially accounting for the bulge at its south-eastern end.\nThe largest municipality in area and population is the City of Brussels, covering 33.09 km2 (12.8 sq mi) and with 198,314 inhabitants; the least populous is Koekelberg with 22,648 inhabitants. The smallest in area is Saint-Josse-ten-Noode, which is only 1.16 km2 (0.4 sq mi), but still has the highest population density in the region, with 23,486/km2 (60,830/sq mi). Watermael-Boitsfort has the lowest population density in the region, with 1,953/km2 (5,060/sq mi).\nThe division of the highly urbanised region into 19 municipalities is somewhat controversial, as most people consider it to be one city. Some politicians mock the \"19 baronies\" and advocate merging the municipalities under one city council and one mayor. This would reduce the number of politicians needed to govern Brussels, and centralise decision-making power, thus lowering the overall running costs. The current municipalities could be transformed into districts with limited responsibilities, similar to the current structure of Antwerp, or to structures of other capitals like the boroughs in London or arrondissements in Paris, to keep politics close to the citizen.\nIn the 2010s, Molenbeek-Saint-Jean gained international attention as the base for Islamist terrorists who carried out attacks in both Paris and Brussels."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f005",
+      "local_id": "f005",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "has_population",
+      "value": "around 1.2 million",
+      "unit": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "has a population of",
+        "object_span": "around 1.2 million"
+      },
+      "source": {
+        "section_id": "Demographics",
+        "section": "Demographics",
+        "quote": "The Brussels-Capital Region has a population of around 1.2 million and has witnessed, in recent years, a remarkable increase in its population.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s011",
+        "section": "Demographics",
+        "paragraph_id": "s011-p002",
+        "sentence_id": "s011-p002-s002",
+        "sentence": "The Brussels-Capital Region has a population of around 1.2 million and has witnessed, in recent years, a remarkable increase in its population.",
+        "previous_sentence": "Brussels is located in one of the most urbanised regions of Europe, between Paris, London, the Rhine-Ruhr (Germany), and the Randstad (Netherlands).",
+        "paragraph": "Brussels is located in one of the most urbanised regions of Europe, between Paris, London, the Rhine-Ruhr (Germany), and the Randstad (Netherlands). The Brussels-Capital Region has a population of around 1.2 million and has witnessed, in recent years, a remarkable increase in its population. In general, the population of Brussels is younger than the national average, and the gap between rich and poor is wider.\nBrussels is the core of a built-up area that extends well beyond the region's limits. Sometimes referred to as the urban area of Brussels (French: aire urbaine de Bruxelles, Dutch: stedelijk gebied van Brussel) or Greater Brussels (French: Grand-Bruxelles, Dutch: Groot-Brussel), this area extends over a large part of the two Brabant provinces, including much of the surrounding arrondissement of Halle-Vilvoorde and some small parts of the arrondissement of Leuven in Flemish Brabant, as well as the northern part of Walloon Brabant.\nThe metropolitan area of Brussels is divided into three levels. Firstly, the central agglomeration (French: agglomération opérationnelle, Dutch: geoperationaliseerde agglomeratie) within the regional borders, with an official population of 1,255,795 inhabitants and an additional 125,000 non-registered people. Adding the closest suburbs (French: banlieues, Dutch: buitenwijken) gives a total population of 1,831,496. Including the outer commuter area (French: zone résidentielle des migrants alternants, Dutch: forensenwoonzone), the population is 2,676,701. Brussels is also part of a wider conurbation extending towards the cities of Ghent, Antwerp, and Leuven, known as the Flemish Diamond, as well as the province of Walloon Brabant, in total home to over 5 million people (a little more than 40% of Belgium's total population)."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f006",
+      "local_id": "f006",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
       "relation": "has_etymology",
       "value": "Brussels sprout",
       "unit": null,
@@ -114,101 +258,6 @@
       "id": "brussels:f007",
       "local_id": "f007",
       "document_id": "brussels"
-    },
-    {
-      "local_id": "bf101",
-      "document_id": "brussels",
-      "subject": "Brussels",
-      "relation": "capital_of",
-      "value": "Belgium",
-      "unit": null,
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "capital of",
-        "object_span": "Belgium"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Brussels, officially the Brussels-Capital Region, is a region of Belgium comprising 19 municipalities, including the City of Brussels, which is the capital of Belgium.",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "brussels:bf101"
-    },
-    {
-      "local_id": "bf102",
-      "document_id": "brussels",
-      "subject": "Brussels",
-      "relation": "population",
-      "value": 1200000,
-      "unit": "people",
-      "qualifiers": {
-        "scope": "region",
-        "approximate": true
-      },
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "population",
-        "object_span": "over 1.2 million"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "brussels:bf102"
-    },
-    {
-      "local_id": "bf103",
-      "document_id": "brussels",
-      "subject": "Brussels",
-      "relation": "area",
-      "value": 162.0,
-      "unit": "km2",
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "covers",
-        "object_span": "162 km2"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "The Brussels Region covers 162 km2 (63 sq mi) and has a population of over 1.2 million.",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "brussels:bf103"
-    },
-    {
-      "local_id": "bf104",
-      "document_id": "brussels",
-      "subject": "Brussels",
-      "relation": "river",
-      "value": "Senne",
-      "unit": null,
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "on the river",
-        "object_span": "Senne"
-      },
-      "source": {
-        "section_id": "Introduction",
-        "section": "Introduction",
-        "quote": "Brussels grew from a small rural settlement on the river Senne to become an important city-region in Europe.",
-        "quote_found": true,
-        "origin": "deterministic_backfill"
-      },
-      "status": "validated",
-      "id": "brussels:bf104"
     }
   ]
 }

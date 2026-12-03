@@ -1,50 +1,32 @@
 # Ministral — base combinée Paris + Bruxelles
 
-Run Kaggle complet, version 3.
+Run Kaggle complet, version 3, **sans backfill**.
 
 ```text
-modèle          Ministral-3-8B-Instruct-2512-Q5_K_M
-runtime         llama.cpp b12110, prebuilt CUDA 12.8
-contexte        8192
-sections        jusqu'à 50 par article
-Paris           extraction LLM : 5 faits, 14 relations
-Bruxelles       extraction LLM : 7 faits, 11 relations
+modèle     Ministral-3-8B-Instruct-2512-Q5_K_M
+runtime    llama.cpp b12110, prebuilt CUDA 12.8
+contexte   8192
+sections   jusqu'à 50 par article
+Paris      5 faits, 14 relations, 3 contrats
+Bruxelles  7 faits, 11 relations, 6 contrats
 ```
 
-L'extraction LLM seule est trop sparse pour répondre aux questions de base :
-Ministral rate notamment les populations, les superficies, les capitales,
-les arrondissements et le fleuve. Un post-traitement déterministe
-(`backfill_key_facts.py`) ajoute uniquement des faits explicitement présents
-dans le texte source, avec la citation exacte, et les marque
-`origin=deterministic_backfill`.
+## Constat
 
-Après backfill :
+L'extraction LLM seule est insuffisante pour les questions de base. Les
+mesures explicites (population, superficie), la capitale et le fleuve ne sont
+pas ou mal extraits. La vérification combinée ne passe que 2 cas sur 11.
 
-```text
-Paris           10 faits, 15 relations, 9 contrats
-Bruxelles        7 faits, 12 relations, 7 contrats
-questions       11/11 PASS
-```
+Le backfill déterministe a été retiré : la base contient uniquement les
+claims produits par Ministral. Les échecs de vérification doivent être
+traités par une amélioration de l'extraction avec le même modèle, pas par
+une correction manuelle des faits.
 
-Questions vérifiées :
+## Prochain plan
 
-- population de Paris ;
-- population de Bruxelles ;
-- comparaison des populations ;
-- capitale de la France ;
-- capitale de la Belgique ;
-- surnom de Paris ;
-- nombre d'arrondissements ;
-- superficie de Paris ;
-- superficie de Bruxelles ;
-- fleuve de Paris ;
-- question piège sur le maire de Londres → abstention.
+Sans changer de modèle :
 
-Nuance Bruxelles : le texte source précise que la Région de Bruxelles-Capitale
-n'est pas elle-même la capitale ; c'est la Ville de Bruxelles qui l'est. La
-base rattache la capitale à Bruxelles comme entité documentaire, ce qui est
-suffisant pour cette question, mais devra être affiné si l'on modélise la
-Ville de Bruxelles séparément.
-
-Les faits LLM restent présents ; le backfill ne remplace pas les claims, il
-complète les mesures et relations manquantes.
+1. renforcer le schéma et le prompt d'extraction ;
+2. ajouter des passes ciblées pour les relations manquantes ;
+3. ajouter des retries par section quand la réponse est vide ;
+4. relancer Paris/Bruxelles et refaire les 11 questions.
