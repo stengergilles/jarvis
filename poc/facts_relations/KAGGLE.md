@@ -79,22 +79,22 @@ lancer le POC complet.
 ## Résultat de référence — Paris + Bruxelles
 
 ```text
-run      : jarvis-poc-ministral, version 4
+run      : jarvis-poc-ministral, version 5
 statut   : COMPLETE
 serveur  : llama.cpp b12110 prebuilt CUDA 12.8
 sections : jusqu'à 50 par article
-registre : 34 relations canoniques/découvertes
-Paris    : 11 faits, 27 relations, 9 contrats
-Bruxelles: 15 faits, 34 relations, 7 contrats
-questions: 6/11 PASS
+registre : 37 relations canoniques/découvertes
+Paris    : 15 faits, 35 relations, 8 contrats
+Bruxelles: 12 faits, 37 relations, 7 contrats
+questions: 9/11 PASS
 ```
 
-Le registre de relations est chargé avant chaque sujet et enrichi après
-découverte. Les schémas Paris/Bruxelles sont ainsi alignés sur les mêmes
-noms canoniques, ce qui a fait passer la vérification de 2/11 à 6/11.
-Les échecs restants sont des problèmes de rappel du modèle, pas de
-divergence de schéma ; ils seront traités par des passes ciblées et des
-retries, avec le même modèle.
+Le pipeline découpe les sections longues, retente les réponses vides,
+normalise `value/unit/precision/qualifiers`, et charge le registre de
+relations avant chaque sujet. La comparaison Paris/Bruxelles ne passe
+encore que 9 questions sur 11 : la superficie 105,4 km² et le fleuve de
+Paris manquent à l'extraction. Le prochain levier est une passe ciblée sur
+ces deux relations, avec le même modèle.
 
 Artefacts versionnés :
 

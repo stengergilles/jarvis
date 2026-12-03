@@ -5,9 +5,10 @@
   "facts": [
     {
       "subject": "Brussels",
-      "relation": "official_name",
+      "relation": "official_regional_name",
       "value": "Brussels-Capital Region",
       "unit": null,
+      "precision": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
@@ -42,15 +43,14 @@
     {
       "subject": "Brussels",
       "relation": "municipalities",
-      "value": "19",
+      "value": 19,
       "unit": "municipalities",
-      "qualifiers": {
-        "type": "municipalities"
-      },
+      "precision": 1,
+      "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
         "predicate_span": "comprising 19 municipalities",
-        "object_span": "19"
+        "object_span": "19 municipalities"
       },
       "source": {
         "section_id": "Introduction",
@@ -79,16 +79,15 @@
     },
     {
       "subject": "Brussels",
-      "relation": "population",
-      "value": "over 1.2 million",
-      "unit": "people",
-      "qualifiers": {
-        "unit": "people"
-      },
+      "relation": "area",
+      "value": 162.0,
+      "unit": "km2",
+      "precision": 1,
+      "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "has a population of over 1.2 million",
-        "object_span": "over 1.2 million"
+        "predicate_span": "The Brussels Region covers 162 km2",
+        "object_span": "162 km2"
       },
       "source": {
         "section_id": "Introduction",
@@ -117,16 +116,18 @@
     },
     {
       "subject": "Brussels",
-      "relation": "area",
-      "value": "162",
-      "unit": "km2",
+      "relation": "population",
+      "value": 1200000,
+      "unit": "people",
+      "precision": 100000,
       "qualifiers": {
-        "unit": "km²"
+        "at_least": true,
+        "scope": "Brussels-Capital Region"
       },
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "covers 162 km2",
-        "object_span": "162"
+        "predicate_span": "has a population of over 1.2 million",
+        "object_span": "over 1.2 million"
       },
       "source": {
         "section_id": "Introduction",
@@ -155,119 +156,10 @@
     },
     {
       "subject": "Brussels",
-      "relation": "etymology",
-      "value": "the Old Dutch Bruocsella, Broekzele or Broeksel",
-      "unit": null,
-      "qualifiers": {
-        "meaning": "'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'"
-      },
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "derives from",
-        "object_span": "the Old Dutch Bruocsella, Broekzele or Broeksel"
-      },
-      "source": {
-        "section_id": "Toponymy",
-        "section": "Toponymy",
-        "quote": "The most common theory of the origin of the name Brussels is that it derives from the Old Dutch Bruocsella, Broekzele or Broeksel, meaning 'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "brussels-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Brussels",
-        "section_id": "s002",
-        "section": "Toponymy",
-        "paragraph_id": "s002-p001",
-        "sentence_id": "s002-p001-s001",
-        "sentence": "=== Etymology === The most common theory of the origin of the name Brussels is that it derives from the Old Dutch Bruocsella, Broekzele or Broeksel, meaning 'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'.",
-        "previous_sentence": null,
-        "paragraph": "=== Etymology ===\nThe most common theory of the origin of the name Brussels is that it derives from the Old Dutch Bruocsella, Broekzele or Broeksel, meaning 'marsh' (bruoc / broek) and 'home, settlement' (sella / zele / sel) or 'settlement in the marsh'. Saint Vindicianus, the Bishop of Cambrai, made the first recorded reference to the place Brosella in 695, when it was still a hamlet. The names of all the municipalities in the Brussels-Capital Region are also of Dutch origin, except for Evere, which is possibly Celtic or Old Frankish."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "brussels:f005",
-      "local_id": "f005",
-      "document_id": "brussels"
-    },
-    {
-      "subject": "Brussels",
-      "relation": "capital_of",
-      "value": "Burgundian Netherlands",
-      "unit": null,
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "Princely Capital of the prosperous Burgundian Netherlands",
-        "object_span": "Burgundian Netherlands"
-      },
-      "source": {
-        "section_id": "History",
-        "section": "History",
-        "quote": "Brussels flourished as the Princely Capital of the prosperous Burgundian Netherlands, also known as the Seventeen Provinces.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "brussels-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Brussels",
-        "section_id": "s003",
-        "section": "History",
-        "paragraph_id": "s003-p005",
-        "sentence_id": "s003-p005-s004",
-        "sentence": "Brabant was integrated into this composite state, and Brussels flourished as the Princely Capital of the prosperous Burgundian Netherlands, also known as the Seventeen Provinces.",
-        "previous_sentence": "Through the marriage of his daughter Mary of Burgundy (who was born in Brussels) to Holy Roman Emperor Maximilian I, the Low Countries fell under Habsburg sovereignty.",
-        "paragraph": "In the 14th century, the marriage between heiress Margaret III, Countess of Flanders, and Philip the Bold, Duke of Burgundy, produced a new Duke of Brabant of the House of Valois, namely Anthony, their son. In 1477, the Burgundian duke Charles the Bold perished in the Battle of Nancy. Through the marriage of his daughter Mary of Burgundy (who was born in Brussels) to Holy Roman Emperor Maximilian I, the Low Countries fell under Habsburg sovereignty. Brabant was integrated into this composite state, and Brussels flourished as the Princely Capital of the prosperous Burgundian Netherlands, also known as the Seventeen Provinces. After the death of Mary in 1482, her son Philip the Handsome succeeded as Duke of Burgundy and Brabant.\nPhilip died in 1506, and he was succeeded by his son Charles V who then also became King of Spain (crowned in the Cathedral of St. Michael and St. Gudula) and even Holy Roman Emperor at the death of his grandfather Maximilian I in 1519. Charles was now the ruler of a Habsburg Empire \"on which the sun never sets\" with Brussels serving as one of his main capitals. It was in the Coudenberg Palace that Charles V was declared of age in 1515, and it was there in 1555 that he abdicated all of his possessions and passed the Habsburg Netherlands to King Philip II of Spain. This palace, famous all over Europe, had greatly expanded since it had first become the seat of the Dukes of Brabant, but it was destroyed by fire in 1731."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "brussels:f006",
-      "local_id": "f006",
-      "document_id": "brussels"
-    },
-    {
-      "subject": "Brussels",
-      "relation": "elevation",
-      "value": "57 m (187 ft)",
-      "unit": "m",
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "average elevation",
-        "object_span": "57 m (187 ft)"
-      },
-      "source": {
-        "section_id": "Geography",
-        "section": "Geography",
-        "quote": "Its average elevation is 57 m (187 ft) above sea level, varying from a low point in the valley of the almost completely covered Senne, which cuts the Brussels-Capital Region from east to west, up to high points in the Sonian Forest, on its southeastern side.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "brussels-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Brussels",
-        "section_id": "s004",
-        "section": "Geography",
-        "paragraph_id": "s004-p002",
-        "sentence_id": "s004-p002-s003",
-        "sentence": "Its average elevation is 57 m (187 ft) above sea level, varying from a low point in the valley of the almost completely covered Senne, which cuts the Brussels-Capital Region from east to west, up to high points in the Sonian Forest, on its southeastern side.",
-        "previous_sentence": "It is located in the heartland of the Brabantian Plateau, about 45 km (28 mi) south of Antwerp (Flanders), and 50 km (31 mi) north of Charleroi (Wallonia).",
-        "paragraph": "Brussels lies in the north-central part of Belgium, about 110 km (68 mi) from the Belgian coast and about 180 km (110 mi) from the country's southern tip. It is located in the heartland of the Brabantian Plateau, about 45 km (28 mi) south of Antwerp (Flanders), and 50 km (31 mi) north of Charleroi (Wallonia). Its average elevation is 57 m (187 ft) above sea level, varying from a low point in the valley of the almost completely covered Senne, which cuts the Brussels-Capital Region from east to west, up to high points in the Sonian Forest, on its southeastern side. In addition to the Senne, tributary streams such as the Maelbeek and the Woluwe, to the east of the region, account for significant elevation differences. Brussels' central boulevards are 15 m (49 ft) above sea level. Contrary to popular belief, the highest point (at 127.5 m (418 ft)) is not near the Place de l'Altitude Cent/Hoogte Honderdplein in Forest, but at the Drève des Deux Montages/Tweebergendreef in the Sonian Forest."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "brussels:f007",
-      "local_id": "f007",
-      "document_id": "brussels"
-    },
-    {
-      "subject": "Brussels",
-      "relation": "capital_of",
+      "relation": "capital_of_belgium",
       "value": "Belgium",
       "unit": null,
+      "precision": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
@@ -295,8 +187,8 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f008",
-      "local_id": "f008",
+      "id": "brussels:f005",
+      "local_id": "f005",
       "document_id": "brussels"
     },
     {
@@ -304,6 +196,7 @@
       "relation": "capital_of",
       "value": "French Community of Belgium",
       "unit": null,
+      "precision": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
@@ -331,8 +224,8 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f009",
-      "local_id": "f009",
+      "id": "brussels:f006",
+      "local_id": "f006",
       "document_id": "brussels"
     },
     {
@@ -340,6 +233,7 @@
       "relation": "capital_of",
       "value": "Flemish Community",
       "unit": null,
+      "precision": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
@@ -367,25 +261,26 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f010",
-      "local_id": "f010",
+      "id": "brussels:f007",
+      "local_id": "f007",
       "document_id": "brussels"
     },
     {
       "subject": "Brussels",
-      "relation": "municipalities",
-      "value": "19",
-      "unit": "municipalities",
+      "relation": "linguistic_communities",
+      "value": 72,
+      "unit": "people",
+      "precision": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "19 municipalities",
-        "object_span": "19"
+        "predicate_span": "governed by",
+        "object_span": "72"
       },
       "source": {
         "section_id": "Brussels-Capital Region",
         "section": "Brussels-Capital Region",
-        "quote": "Before the creation of the Brussels-Capital Region, regional competences in the 19 municipalities were performed by the Brussels Agglomeration.",
+        "quote": "The Brussels-Capital Region is governed by a parliament of 89 members (72 French-speaking, 17 Dutch-speaking—parties are organised on a linguistic basis)",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "brussels-llm"
@@ -395,23 +290,61 @@
         "document": "Brussels",
         "section_id": "s007",
         "section": "Brussels-Capital Region",
-        "paragraph_id": "s007-p005",
-        "sentence_id": "s007-p005-s001",
-        "sentence": "=== Agglomeration === Before the creation of the Brussels-Capital Region, regional competences in the 19 municipalities were performed by the Brussels Agglomeration.",
+        "paragraph_id": "s007-p004",
+        "sentence_id": "s007-p004-s001",
+        "sentence": "The Brussels-Capital Region is governed by a parliament of 89 members (72 French-speaking, 17 Dutch-speaking—parties are organised on a linguistic basis) and an eight-member regional cabinet consisting of a minister-president, four ministers and three state secretaries.",
         "previous_sentence": null,
-        "paragraph": "=== Agglomeration ===\nBefore the creation of the Brussels-Capital Region, regional competences in the 19 municipalities were performed by the Brussels Agglomeration. The Brussels Agglomeration was an administrative division established in 1971. This decentralised administrative public body also assumed jurisdiction over areas that, elsewhere in Belgium, were exercised by municipalities or provinces.\nThe Brussels Agglomeration had a separate legislative council, but the by-laws it enacted did not have legislative status. The only election of the council took place on 21 November 1971. The working of the council was subject to many difficulties caused by the linguistic and socio-economic tensions between the two communities.\nAfter the creation of the Brussels-Capital Region, the Brussels Agglomeration was never formally abolished, although it no longer has a purpose."
+        "paragraph": "The Brussels-Capital Region is governed by a parliament of 89 members (72 French-speaking, 17 Dutch-speaking—parties are organised on a linguistic basis) and an eight-member regional cabinet consisting of a minister-president, four ministers and three state secretaries. The current government under Boris Dilliès comprises seven parties across the social democrat, green, liberal and conservative party spectrum. The coalition negotiations took almost two years, concluding 613 days after the elections and breaking the Belgian record for the longest time to form a government.\nBy law, the cabinet must comprise two French-speaking and two Dutch-speaking ministers, one Dutch-speaking secretary of state and two French-speaking secretaries of state. The minister-president does not count against the language quota, but in practice every minister-president has been a bilingual francophone. The regional parliament can enact ordinances (French: ordonnances, Dutch: ordonnanties), which have equal status as a national legislative act.\nNineteen of the 72 French-speaking members of the Brussels Parliament are also members of the Parliament of the French Community of Belgium, and, until 2004, this was also the case for six Dutch-speaking members, who were at the same time members of the Flemish Parliament. Now, people voting for a Flemish party have to vote separately for six directly elected members of the Flemish Parliament."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f011",
-      "local_id": "f011",
+      "id": "brussels:f008",
+      "local_id": "f008",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "linguistic_communities",
+      "value": 17,
+      "unit": "people",
+      "precision": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "governed by",
+        "object_span": "17 Dutch-speaking"
+      },
+      "source": {
+        "section_id": "Brussels-Capital Region",
+        "section": "Brussels-Capital Region",
+        "quote": "The Brussels-Capital Region is governed by a parliament of 89 members (72 French-speaking, 17 Dutch-speaking—parties are organised on a linguistic basis)",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s007",
+        "section": "Brussels-Capital Region",
+        "paragraph_id": "s007-p004",
+        "sentence_id": "s007-p004-s001",
+        "sentence": "The Brussels-Capital Region is governed by a parliament of 89 members (72 French-speaking, 17 Dutch-speaking—parties are organised on a linguistic basis) and an eight-member regional cabinet consisting of a minister-president, four ministers and three state secretaries.",
+        "previous_sentence": null,
+        "paragraph": "The Brussels-Capital Region is governed by a parliament of 89 members (72 French-speaking, 17 Dutch-speaking—parties are organised on a linguistic basis) and an eight-member regional cabinet consisting of a minister-president, four ministers and three state secretaries. The current government under Boris Dilliès comprises seven parties across the social democrat, green, liberal and conservative party spectrum. The coalition negotiations took almost two years, concluding 613 days after the elections and breaking the Belgian record for the longest time to form a government.\nBy law, the cabinet must comprise two French-speaking and two Dutch-speaking ministers, one Dutch-speaking secretary of state and two French-speaking secretaries of state. The minister-president does not count against the language quota, but in practice every minister-president has been a bilingual francophone. The regional parliament can enact ordinances (French: ordonnances, Dutch: ordonnanties), which have equal status as a national legislative act.\nNineteen of the 72 French-speaking members of the Brussels Parliament are also members of the Parliament of the French Community of Belgium, and, until 2004, this was also the case for six Dutch-speaking members, who were at the same time members of the Flemish Parliament. Now, people voting for a Flemish party have to vote separately for six directly elected members of the Flemish Parliament."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f009",
+      "local_id": "f009",
       "document_id": "brussels"
     },
     {
       "subject": "Brussels",
       "relation": "population",
-      "value": "1.2 million",
+      "value": 1200000,
       "unit": "people",
+      "precision": 100000,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
@@ -439,101 +372,26 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f012",
-      "local_id": "f012",
+      "id": "brussels:f010",
+      "local_id": "f010",
       "document_id": "brussels"
     },
     {
       "subject": "Brussels",
       "relation": "municipalities",
-      "value": "30%",
+      "value": 30,
       "unit": "municipalities",
-      "qualifiers": {
-        "scope": "first ring"
-      },
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "30% of the municipalities in the first ring",
-        "object_span": "30%"
-      },
-      "source": {
-        "section_id": "Parks and green spaces",
-        "section": "Parks and green spaces",
-        "quote": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "brussels-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Brussels",
-        "section_id": "s022",
-        "section": "Parks and green spaces",
-        "paragraph_id": "s022-p001",
-        "sentence_id": "s022-p001-s002",
-        "sentence": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
-        "previous_sentence": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces.",
-        "paragraph": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces. Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.\nMany parks and gardens, both public and privately owned, are scattered throughout the city. In addition to this, the Sonian Forest is located in its southern part and stretches out over the three Belgian regions. As of 2017, it has been inscribed as a UNESCO World Heritage Site, the only Belgian component to the multinational inscription 'Primeval Beech Forests of the Carpathians and Other Regions of Europe'."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "brussels:f013",
-      "local_id": "f013",
-      "document_id": "brussels"
-    },
-    {
-      "subject": "Brussels",
-      "relation": "municipalities",
-      "value": "71%",
-      "unit": "municipalities",
-      "qualifiers": {
-        "scope": "second ring"
-      },
-      "claim": {
-        "subject_span": "Brussels",
-        "predicate_span": "71% of the municipalities in the second ring",
-        "object_span": "71%"
-      },
-      "source": {
-        "section_id": "Parks and green spaces",
-        "section": "Parks and green spaces",
-        "quote": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "brussels-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Brussels",
-        "section_id": "s022",
-        "section": "Parks and green spaces",
-        "paragraph_id": "s022-p001",
-        "sentence_id": "s022-p001-s002",
-        "sentence": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
-        "previous_sentence": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces.",
-        "paragraph": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces. Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.\nMany parks and gardens, both public and privately owned, are scattered throughout the city. In addition to this, the Sonian Forest is located in its southern part and stretches out over the three Belgian regions. As of 2017, it has been inscribed as a UNESCO World Heritage Site, the only Belgian component to the multinational inscription 'Primeval Beech Forests of the Carpathians and Other Regions of Europe'."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "brussels:f014",
-      "local_id": "f014",
-      "document_id": "brussels"
-    },
-    {
-      "subject": "Brussels",
-      "relation": "municipalities",
-      "value": "several",
-      "unit": "municipalities",
+      "precision": 1,
       "qualifiers": {},
       "claim": {
         "subject_span": "Brussels",
-        "predicate_span": "municipalities within the Brussels-Capital Region",
-        "object_span": "several"
+        "predicate_span": "of the municipalities in the first ring",
+        "object_span": "30% of the municipalities in the first ring"
       },
       "source": {
-        "section_id": "Partner cities and regions",
-        "section": "Partner cities and regions",
-        "quote": "Several of the municipalities within the Brussels-Capital Region have symbolic twin city agreements with municipalities elsewhere, but the Brussels Region itself has none.",
+        "section_id": "Parks and green spaces",
+        "section": "Parks and green spaces",
+        "quote": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "brussels-llm"
@@ -541,18 +399,55 @@
       "status": "validated",
       "context": {
         "document": "Brussels",
-        "section_id": "s023",
-        "section": "Partner cities and regions",
-        "paragraph_id": "s023-p001",
-        "sentence_id": "s023-p001-s001",
-        "sentence": "Several of the municipalities within the Brussels-Capital Region have symbolic twin city agreements with municipalities elsewhere, but the Brussels Region itself has none.",
-        "previous_sentence": null,
-        "paragraph": "Several of the municipalities within the Brussels-Capital Region have symbolic twin city agreements with municipalities elsewhere, but the Brussels Region itself has none. Besides cooperation with many other cities and regions through such institutions as the Assembly of European Regions and the European Forum for Urban Security, Brussels has direct bilateral cooperation or development agreements with the following cities and regions:"
+        "section_id": "s022",
+        "section": "Parks and green spaces",
+        "paragraph_id": "s022-p001",
+        "sentence_id": "s022-p001-s002",
+        "sentence": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
+        "previous_sentence": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces.",
+        "paragraph": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces. Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.\nMany parks and gardens, both public and privately owned, are scattered throughout the city. In addition to this, the Sonian Forest is located in its southern part and stretches out over the three Belgian regions. As of 2017, it has been inscribed as a UNESCO World Heritage Site, the only Belgian component to the multinational inscription 'Primeval Beech Forests of the Carpathians and Other Regions of Europe'."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "brussels:f015",
-      "local_id": "f015",
+      "id": "brussels:f011",
+      "local_id": "f011",
+      "document_id": "brussels"
+    },
+    {
+      "subject": "Brussels",
+      "relation": "municipalities",
+      "value": 71,
+      "unit": "municipalities",
+      "precision": 1,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Brussels",
+        "predicate_span": "of the municipalities in the second ring",
+        "object_span": "71% of the municipalities in the second ring"
+      },
+      "source": {
+        "section_id": "Parks and green spaces",
+        "section": "Parks and green spaces",
+        "quote": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "brussels-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Brussels",
+        "section_id": "s022",
+        "section": "Parks and green spaces",
+        "paragraph_id": "s022-p001",
+        "sentence_id": "s022-p001-s002",
+        "sentence": "Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.",
+        "previous_sentence": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces.",
+        "paragraph": "Brussels is one of the greenest capitals in Europe, with over 8,000 hectares of green spaces. Vegetation cover and natural areas are higher in the outskirts, where they have limited the peri-urbanisation of the capital, but they decrease sharply towards the centre of Brussels; 10% in the central Pentagon, 30% of the municipalities in the first ring, and 71% of the municipalities in the second ring are occupied by green spaces.\nMany parks and gardens, both public and privately owned, are scattered throughout the city. In addition to this, the Sonian Forest is located in its southern part and stretches out over the three Belgian regions. As of 2017, it has been inscribed as a UNESCO World Heritage Site, the only Belgian component to the multinational inscription 'Primeval Beech Forests of the Carpathians and Other Regions of Europe'."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "brussels:f012",
+      "local_id": "f012",
       "document_id": "brussels"
     }
   ]

@@ -26,23 +26,11 @@
       "temporal_policy": "all",
       "ambiguity_policy": "list_with_qualifiers",
       "conflict_policy": "show_all_sources",
-      "max_items": 4,
-      "multi_valued": false
-    },
-    {
-      "relation": "elevation",
-      "question_types": [
-        "how_many"
-      ],
-      "default_scope": null,
-      "temporal_policy": "all",
-      "ambiguity_policy": "scalar",
-      "conflict_policy": "show_all_sources",
       "max_items": 2,
       "multi_valued": false
     },
     {
-      "relation": "etymology",
+      "relation": "capital_of_belgium",
       "question_types": [
         "what",
         "which",
@@ -56,6 +44,20 @@
       "multi_valued": false
     },
     {
+      "relation": "linguistic_communities",
+      "question_types": [
+        "what",
+        "which",
+        "yes_no"
+      ],
+      "default_scope": null,
+      "temporal_policy": "all",
+      "ambiguity_policy": "list_with_qualifiers",
+      "conflict_policy": "show_all_sources",
+      "max_items": 2,
+      "multi_valued": false
+    },
+    {
       "relation": "municipalities",
       "question_types": [
         "how_many"
@@ -64,11 +66,11 @@
       "temporal_policy": "all",
       "ambiguity_policy": "list_with_qualifiers",
       "conflict_policy": "show_all_sources",
-      "max_items": 4,
+      "max_items": 3,
       "multi_valued": false
     },
     {
-      "relation": "official_name",
+      "relation": "official_regional_name",
       "question_types": [
         "what",
         "which",
@@ -88,7 +90,7 @@
       ],
       "default_scope": null,
       "temporal_policy": "all",
-      "ambiguity_policy": "list_with_qualifiers",
+      "ambiguity_policy": "scalar",
       "conflict_policy": "show_all_sources",
       "max_items": 2,
       "multi_valued": false

@@ -4,50 +4,57 @@
     "brussels"
   ],
   "case_count": 11,
-  "passed": 6,
-  "failed": 5,
+  "passed": 9,
+  "failed": 2,
   "cases": [
     {
       "question": "What is the population of Paris?",
       "expect": "Paris population with a number",
-      "passed": false,
-      "status": "abstain",
-      "answer": "No fact found.",
+      "passed": true,
+      "status": "qualify",
+      "answer": "default: 2250000 people (2011); including_immigrants_and_descendants_with_at_least_one_immigrant_parent_excluding_french_people_born_in_overseas_france_and_their_direct_descendants: 6000000 people",
       "relation": "population",
       "subjects": [
         "Paris"
       ],
-      "facts": []
+      "facts": [
+        "paris:f005",
+        "paris:f012",
+        "paris:f014"
+      ]
     },
     {
       "question": "What is the population of Brussels?",
       "expect": "Brussels population with a number",
-      "passed": false,
-      "status": "conflict",
-      "answer": "default: over 1.2 million people; default: 1.2 million people",
+      "passed": true,
+      "status": "qualify",
+      "answer": "brussels_capital_region: at least 1200000 people; default: 1200000 people",
       "relation": "population",
       "subjects": [
         "Brussels"
       ],
       "facts": [
-        "brussels:f003",
-        "brussels:f012"
+        "brussels:f004",
+        "brussels:f010"
       ]
     },
     {
       "question": "Compare the population of Paris and Brussels",
       "expect": "comparison with both subjects",
-      "passed": false,
+      "passed": true,
       "status": "comparison",
-      "answer": "Brussels: default: over 1.2 million people; default: 1.2 million people",
+      "answer": "Paris: default: 2250000 people (2011); including_immigrants_and_descendants_with_at_least_one_immigrant_parent_excluding_french_people_born_in_overseas_france_and_their_direct_descendants: 6000000 people; Brussels: brussels_capital_region: at least 1200000 people; default: 1200000 people",
       "relation": "population",
       "subjects": [
         "Paris",
         "Brussels"
       ],
       "facts": [
-        "brussels:f003",
-        "brussels:f012"
+        "paris:f005",
+        "paris:f012",
+        "paris:f014",
+        "brussels:f004",
+        "brussels:f010"
       ]
     },
     {
@@ -70,12 +77,12 @@
       "passed": true,
       "status": "answered",
       "answer": "Brussels is the capital of Belgium.",
-      "relation": "capital_of",
+      "relation": "capital_of_belgium",
       "subjects": [
         "Brussels"
       ],
       "facts": [
-        "brussels:f008"
+        "brussels:f005"
       ]
     },
     {
@@ -83,7 +90,7 @@
       "expect": "City of Light",
       "passed": true,
       "status": "answered",
-      "answer": "default: the \"City of Light\"",
+      "answer": "default: City of Light",
       "relation": "nickname",
       "subjects": [
         "Paris"
@@ -96,15 +103,17 @@
       "question": "How many arrondissements does Paris have?",
       "expect": "20/twenty",
       "passed": true,
-      "status": "qualify",
-      "answer": "clockwise_spiralling_municipal_boroughs: 20 districts; default: 20 districts",
+      "status": "conflict",
+      "answer": "default: 20 districts; default: 4 districts; in_1860: 8 districts; ... 1 more variants",
       "relation": "arrondissements",
       "subjects": [
         "Paris"
       ],
       "facts": [
-        "paris:f006",
-        "paris:f008"
+        "paris:f003",
+        "paris:f004",
+        "paris:f008",
+        "paris:f009"
       ]
     },
     {
@@ -112,13 +121,13 @@
       "expect": "105.4",
       "passed": false,
       "status": "qualify",
-      "answer": "excluding_outlying_parks_bois_boulogne_and_bois_vincennes: about 87 km2 (34 sq mi) km2; from_1860_annexation: 78 km2 (30 sq mi) km2 (1860)",
+      "answer": "excluding_outlying_parks_bois_boulogne_and_bois_vincennes: 87.0 km2; from_1860_area: 78.0 km2 (1860)",
       "relation": "area",
       "subjects": [
         "Paris"
       ],
       "facts": [
-        "paris:f004",
+        "paris:f006",
         "paris:f007"
       ]
     },
@@ -127,13 +136,13 @@
       "expect": "a non-empty Brussels area answer",
       "passed": true,
       "status": "answered",
-      "answer": "default: 162 km2",
+      "answer": "default: 162.0 km2",
       "relation": "area",
       "subjects": [
         "Brussels"
       ],
       "facts": [
-        "brussels:f004"
+        "brussels:f003"
       ]
     },
     {

@@ -8,6 +8,7 @@
       "relation": "capital_of",
       "value": "France",
       "unit": null,
+      "precision": null,
       "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
@@ -42,20 +43,19 @@
     {
       "subject": "Paris",
       "relation": "nickname",
-      "value": "the \"City of Light\"",
+      "value": "City of Light",
       "unit": null,
-      "qualifiers": {
-        "reason": "mainly due to its leading role in the Age of Enlightenment"
-      },
+      "precision": null,
+      "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
         "predicate_span": "nicknamed",
-        "object_span": "\"City of Light\""
+        "object_span": "the \"City of Light\""
       },
       "source": {
         "section_id": "Introduction",
         "section": "Introduction",
-        "quote": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment",
+        "quote": "Paris is nicknamed the \"City of Light\"",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -79,19 +79,20 @@
     },
     {
       "subject": "Paris",
-      "relation": "etymology",
-      "value": "its early inhabitants, the Parisii",
-      "unit": null,
+      "relation": "arrondissements",
+      "value": 20,
+      "unit": "districts",
+      "precision": 1.0,
       "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "derived from",
-        "object_span": "its early inhabitants, the Parisii"
+        "predicate_span": "twenty arrondissements",
+        "object_span": "twenty"
       },
       "source": {
-        "section_id": "Etymology",
-        "section": "Etymology",
-        "quote": "The name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period.",
+        "section_id": "Introduction",
+        "section": "Introduction",
+        "quote": "Administratively, Paris is divided into twenty arrondissements (districts)",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -99,13 +100,13 @@
       "status": "validated",
       "context": {
         "document": "Paris",
-        "section_id": "s002",
-        "section": "Etymology",
-        "paragraph_id": "s002-p001",
-        "sentence_id": "s002-p001-s003",
-        "sentence": "The name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period.",
-        "previous_sentence": "During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').",
-        "paragraph": "The ancient oppidum that corresponds to the modern city of Paris was first mentioned in the mid-1st century BC by Julius Caesar as Lutetia Parisiorum ('Lutetia of the Parisii') and is later attested as Parision in the 5th century AD, then as Paris in 1265. During the Roman period, it was commonly known as Lutetia in Latin, which is interpreted as either stemming from the Celtic root *lukot- ('mouse'), or from *luto- ('marsh, swamp').\nThe name Paris is derived from its early inhabitants, the Parisii, a Gallic tribe from the Iron Age and the Roman period. The meaning of the Gaulish ethnonym remains debated. According to Xavier Delamarre, it may derive from the Celtic root pario- ('cauldron'). Alfred Holder interpreted the name as 'the makers' or 'the commanders', by comparing it to the Welsh peryff ('lord, commander'), both possibly descending from a Proto-Celtic form reconstructed as *kwar-is-io-. Alternatively, Pierre-Yves Lambert proposed to translate Parisii as the 'spear people', by connecting the first element to the Old Irish carr ('spear'), derived from an earlier *kwar-sā.\nResidents of the city are known by the demonym \"Parisiens\" ([paʁizjɛ̃] ) in French, and as \"Parisians\" in English. They are also pejoratively called Parigots ([paʁiɡo] ) in the former language."
+        "section_id": "s001",
+        "section": "Introduction",
+        "paragraph_id": "s001-p001",
+        "sentence_id": "s001-p001-s004",
+        "sentence": "Administratively, Paris is divided into twenty arrondissements (districts), each with their own cultural identity.",
+        "previous_sentence": "Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.",
+        "paragraph": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023). Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.\nAdministratively, Paris is divided into twenty arrondissements (districts), each with their own cultural identity. Haussmann's renovation of Paris, which created new boulevards, parks, and public works, gave birth to a modern city known as the \"capital of the 19th century\". Paris is a major railway, motorway, and air-transport hub; in 2024 Charles de Gaulle Airport was the EU's busiest airport. Paris has one of the most sustainable transportation systems in the world and is one of only two cities that have received the Sustainable Transport Award twice. Its Art Nouveau-decorated Métro has become a symbol of the city. Paris is known for its museums and architectural landmarks: the Louvre is the largest and most-visited museum in the world; the Musée d'Orsay, Musée Marmottan Monet, and Musée de l'Orangerie are noted for their collections of French Impressionist art, while the Musée National d'Art Moderne, Musée Rodin, and Musée Picasso are noted for their collections of modern and contemporary art. Parts of the city along the Seine have been designated a UNESCO World Heritage Site since 1991.\nThe president of France and both houses of the French Parliament sit in Paris. Paris is home to several United Nations organisations, including UNESCO, as well as other international organisations such as the OECD, the International Bureau of Weights and Measures (in neighbouring Saint-Cloud), the International Energy Agency, the Organisation internationale de la Francophonie, the International Federation for Human Rights, and the Fédération internationale de l'Automobile, along with European bodies such as the European Space Agency, the European Banking Authority, and the European Securities and Markets Authority. The city hosts many sporting events, such as the French Open, and is the home of the association football club Paris Saint-Germain and the multisports club Stade Français. Paris has also hosted the Summer Olympics three times, in 1900, 1924 and 2024."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
@@ -115,16 +116,95 @@
     },
     {
       "subject": "Paris",
+      "relation": "arrondissements",
+      "value": 8,
+      "unit": "districts",
+      "precision": 1.0,
+      "qualifiers": {
+        "scope": "in 1860"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "created eight new arrondissements",
+        "object_span": "eight new arrondissements"
+      },
+      "source": {
+        "section_id": "History",
+        "section": "History",
+        "quote": "In 1860, Napoleon III annexed the surrounding towns and created eight new arrondissements, expanding Paris to its current limits.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s003",
+        "section": "History",
+        "paragraph_id": "s003-p011",
+        "sentence_id": "s003-p011-s005",
+        "sentence": "In 1860, Napoleon III annexed the surrounding towns and created eight new arrondissements, expanding Paris to its current limits.",
+        "previous_sentence": "His successor, Napoleon III, alongside the newly appointed prefect of the Seine, Georges-Eugène Haussmann, launched a huge public works project to build wide new boulevards, a new opera house, a central market, new aqueducts, sewers and parks, including the Bois de Boulogne and Bois de Vincennes.",
+        "paragraph": "During the Restoration, the bridges and squares of Paris were returned to their pre-Revolution names; the July Revolution in 1830, commemorated by the July Column on the Place de la Bastille, brought to power a constitutional monarch, Louis Philippe I. The first railway line to Paris opened in 1837, beginning a new period of massive migration from the provinces to the city. In 1848, Louis-Philippe was overthrown by a popular uprising in the streets of Paris. His successor, Napoleon III, alongside the newly appointed prefect of the Seine, Georges-Eugène Haussmann, launched a huge public works project to build wide new boulevards, a new opera house, a central market, new aqueducts, sewers and parks, including the Bois de Boulogne and Bois de Vincennes. In 1860, Napoleon III annexed the surrounding towns and created eight new arrondissements, expanding Paris to its current limits.\nDuring the Franco-Prussian War (1870–1871), Paris was besieged by the Prussian Army. Following several months of blockade, hunger, and then bombardment by the Prussians, the city was forced to surrender on 28 January 1871. After seizing power in Paris on 28 March, a revolutionary government known as the Paris Commune held power for two months, before being harshly suppressed by the French army during the \"Bloody Week\" at the end of May 1871.\nIn the late 19th century, Paris hosted two major international expositions: the 1889 Universal Exposition, which featured the new Eiffel Tower, was held to mark the centennial of the French Revolution; and the 1900 Universal Exposition gave Paris the Pont Alexandre III, the Grand Palais, the Petit Palais and the first Paris Métro line. Paris became the laboratory of Naturalism (Émile Zola) and Symbolism (Charles Baudelaire and Paul Verlaine), and of Impressionism in art (Courbet, Manet, Monet, Renoir)."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f004",
+      "local_id": "f004",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "population",
+      "value": 2250000,
+      "unit": "people",
+      "precision": 10000,
+      "qualifiers": {
+        "date": "2011"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "population",
+        "object_span": "2.25 million"
+      },
+      "source": {
+        "section_id": "History",
+        "section": "History",
+        "quote": "In the early 21st century, the population of Paris began to increase slowly again, as more young people moved into the city. It reached 2.25 million in 2011.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s003",
+        "section": "History",
+        "paragraph_id": "s003-p014",
+        "sentence_id": "s003-p014-s020",
+        "sentence": "In the early 21st century, the population of Paris began to increase slowly again, as more young people moved into the city.",
+        "previous_sentence": "Most of the postwar presidents of the Fifth Republic wanted to leave their own monuments in Paris; President Georges Pompidou started the Centre Georges Pompidou (1977), Valéry Giscard d'Estaing began the Musée d'Orsay (1986); President François Mitterrand had the Opéra Bastille built (1985–1989), the new site of the Bibliothèque nationale de France (1996), the Arche de la Défense (1985–1989) in La Défense, as well as the Louvre Pyramid with its underground courtyard (1983–1989); Jacques Chirac (2006), the Musée du quai Branly.",
+        "paragraph": "On 14 June 1940, the German army marched into Paris, which had been declared an \"open city\". On 16–17 July 1942, following German orders, the French police and gendarmes arrested 12,884 Jews, including 4,115 children, and confined them during five days at the Vel d'Hiv, from which they were transported by train to the extermination camp at Auschwitz. None of the children came back. On 25 August 1944, the city was liberated by the French 2nd Armoured Division and the 4th Infantry Division of the United States Army. General Charles de Gaulle led a huge and emotional crowd down the Champs Élysées towards Notre Dame de Paris and made a rousing speech from the Hôtel de Ville.\nParis became involved in the Algerian War for independence, which occurred in the 1950s and 1960s; in August 1961, the pro-independence FLN, targeted and killed 11 Paris policemen, leading to the imposition of a curfew on Muslims of Algeria (who, at that time, were French citizens). On 17 October 1961, an unauthorised but peaceful protest demonstration of Algerians against the curfew led to violent confrontations between the police and demonstrators, in which at least 40 people were killed. The anti-independence Organisation armée secrète (OAS) carried out a series of bombings in Paris throughout 1961 and 1962.\nIn May 1968, protesting students occupied the Sorbonne and put up barricades in the Latin Quarter. Thousands of Parisian blue-collar workers joined the students, and the movement grew into a two-week general strike. Supporters of the government won the June elections by a large majority. The May 1968 events in France resulted in the break-up of the University of Paris into 13 independent campuses. In 1975, the National Assembly changed the status of Paris to that of other French cities and, on 25 March 1977, Jacques Chirac became the first elected mayor of Paris since 1793.\nThe Tour Maine-Montparnasse, the tallest building in the city at 57 storeys and 210 m (689 ft) high, was built between 1969 and 1973. It was highly controversial, and it remains the only building in the centre of the city over 32 storeys high. The population of Paris dropped from 2,850,000 in 1954 to 2,152,000 in 1990, as middle-class families moved to the suburbs. A suburban railway network, the RER (Réseau Express Régional), was built to complement the Métro; the Périphérique expressway encircling the city was completed in 1973. The bank of the Seine in the city centre, which includes the Louvre and the Eiffel Tower was classified as a UNESCO World Heritage Site in 1991.\nMost of the postwar presidents of the Fifth Republic wanted to leave their own monuments in Paris; President Georges Pompidou started the Centre Georges Pompidou (1977), Valéry Giscard d'Estaing began the Musée d'Orsay (1986); President François Mitterrand had the Opéra Bastille built (1985–1989), the new site of the Bibliothèque nationale de France (1996), the Arche de la Défense (1985–1989) in La Défense, as well as the Louvre Pyramid with its underground courtyard (1983–1989); Jacques Chirac (2006), the Musée du quai Branly.\nIn the early 21st century, the population of Paris began to increase slowly again, as more young people moved into the city. It reached 2.25 million in 2011. In March 2001, Bertrand Delanoë became the first socialist mayor; he was re-elected in March 2008. Bertrand Delanoë also transformed a section of the highway along the Left Bank of the Seine into an urban promenade and park, the Promenade des Berges de la Seine, which he inaugurated in June 2013."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f005",
+      "local_id": "f005",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
       "relation": "area",
-      "value": "about 87 km2 (34 sq mi)",
+      "value": 87.0,
       "unit": "km2",
+      "precision": 1,
       "qualifiers": {
         "scope": "excluding the outlying parks of Bois de Boulogne and Bois de Vincennes"
       },
       "claim": {
         "subject_span": "Paris",
         "predicate_span": "covers",
-        "object_span": "about 87 km2 (34 sq mi)"
+        "object_span": "87 km2"
       },
       "source": {
         "section_id": "Geography",
@@ -147,82 +227,6 @@
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
-      "id": "paris:f004",
-      "local_id": "f004",
-      "document_id": "paris"
-    },
-    {
-      "subject": "Paris",
-      "relation": "elevation",
-      "value": "35 m (115 ft)",
-      "unit": "m",
-      "qualifiers": {
-        "scope": "lowest point"
-      },
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "above sea level",
-        "object_span": "35 m (115 ft)"
-      },
-      "source": {
-        "section_id": "Geography",
-        "section": "Geography",
-        "quote": "Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "paris-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Paris",
-        "section_id": "s004",
-        "section": "Geography",
-        "paragraph_id": "s004-p001",
-        "sentence_id": "s004-p001-s004",
-        "sentence": "Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level.",
-        "previous_sentence": "Paris is spread widely on both banks of the river.",
-        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "paris:f005",
-      "local_id": "f005",
-      "document_id": "paris"
-    },
-    {
-      "subject": "Paris",
-      "relation": "arrondissements",
-      "value": "20",
-      "unit": "districts",
-      "qualifiers": {
-        "scope": "clockwise-spiralling municipal boroughs"
-      },
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "arrondissements",
-        "object_span": "20"
-      },
-      "source": {
-        "section_id": "Geography",
-        "section": "Geography",
-        "quote": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "paris-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Paris",
-        "section_id": "s004",
-        "section": "Geography",
-        "paragraph_id": "s004-p001",
-        "sentence_id": "s004-p001-s007",
-        "sentence": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
-        "previous_sentence": "Excluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique.",
-        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
       "id": "paris:f006",
       "local_id": "f006",
       "document_id": "paris"
@@ -230,16 +234,17 @@
     {
       "subject": "Paris",
       "relation": "area",
-      "value": "78 km2 (30 sq mi)",
+      "value": 78.0,
       "unit": "km2",
+      "precision": 1,
       "qualifiers": {
-        "scope": "from the 1860 annexation",
+        "scope": "from the 1860 area",
         "date": "1860"
       },
       "claim": {
         "subject_span": "Paris",
         "predicate_span": "area",
-        "object_span": "78 km2 (30 sq mi)"
+        "object_span": "78 km2"
       },
       "source": {
         "section_id": "Geography",
@@ -269,18 +274,58 @@
     {
       "subject": "Paris",
       "relation": "arrondissements",
-      "value": "20",
+      "value": 20,
       "unit": "districts",
+      "precision": 1,
+      "qualifiers": {
+        "scope": "municipal boroughs"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "20 clockwise-spiralling arrondissements",
+        "object_span": "20"
+      },
+      "source": {
+        "section_id": "Geography",
+        "section": "Geography",
+        "quote": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s004",
+        "section": "Geography",
+        "paragraph_id": "s004-p001",
+        "sentence_id": "s004-p001-s007",
+        "sentence": "Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs).",
+        "previous_sentence": "Excluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique.",
+        "paragraph": "Paris is located in northern central France, in a north-bending arc of the river Seine, whose crest includes two islands, the Île Saint-Louis and the larger Île de la Cité, which form the oldest part of Paris. The river's mouth on the English Channel (La Manche) is about 233 mi (375 km) downstream from Paris. Paris is spread widely on both banks of the river. Overall, Paris is relatively flat, and the lowest point is 35 m (115 ft) above sea level. Paris has several prominent hills, the highest of which is Montmartre at 130 m (427 ft).\nExcluding the outlying parks of Bois de Boulogne and Bois de Vincennes, Paris covers an oval measuring about 87 km2 (34 sq mi) in area, enclosed by the 35 km (22 mi) ring road, the Boulevard Périphérique. Paris's last major annexation of outlying territories in 1860 gave it its modern form, and created the 20 clockwise-spiralling arrondissements (municipal boroughs). From the 1860 area of 78 km2 (30 sq mi), the city limits were expanded marginally to 86.9 km2 (33.6 sq mi) in the 1920s. In 1929, the Bois de Boulogne and Bois de Vincennes forest parks were annexed to the city, bringing its area to about 105 km2 (41 sq mi). The metropolitan area is 2,300 km2 (890 sq mi)."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f008",
+      "local_id": "f008",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "arrondissements",
+      "value": 4,
+      "unit": "districts",
+      "precision": 1.0,
       "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "20 arrondissements",
-        "object_span": "20"
+        "predicate_span": "first four arrondissements",
+        "object_span": "four"
       },
       "source": {
         "section_id": "Administration",
         "section": "Administration",
-        "quote": "The voters of each of the city's 20 arrondissements elect members to the Conseil de Paris",
+        "quote": "The creation of Paris Centre, a unified administrative division with a single mayor covering the first four arrondissements",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -291,46 +336,10 @@
         "section_id": "s005",
         "section": "Administration",
         "paragraph_id": "s005-p003",
-        "sentence_id": "s005-p003-s002",
-        "sentence": "The voters of each of the city's 20 arrondissements elect members to the Conseil de Paris (Council of Paris), which elects the mayor.",
-        "previous_sentence": "The mayor of Paris is elected indirectly by Paris voters.",
+        "sentence_id": "s005-p003-s013",
+        "sentence": "The creation of Paris Centre, a unified administrative division with a single mayor covering the first four arrondissements, took effect with the said 2020 election.",
+        "previous_sentence": "As of 1996, there were 20 arrondissement mayors and 120 deputy mayors.",
         "paragraph": "The mayor of Paris is elected indirectly by Paris voters. The voters of each of the city's 20 arrondissements elect members to the Conseil de Paris (Council of Paris), which elects the mayor. The council is composed of 163 members. Each arrondissement is allocated a number of seats proportional to its population, from 10 members for each of the least-populated arrondissements to 34 members for the most populated. The council is elected using closed list proportional representation in a two-round system.\nParty lists winning an absolute majority in the first round – or at least a plurality in the second round – automatically win half the seats of an arrondissement. The remaining half of the seats are distributed proportionally to all lists which win at least 5% of the vote, using the highest averages method. This ensures that the winning party or coalition always wins a majority of the seats, even if they do not win an absolute majority of the vote.\nBefore the 2020 Paris municipal election, each of Paris's 20 arrondissements had its own town hall and a directly elected council (conseil d'arrondissement), which elects an arrondissement mayor. The council of each arrondissement is composed of members of the Conseil de Paris, and members who serve only on the council of the arrondissement. The number of deputy mayors in each arrondissement varies depending on its population. As of 1996, there were 20 arrondissement mayors and 120 deputy mayors. The creation of Paris Centre, a unified administrative division with a single mayor covering the first four arrondissements, took effect with the said 2020 election. The other 16 arrondissements continue to have their own mayors."
-      },
-      "subject_source": "explicit",
-      "antecedent_quote": null,
-      "id": "paris:f008",
-      "local_id": "f008",
-      "document_id": "paris"
-    },
-    {
-      "subject": "Paris",
-      "relation": "major_sports_clubs",
-      "value": "the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France",
-      "unit": null,
-      "qualifiers": {},
-      "claim": {
-        "subject_span": "Paris",
-        "predicate_span": "major sports clubs are",
-        "object_span": "the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France"
-      },
-      "source": {
-        "section_id": "Sports",
-        "section": "Sports",
-        "quote": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France.",
-        "quote_found": true,
-        "origin": "llm_claim",
-        "task_id": "paris-llm"
-      },
-      "status": "validated",
-      "context": {
-        "document": "Paris",
-        "section_id": "s010",
-        "section": "Sports",
-        "paragraph_id": "s010-p001",
-        "sentence_id": "s010-p001-s001",
-        "sentence": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France.",
-        "previous_sentence": null,
-        "paragraph": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France. The 80,000-seat Stade de France, built for the 1998 FIFA World Cup, is located just north of Paris in the commune of Saint-Denis. It is used for football, rugby union, and track and field athletics. It hosts the France national football team for friendlies and major tournaments qualifiers, the French national rugby team's home matches of the Six Nations Championship, and several important matches of the Stade Français rugby team. The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.\nRugby league is not as popular in Paris as in other areas of France. Despite this, the capital has hosted several major events in the sport's history since the country's first game, an exhibition match between the Australia national team and a British League Select XIII, in December 1933. The Rugby League World Cup was first held in 1954 with the Parc des Princes hosting the opening match and the final in which France finished as runners-up to Great Britain. The newly rebuilt Parc des Princes was later used for a group game of the 1972 Rugby League World Cup. A rugby league department of PSG was created to participate in the Super League. In 2006, Catalans Dragons became the first French side to enter the British rugby league system following PSG's withdrawal."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
@@ -340,23 +349,32 @@
     },
     {
       "subject": "Paris",
-      "relation": "sports_club",
-      "value": "Paris FC and Red Star FC",
+      "relation": "international_organisations",
+      "value": [
+        "UNESCO",
+        "Organisation for Economic Co-operation and Development",
+        "International Chamber of Commerce",
+        "Paris Club",
+        "European Space Agency",
+        "International Energy Agency",
+        "Organisation internationale de la Francophonie",
+        "European Union Institute for Security Studies",
+        "International Bureau of Weights and Measures",
+        "International Exhibition Bureau",
+        "International Federation for Human Rights"
+      ],
       "unit": null,
-      "qualifiers": {
-        "scope": [
-          "city and closer suburbs"
-        ]
-      },
+      "precision": null,
+      "qualifiers": {},
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "football club",
-        "object_span": "Paris FC and Red Star FC"
+        "predicate_span": "international organisations",
+        "object_span": "UNESCO, the Organisation for Economic Co-operation and Development, the International Chamber of Commerce, the Paris Club, the European Space Agency, the International Energy Agency, the Organisation internationale de la Francophonie, the European Union Institute for Security Studies, the International Bureau of Weights and Measures, the International Exhibition Bureau, and the International Federation for Human Rights"
       },
       "source": {
-        "section_id": "Sports",
-        "section": "Sports",
-        "quote": "The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.",
+        "section_id": "Administration",
+        "section": "Administration",
+        "quote": "Paris and its region host the headquarters of several international organisations, including UNESCO, the Organisation for Economic Co-operation and Development, the International Chamber of Commerce, the Paris Club, the European Space Agency, the International Energy Agency, the Organisation internationale de la Francophonie, the European Union Institute for Security Studies, the International Bureau of Weights and Measures, the International Exhibition Bureau, and the International Federation for Human Rights.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -364,13 +382,13 @@
       "status": "validated",
       "context": {
         "document": "Paris",
-        "section_id": "s010",
-        "section": "Sports",
-        "paragraph_id": "s010-p001",
-        "sentence_id": "s010-p001-s005",
-        "sentence": "The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.",
-        "previous_sentence": "It hosts the France national football team for friendlies and major tournaments qualifiers, the French national rugby team's home matches of the Six Nations Championship, and several important matches of the Stade Français rugby team.",
-        "paragraph": "Paris's major sports clubs are the association football club Paris Saint-Germain F.C. (PSG) and the multisports clubs Stade Français and Racing Club de France. The 80,000-seat Stade de France, built for the 1998 FIFA World Cup, is located just north of Paris in the commune of Saint-Denis. It is used for football, rugby union, and track and field athletics. It hosts the France national football team for friendlies and major tournaments qualifiers, the French national rugby team's home matches of the Six Nations Championship, and several important matches of the Stade Français rugby team. The city and closer suburbs have several other professional and amateur football clubs, including Paris FC and Red Star FC.\nRugby league is not as popular in Paris as in other areas of France. Despite this, the capital has hosted several major events in the sport's history since the country's first game, an exhibition match between the Australia national team and a British League Select XIII, in December 1933. The Rugby League World Cup was first held in 1954 with the Parc des Princes hosting the opening match and the final in which France finished as runners-up to Great Britain. The newly rebuilt Parc des Princes was later used for a group game of the 1972 Rugby League World Cup. A rugby league department of PSG was created to participate in the Super League. In 2006, Catalans Dragons became the first French side to enter the British rugby league system following PSG's withdrawal."
+        "section_id": "s005",
+        "section": "Administration",
+        "paragraph_id": "s005-p009",
+        "sentence_id": "s005-p009-s005",
+        "sentence": "Paris and its region host the headquarters of several international organisations, including UNESCO, the Organisation for Economic Co-operation and Development, the International Chamber of Commerce, the Paris Club, the European Space Agency, the International Energy Agency, the Organisation internationale de la Francophonie, the European Union Institute for Security Studies, the International Bureau of Weights and Measures, the International Exhibition Bureau, and the International Federation for Human Rights.",
+        "previous_sentence": "The Constitutional Council, an advisory body with ultimate authority on the constitutionality of laws and government decrees, meets in the Montpensier wing of the Palais Royal.",
+        "paragraph": "France's highest courts are located in Paris. The Court of Cassation, the highest court in the judicial order, which reviews criminal and civil cases, is located in the Palais de Justice on the Île de la Cité. The Conseil d'État, which provides legal advice to the executive and acts as the highest court in the administrative order, judging litigation against public bodies, is located in the Palais-Royal in the 1st arrondissement. The Constitutional Council, an advisory body with ultimate authority on the constitutionality of laws and government decrees, meets in the Montpensier wing of the Palais Royal.\nParis and its region host the headquarters of several international organisations, including UNESCO, the Organisation for Economic Co-operation and Development, the International Chamber of Commerce, the Paris Club, the European Space Agency, the International Energy Agency, the Organisation internationale de la Francophonie, the European Union Institute for Security Studies, the International Bureau of Weights and Measures, the International Exhibition Bureau, and the International Federation for Human Rights."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
@@ -380,24 +398,22 @@
     },
     {
       "subject": "Paris",
-      "relation": "international_organisations",
-      "value": [
-        "European Space Agency",
-        "International Energy Agency",
-        "European Securities and Markets Authority",
-        "European Banking Authority"
-      ],
-      "unit": null,
-      "qualifiers": {},
+      "relation": "population_density",
+      "value": 252.0,
+      "unit": "residents per hectare",
+      "precision": 1,
+      "qualifiers": {
+        "scope": "excluding parks"
+      },
       "claim": {
         "subject_span": "Paris",
-        "predicate_span": "hosts the headquarters of",
-        "object_span": "European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority"
+        "predicate_span": "with 252 residents per hectare",
+        "object_span": "252"
       },
       "source": {
-        "section_id": "International relations",
-        "section": "International relations",
-        "quote": "Paris hosts the headquarters of the European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority.",
+        "section_id": "Demographics",
+        "section": "Demographics",
+        "quote": "Paris remains the most densely populated city in Europe, with 252 residents per hectare, not counting parks.",
         "quote_found": true,
         "origin": "llm_claim",
         "task_id": "paris-llm"
@@ -405,18 +421,173 @@
       "status": "validated",
       "context": {
         "document": "Paris",
-        "section_id": "s012",
-        "section": "International relations",
-        "paragraph_id": "s012-p001",
-        "sentence_id": "s012-p001-s003",
-        "sentence": "Paris hosts the headquarters of the European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority.",
-        "previous_sentence": "Paris is also the home of the Organisation for Economic Co-operation and Development (OECD).",
-        "paragraph": "=== International organisations ===\nThe United Nations Educational, Scientific and Cultural Organization (UNESCO) has had its headquarters in Paris since November 1958. Paris is also the home of the Organisation for Economic Co-operation and Development (OECD). Paris hosts the headquarters of the European Space Agency, the International Energy Agency, European Securities and Markets Authority and the European Banking Authority."
+        "section_id": "s007",
+        "section": "Demographics",
+        "paragraph_id": "s007-p001",
+        "sentence_id": "s007-p001-s004",
+        "sentence": "Despite the drop, Paris remains the most densely populated city in Europe, with 252 residents per hectare, not counting parks.",
+        "previous_sentence": "The Mayor of Paris, Anne Hidalgo, declared that this illustrated the \"de-densification\" of the city, creating more green space and less crowding.",
+        "paragraph": "The population of the City of Paris was 2,102,650 in January 2023, down from 2,165,423 in January 2022. Between 2013 and 2023, the population fell by 122,919, or about five percent. The Mayor of Paris, Anne Hidalgo, declared that this illustrated the \"de-densification\" of the city, creating more green space and less crowding. Despite the drop, Paris remains the most densely populated city in Europe, with 252 residents per hectare, not counting parks. This drop was attributed partly to a lower birth rate, the departure of middle-class residents, and the possible loss of housing in Paris, due to short-term rentals for tourism.\nParis is the fourth largest municipality in the European Union, after Berlin, Madrid and Rome, and is the 34th most densely populated city in the world as of 2020. Eurostat places Paris (6.5 million people) behind London (8 million) and ahead of Berlin (3.5 million), based on the 2012 populations of what Eurostat calls \"urban audit core cities\".\nThe population of Paris today is lower than its historical peak of 2.9 million in 1921. The principal reasons are a significant decline in household size and a dramatic migration of residents to the suburbs between 1962 and 1975. Factors in the migration included de-industrialisation, high rent, the gentrification of many inner quarters, the transformation of living space into offices, and greater affluence among working families. Paris's population loss came to a temporary halt at the beginning of the 21st century. The population increased from 2,125,246 in 1999 to 2,240,621 in 2012, before declining again between 2012 and 2023.\nParis is the core of a built-up area that extends well beyond its limits: commonly referred to as the agglomération Parisienne, and statistically as a unité urbaine (a measure of urban area), the Paris agglomeration's population of 11,013,774 in 2023 made it the largest urban area in the European Union. City-influenced commuter activity reaches further, in a statistical aire d'attraction de Paris, (\"functional area\", a statistical method comparable to a metropolitan area), that had a population of 13,320,752 in 2023, 19.6% of the population of France, and the largest metropolitan area in the Eurozone.\nIn 2012, the Commune of Paris was the most densely populated city in the European Union. There were 21,616 people per square kilometre within the city limits, the NUTS-3 statistical area, ahead of Inner London West, which had 10,374 people per square kilometre. In the same census, three departments bordering Paris, Hauts-de-Seine, Seine-Saint-Denis and Val-de-Marne, had population densities of over 10,000 people per square kilometre, ranking among the 10 most densely populated areas of the EU."
       },
       "subject_source": "explicit",
       "antecedent_quote": null,
       "id": "paris:f011",
       "local_id": "f011",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "population",
+      "value": 6000000,
+      "unit": "people",
+      "precision": 1000000,
+      "qualifiers": {
+        "time": "2020–2021",
+        "scope": "including immigrants and descendants with at least one immigrant parent (excluding French people born in Overseas France and their direct descendants)"
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "population",
+        "object_span": "6 million people"
+      },
+      "source": {
+        "section_id": "Demographics",
+        "section": "Demographics",
+        "quote": "In 2020–2021, about 6 million people, or 41% of the population of the Paris Region, were either immigrants (21%) or had at least one immigrant parent (20%). These figures do not include French people born in Overseas France and their direct descendants.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s007",
+        "section": "Demographics",
+        "paragraph_id": "s007-p002",
+        "sentence_id": "s007-p002-s007",
+        "sentence": "In 2020–2021, about 6 million people, or 41% of the population of the Paris Region, were either immigrants (21%) or had at least one immigrant parent (20%).",
+        "previous_sentence": "In 2012, there were 8,810 British citizens and 10,019 United States citizens living in the City of Paris (Ville de Paris), and 20,466 British citizens and 16,408 United States citizens living in the entire Paris Region (Île-de-France).",
+        "paragraph": "=== Migration ===\nUnder French law, people born in foreign countries with no French citizenship at birth are defined as immigrants. In the 2012 census, 135,853 residents of the City of Paris were immigrants from Europe, 112,369 were immigrants from the Maghreb, 70,852 from sub-Saharan Africa and Egypt, 5,059 from Turkey, 91,297 from Asia outside Turkey, 38,858 from the Americas, and 1,365 from the South Pacific.\nIn the Paris Region, 590,504 residents were immigrants from Europe, 627,078 were immigrants from the Maghreb, 435,339 from sub-Saharan Africa and Egypt, 69,338 from Turkey, 322,330 from Asia outside Turkey, 113,363 from the Americas, and 2,261 from the South Pacific.\nThe Paris Region is home to one of France's largest and historic Chinese communities, where roughly half of all 600,000 Chinese diaspora in France reside. The community was initially established by itinerant migrants from Qingtian in Zhejiang, but had since then grown to its present size with the continuous arrival of Chinese from Wenzhou, Indochina, Dongbei and a diverse range of other regions across the Chinese-speaking world.\nIn 2012, there were 8,810 British citizens and 10,019 United States citizens living in the City of Paris (Ville de Paris), and 20,466 British citizens and 16,408 United States citizens living in the entire Paris Region (Île-de-France).\nIn 2020–2021, about 6 million people, or 41% of the population of the Paris Region, were either immigrants (21%) or had at least one immigrant parent (20%). These figures do not include French people born in Overseas France and their direct descendants."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f012",
+      "local_id": "f012",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "sports_club",
+      "value": "Quintette du Hot Club de France",
+      "unit": null,
+      "precision": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "home of",
+        "object_span": "Quintette du Hot Club de France"
+      },
+      "source": {
+        "section_id": "Culture",
+        "section": "Culture",
+        "quote": "Paris is the spiritual home of gypsy jazz, and many of the Parisian jazzmen who developed in the first half of the 20th century began by playing Bal-musette in the city. Django Reinhardt rose to fame in Paris and performed with violinist Stéphane Grappelli and their Quintette du Hot Club de France in the 1930s and 1940s.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s009",
+        "section": "Culture",
+        "paragraph_id": "s009-p011",
+        "sentence_id": "s009-p011-s016",
+        "sentence": "Paris is the spiritual home of gypsy jazz, and many of the Parisian jazzmen who developed in the first half of the 20th century began by playing Bal-musette in the city.",
+        "previous_sentence": "Parisian and Italian musicians who played the accordion adopted the style and established themselves in Auvergnat bars, and Paris became a major centre for jazz and still attracts jazz musicians from all around the world to its clubs and cafés.",
+        "paragraph": "In the late 12th century, a school of polyphony was established at Notre-Dame. Among the Trouvères of northern France, a group of Parisian aristocrats became known for their poetry and songs. Troubadours, from the south of France, were also popular. During the reign of François I, in the Renaissance era, the lute became popular in the French court. The French royal family and courtiers \"disported themselves in masques, ballets, allegorical dances, recitals, and opera and comedy\", and a national musical printing house was established. In the Baroque-era, noted composers included Jean-Baptiste Lully, Jean-Philippe Rameau, and François Couperin. The Conservatoire de Musique de Paris was founded in 1795. By 1870, Paris had become an important centre for symphony, ballet, and operatic music.\nRomantic-era composers include Hector Berlioz, Charles Gounod, Camille Saint-Saëns, Léo Delibes and Jules Massenet, among others. Georges Bizet's Carmen premiered in 1875 and has become one of the most popular operas in the classical canon. Among the Impressionist composers who created new works for piano, orchestra, opera, chamber music and other musical forms, stand in particular Claude Debussy, Erik Satie and Maurice Ravel. Several foreign-born composers, such as Frédéric Chopin, Franz Liszt, Jacques Offenbach, Niccolò Paganini, and Igor Stravinsky, established themselves or made significant contributions both with their works and their influence in Paris.\nBal-musette is a style of French music and dance that first became popular in Paris in the 1870s; by 1880, Paris had some 150 dance halls. Patrons danced the bourrée to the accompaniment of the cabrette (a bellows-blown bagpipe locally called a \"musette\") and the vielle à roue (hurdy-gurdy) in the cafés and bars of the city. Parisian and Italian musicians who played the accordion adopted the style and established themselves in Auvergnat bars, and Paris became a major centre for jazz and still attracts jazz musicians from all around the world to its clubs and cafés. Paris is the spiritual home of gypsy jazz, and many of the Parisian jazzmen who developed in the first half of the 20th century began by playing Bal-musette in the city. Django Reinhardt rose to fame in Paris and performed with violinist Stéphane Grappelli and their Quintette du Hot Club de France in the 1930s and 1940s."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f013",
+      "local_id": "f013",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "population",
+      "value": 9,
+      "unit": "people",
+      "precision": 0.001,
+      "qualifiers": {
+        "at_least": true
+      },
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "population",
+        "object_span": "more than 9,000 restaurants"
+      },
+      "source": {
+        "section_id": "Culture",
+        "section": "Culture",
+        "quote": "Today, owing to Paris's cosmopolitan population, every French regional cuisine and almost every national cuisine in the world can be found there; the city has more than 9,000 restaurants.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s009",
+        "section": "Culture",
+        "paragraph_id": "s009-p016",
+        "sentence_id": "s009-p016-s006",
+        "sentence": "Today, owing to Paris's cosmopolitan population, every French regional cuisine and almost every national cuisine in the world can be found there; the city has more than 9,000 restaurants.",
+        "previous_sentence": "Several of the best-known restaurants in Paris today appeared during the Belle Époque, including Maxim's on Rue Royale, Ledoyen in the gardens of the Champs-Élysées, and the Tour d'Argent on the Quai de la Tournelle.",
+        "paragraph": "Since the late 18th century, Paris has been famous for its restaurants and haute cuisine, food meticulously prepared and artfully presented. La Taverne Anglaise, opened in 1786 in the arcades of the Palais-Royal by Antoine Beauvilliers; it became a model for future luxury Paris restaurants. The restaurant Le Grand Véfour in the Palais-Royal dates from the same period. The famous Paris restaurants of the 19th century, including the Café de Paris, the Rocher de Cancale, the Café Anglais, Maison Dorée and the Café Riche, were mostly located near the theatres on the Boulevard des Italiens. Several of the best-known restaurants in Paris today appeared during the Belle Époque, including Maxim's on Rue Royale, Ledoyen in the gardens of the Champs-Élysées, and the Tour d'Argent on the Quai de la Tournelle.\nToday, owing to Paris's cosmopolitan population, every French regional cuisine and almost every national cuisine in the world can be found there; the city has more than 9,000 restaurants. The Michelin Guide has been a standard guide to French restaurants since 1900, awarding its highest award, three stars, to the best restaurants in France. In 2018, of the 27 Michelin three-star restaurants in France, ten are located in Paris. These include both restaurants that serve classical French cuisine, such as L'Ambroisie, and those that serve non-traditional menus, such as L'Astrance, which combines French and Asian cuisines. Several of France's most famous chefs, including Pierre Gagnaire, Alain Ducasse, Yannick Alléno, and Alain Passard, have three-star restaurants in Paris."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f014",
+      "local_id": "f014",
+      "document_id": "paris"
+    },
+    {
+      "subject": "Paris",
+      "relation": "international_organisations",
+      "value": [
+        "La Poste"
+      ],
+      "unit": null,
+      "precision": null,
+      "qualifiers": {},
+      "claim": {
+        "subject_span": "Paris",
+        "predicate_span": "holds the headquarters",
+        "object_span": "La Poste"
+      },
+      "source": {
+        "section_id": "Culture",
+        "section": "Culture",
+        "quote": "Paris also holds the headquarters of the La Poste, France's national postal carrier.",
+        "quote_found": true,
+        "origin": "llm_claim",
+        "task_id": "paris-llm"
+      },
+      "status": "validated",
+      "context": {
+        "document": "Paris",
+        "section_id": "s009",
+        "section": "Culture",
+        "paragraph_id": "s009-p022",
+        "sentence_id": "s009-p022-s010",
+        "sentence": "Paris also holds the headquarters of the La Poste, France's national postal carrier.",
+        "previous_sentence": "Radio France Internationale, another public broadcaster, is also based in the city.",
+        "paragraph": "Paris and its close suburbs are home to numerous newspapers, magazines and publications including Le Monde, Le Figaro, Libération, Le Nouvel Observateur, Le Canard enchaîné, La Croix, Le Parisien (in Saint-Ouen), Les Échos, Paris Match (Neuilly-sur-Seine), Réseaux & Télécoms, Reuters France, l'Équipe (Boulogne-Billancourt) and L'Officiel des Spectacles. France's two most prestigious newspapers, Le Monde and Le Figaro, are the centrepieces of the Parisian publishing industry. Agence France-Presse is France's oldest continually operating news agency and is headquartered in Paris. France 24 is a television news channel owned and operated by the French government. France Diplomatie, owned and operated by the Ministry of Foreign and European Affairs, pertains solely to diplomatic news and occurrences.\nThe most-viewed network in France, TF1, is in nearby Boulogne-Billancourt. France 2, France 3, Canal+, France 5, M6 (Neuilly-sur-Seine), Arte, D8, W9, NT1, NRJ 12, La Chaîne parlementaire, France 4, BFM TV, and Gulli are other stations located in and around the capital. Radio France, France's public radio broadcaster, and its various channels, is headquartered in Paris's 16th arrondissement. Radio France Internationale, another public broadcaster, is also based in the city. Paris also holds the headquarters of the La Poste, France's national postal carrier."
+      },
+      "subject_source": "explicit",
+      "antecedent_quote": null,
+      "id": "paris:f015",
+      "local_id": "f015",
       "document_id": "paris"
     }
   ]

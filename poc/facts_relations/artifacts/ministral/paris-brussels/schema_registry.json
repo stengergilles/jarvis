@@ -9,7 +9,10 @@
       "predicate_aliases": [
         "city population",
         "population",
-        "population of"
+        "population count",
+        "population of",
+        "population of Brussels-Capital Region",
+        "population of Paris"
       ],
       "value_type": "integer",
       "unit": "people",
@@ -27,6 +30,7 @@
       "subject_type": "city",
       "object_type": "integer",
       "predicate_aliases": [
+        "Greater Brussels population",
         "metro population",
         "metropolitan population",
         "population of the urban area"
@@ -67,8 +71,10 @@
       "subject_type": "city",
       "object_type": "country",
       "predicate_aliases": [
+        "capital city of",
         "capital of",
-        "national capital"
+        "national capital",
+        "national capital of"
       ],
       "value_type": "entity",
       "unit": null,
@@ -109,7 +115,9 @@
       "object_type": "integer",
       "predicate_aliases": [
         "arrondissements",
-        "districts"
+        "arrondissements of Paris",
+        "districts",
+        "number of arrondissements"
       ],
       "value_type": "integer",
       "unit": "districts",
@@ -126,9 +134,10 @@
       "subject_type": "city",
       "object_type": "text",
       "predicate_aliases": [
+        "famous as",
+        "known as",
         "nickname",
-        "nicknamed",
-        "known as"
+        "nicknamed"
       ],
       "value_type": "text",
       "unit": null,
@@ -145,8 +154,11 @@
       "subject_type": "city",
       "object_type": "number",
       "predicate_aliases": [
+        "density of Paris",
         "population density",
+        "population density excluding parks",
         "residents per",
+        "residents per hectare",
         "residents per square kilometre"
       ],
       "value_type": "number",
@@ -183,7 +195,8 @@
         "comprising",
         "comprising municipalities",
         "has municipalities",
-        "municipalities"
+        "municipalities",
+        "number of municipalities"
       ],
       "value_type": "integer",
       "unit": "municipalities",
@@ -201,14 +214,16 @@
       "subject_type": "city",
       "object_type": "number",
       "predicate_aliases": [
+        "above sea level",
         "elevation",
-        "above sea level"
+        "elevation of Paris",
+        "lowest elevation"
       ],
       "value_type": "number",
       "unit": "m",
       "aliases": [
-        "elevation_lowest_point",
         "elevation_highest_point",
+        "elevation_lowest_point",
         "has_average_elevation"
       ],
       "language": "en",
@@ -244,6 +259,7 @@
         "derived from",
         "etymology",
         "etymology of",
+        "etymology of Paris",
         "name derives",
         "name derives from",
         "origin of the name"
@@ -317,9 +333,10 @@
       "subject_type": "city",
       "object_type": "number",
       "predicate_aliases": [
+        "de-densification",
+        "de-densification rate",
         "population change",
-        "population decline",
-        "de-densification"
+        "population decline"
       ],
       "value_type": "number",
       "unit": "percent",
@@ -383,8 +400,9 @@
       "subject_type": "city",
       "object_type": "list",
       "predicate_aliases": [
-        "sustainable transport mode share",
         "percentage of trips by mode",
+        "sustainable transport mode share",
+        "sustainable transport share",
         "transportation mode distribution"
       ],
       "value_type": "list",
@@ -400,9 +418,11 @@
       "subject_type": "city",
       "object_type": "boolean",
       "predicate_aliases": [
+        "architecture preserved",
+        "historically preserved",
         "historically preserved architecture",
-        "rarely destroyed by catastrophe or war",
-        "architecture preserved"
+        "rarely destroyed by catastrophe",
+        "rarely destroyed by catastrophe or war"
       ],
       "value_type": "boolean",
       "unit": null,
@@ -417,9 +437,9 @@
       "subject_type": "city",
       "object_type": "list",
       "predicate_aliases": [
-        "major sports clubs",
+        "famous sports clubs",
         "home to",
-        "famous sports clubs"
+        "major sports clubs"
       ],
       "value_type": "list",
       "unit": null,
@@ -453,9 +473,10 @@
       "subject_type": "city",
       "object_type": "list",
       "predicate_aliases": [
+        "geographical landmarks",
         "major geographical features",
-        "prominent hills",
-        "geographical landmarks"
+        "natural features",
+        "prominent hills"
       ],
       "value_type": "list",
       "unit": null,
@@ -470,9 +491,10 @@
       "subject_type": "city",
       "object_type": "list",
       "predicate_aliases": [
-        "transport hub capabilities",
         "major transport hub",
-        "serves as a hub for"
+        "serves as a hub for",
+        "transport capabilities",
+        "transport hub capabilities"
       ],
       "value_type": "list",
       "unit": null,
@@ -487,9 +509,9 @@
       "subject_type": "city",
       "object_type": "integer",
       "predicate_aliases": [
-        "Sustainable Transport Award",
         "awarded sustainable transport",
-        "received the award"
+        "received the award",
+        "Sustainable Transport Award"
       ],
       "value_type": "integer",
       "unit": "awards",
@@ -504,8 +526,9 @@
       "subject_type": "region",
       "object_type": "text",
       "predicate_aliases": [
+        "known officially as",
         "officially named",
-        "known officially as"
+        "the Brussels-Capital Region"
       ],
       "value_type": "text",
       "unit": null,
@@ -520,6 +543,7 @@
       "subject_type": "region",
       "object_type": "boolean",
       "predicate_aliases": [
+        "enclave status",
         "forms an enclave within",
         "geographically enclaved by"
       ],
@@ -537,7 +561,9 @@
       "object_type": "number",
       "predicate_aliases": [
         "average elevation",
-        "elevation of"
+        "elevation",
+        "elevation of",
+        "height above sea level"
       ],
       "value_type": "number",
       "unit": "m",
@@ -569,8 +595,12 @@
       "subject_type": "region",
       "object_type": "list",
       "predicate_aliases": [
+        "headquarters of",
+        "home to",
+        "home to international organisations",
+        "hosts",
         "hosts international organisations",
-        "home to international organisations"
+        "international organisations in"
       ],
       "value_type": "list",
       "unit": null,
@@ -585,7 +615,10 @@
       "subject_type": "region",
       "object_type": "list",
       "predicate_aliases": [
+        "communities in Brussels",
+        "governed by",
         "governed by linguistic communities",
+        "linguistic communities",
         "linguistic communities in"
       ],
       "value_type": "list",
@@ -605,6 +638,58 @@
         "home to EU institutions"
       ],
       "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "highest_elevation",
+      "description": "The highest point of the city above sea level.",
+      "subject_type": "city",
+      "object_type": "number",
+      "predicate_aliases": [
+        "highest elevation",
+        "highest point",
+        "peak elevation"
+      ],
+      "value_type": "number",
+      "unit": "m",
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Paris"
+    },
+    {
+      "name": "eu_institutions_seat",
+      "description": "The primary European Union institutions seated in Brussels, excluding Strasbourg.",
+      "subject_type": "region",
+      "object_type": "list",
+      "predicate_aliases": [
+        "seat of",
+        "hosts EU institutions",
+        "de facto capital of the EU",
+        "EU institutions in"
+      ],
+      "value_type": "list",
+      "unit": null,
+      "aliases": [],
+      "language": "en",
+      "status": "discovered",
+      "first_seen": "Brussels"
+    },
+    {
+      "name": "capital_of_belgium",
+      "description": "The municipality within Brussels that serves as the capital of Belgium.",
+      "subject_type": "region",
+      "object_type": "entity",
+      "predicate_aliases": [
+        "capital of Belgium",
+        "national capital",
+        "city of Brussels as capital"
+      ],
+      "value_type": "entity",
       "unit": null,
       "aliases": [],
       "language": "en",

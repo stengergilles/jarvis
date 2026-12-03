@@ -9,10 +9,10 @@
       "language": "en",
       "revid": 1389201706,
       "source_file": "factbase/documents/paris/source/article.txt",
-      "fact_count": 11,
-      "used_relation_count": 9,
-      "schema_relation_count": 27,
-      "contract_count": 9,
+      "fact_count": 15,
+      "used_relation_count": 8,
+      "schema_relation_count": 35,
+      "contract_count": 8,
       "source_url": "https://en.wikipedia.org/wiki/Paris"
     },
     "brussels": {
@@ -23,9 +23,9 @@
       "language": "en",
       "revid": 1389182151,
       "source_file": "factbase/documents/brussels/source/article.txt",
-      "fact_count": 15,
+      "fact_count": 12,
       "used_relation_count": 7,
-      "schema_relation_count": 34,
+      "schema_relation_count": 37,
       "contract_count": 7,
       "source_url": "https://en.wikipedia.org/wiki/Brussels"
     }
