@@ -35,6 +35,7 @@ git -C "$REPO" checkout "$OLALA_LLAMA_COMMIT"
 cd "$REPO"
 cmake -B build-cuda \
   -DGGML_CUDA=ON \
+  -DGGML_CUDA_NO_VMM=ON \
   -DCMAKE_BUILD_TYPE=Release \
   -DLLAMA_USE_PREBUILT_UI=OFF
 cmake --build build-cuda -j "$(nproc)"
