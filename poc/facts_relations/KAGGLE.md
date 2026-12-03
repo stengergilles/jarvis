@@ -56,7 +56,7 @@ llama.cpp upstream récent.
 Fichier conseillé :
 
 ```text
-Ministral-3-8B-Instruct-2512-Q5_K_M.gguf   (~6.1 GB)
+Ministral-3-8B-Instruct-2512-Q5_K_M.gguf   (~8.5 GB)
 ```
 
 Sampling Instruct :
@@ -67,6 +67,25 @@ top_p       = valeur par défaut
 ```
 
 Avec `--jinja` pour le chat template et le tool calling.
+
+## Prebuilt CUDA vs compilation
+
+Kaggle ne fournit pas de binaire `llama-server` utilisable directement dans
+l'image GPU. Les anciens notebooks ESUS utilisaient déjà le **prebuilt CUDA
+officiel** de `ggml-org/llama.cpp`, avec l'archive `cudart` séparée.
+
+- **Ministral** : `setup_ministral.sh` télécharge le prebuilt upstream
+  (`b12110`, CUDA 12.8). Aucune compilation CUDA, aucune consommation de quota
+  GPU pour un build.
+- **Olala** : le fork OVH (`olala-master`) n'a pas de release binaire et
+  l'architecture n'existe pas dans le llama.cpp upstream. Il faut donc le
+  compiler. C'est une contrainte du modèle, pas de Kaggle.
+
+La compilation Olala ne doit être faite qu'une fois. Le binaire produit dans
+`llama.cpp-olala/build-cuda/bin/` peut être archivé dans un dataset Kaggle
+privé ou une release du dépôt, puis réutilisé par les exécutions suivantes.
+Sans cache, chaque nouvelle session Kaggle repart d'un disque vide et
+recompile.
 
 ## Scripts
 
