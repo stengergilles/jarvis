@@ -9,12 +9,14 @@ PORT="${PORT:-8080}"
 CTX="${CTX:-8192}"
 REPO="$ROOT/llama.cpp-olala"
 MODEL_DIR="$ROOT/models"
+OLALA_LLAMA_COMMIT="${OLALA_LLAMA_COMMIT:-bd20ca9b471fdcb3f03b75f82d3cf575414bc573}"
 MODEL="$MODEL_DIR/Olala-v1.0-mini-7A1B-bf16.gguf"
 
 mkdir -p "$ROOT" "$MODEL_DIR"
 if [ ! -d "$REPO/.git" ]; then
   git clone -b olala-master https://github.com/OVHai-LLM/llama.cpp.git "$REPO"
 fi
+git -C "$REPO" checkout "$OLALA_LLAMA_COMMIT"
 cd "$REPO"
 cmake -B build-cuda \
   -DGGML_CUDA=ON \

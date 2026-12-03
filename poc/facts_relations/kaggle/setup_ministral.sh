@@ -9,12 +9,14 @@ PORT="${PORT:-8080}"
 CTX="${CTX:-8192}"
 REPO="$ROOT/llama.cpp"
 MODEL_DIR="$ROOT/models"
+LLAMA_COMMIT="${LLAMA_COMMIT:-32da68d07783210475f622c2a9ac0dc004b3d570}"
 MODEL="$MODEL_DIR/Ministral-3-8B-Instruct-2512-Q5_K_M.gguf"
 
 mkdir -p "$ROOT" "$MODEL_DIR"
 if [ ! -d "$REPO/.git" ]; then
   git clone https://github.com/ggml-org/llama.cpp.git "$REPO"
 fi
+git -C "$REPO" checkout "$LLAMA_COMMIT"
 cd "$REPO"
 cmake -B build-cuda -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-cuda -j "$(nproc)"
