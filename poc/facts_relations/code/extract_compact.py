@@ -140,7 +140,36 @@ def request_json(client: OpenAICompatClient, prompt: str, max_tokens: int) -> di
     text = str(content or "").strip()
     if not text:
         raise ValueError(f"empty content (finish={choice.get('finish_reason')!r})")
-    return json.loads(text)
+    return parse_json_content(text)
+
+
+def parse_json_content(text: str) -> dict[str, Any]:
+    """Parse strict JSON, fenced JSON, or the first JSON object in a response."""
+    value = text.strip()
+    if value.startswith("```"):
+        lines = value.splitlines()
+        if lines:
+            lines = lines[1:]
+        if lines and lines[-1].strip().startswith("```"):
+            lines = lines[:-1]
+        value = "\n".join(lines).strip()
+    try:
+        parsed = json.loads(value)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
+    decoder = json.JSONDecoder()
+    for index, char in enumerate(value):
+        if char != "{":
+            continue
+        try:
+            parsed, _ = decoder.raw_decode(value[index:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+    raise ValueError(f"no JSON object in model response: {value[:300]!r}")
 
 
 def normalize_facts(
