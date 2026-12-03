@@ -34,7 +34,7 @@ fi
 git -C "$REPO" checkout "$LLAMA_COMMIT"
 cd "$REPO"
 cmake -B build-cuda -DGGML_CUDA=ON -DGGML_CUDA_NO_VMM=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-cuda -j "$(nproc)"
+cmake --build build-cuda --target llama-server -j "$(nproc)"
 
 python -m pip install -q -U huggingface_hub
 if [ ! -f "$MODEL" ]; then

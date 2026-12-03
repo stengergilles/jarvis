@@ -38,7 +38,7 @@ cmake -B build-cuda \
   -DGGML_CUDA_NO_VMM=ON \
   -DCMAKE_BUILD_TYPE=Release \
   -DLLAMA_USE_PREBUILT_UI=OFF
-cmake --build build-cuda -j "$(nproc)"
+cmake --build build-cuda --target llama-server -j "$(nproc)"
 
 python -m pip install -q -U huggingface_hub
 if [ ! -f "$MODEL" ]; then
