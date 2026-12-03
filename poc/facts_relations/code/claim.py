@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,9 @@ LANGUAGE = "en"
 
 
 def norm_space(value: str) -> str:
-    return re.sub(r"\s+", " ", str(value or "")).strip()
+    text = unicodedata.normalize("NFKC", str(value or ""))
+    text = re.sub(r"[\u200b-\u200d\ufeff]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def lower(value: str) -> str:
@@ -178,16 +181,38 @@ def validate_claim(
         errors.append("unknown_relation")
     if str(item.get("subject") or "").strip() != subject:
         errors.append("wrong_subject")
-    if not _span_in_span(str(item.get("subject_span") or ""), quote):
-        errors.append("subject_span_not_in_quote")
-    if not _span_in_span(str(item.get("predicate_span") or ""), quote):
-        errors.append("predicate_span_not_in_quote")
-    if not _span_in_span(str(item.get("object_span") or ""), quote):
-        errors.append("object_span_not_in_quote")
-    if relation and not _predicate_supported(str(item.get("predicate_span") or ""), relation):
-        errors.append("predicate_not_allowed")
+
+    # Local models sometimes return a full sentence as subject_span, or
+    # normalize a number ("twenty" -> "20"). Keep the validator strict about
+    # facts, but repair spans when the exact value is present in the quote.
+    subject_span = norm_space(str(item.get("subject_span") or ""))
+    predicate_span = norm_space(str(item.get("predicate_span") or ""))
+    object_span = norm_space(str(item.get("object_span") or ""))
     obj = item.get("object")
-    if not _object_supported(obj, str(item.get("object_span") or "")):
+    if not _span_in_span(subject_span, quote) and _span_in_span(subject, quote):
+        subject_span = subject
+    if not _span_in_span(predicate_span, quote) and relation:
+        for alias in relation.get("predicate_aliases") or []:
+            if _span_in_span(alias, quote):
+                predicate_span = alias
+                break
+    if not _span_in_span(object_span, quote):
+        if isinstance(obj, str) and _span_in_span(obj, quote):
+            object_span = obj
+        elif isinstance(obj, (int, float)) and not isinstance(obj, bool) and _span_in_span(str(obj), quote):
+            object_span = str(obj)
+
+    if not _span_in_span(subject_span, quote):
+        errors.append("subject_span_not_in_quote")
+    if subject.lower() not in subject_span.lower():
+        errors.append("subject_span_does_not_match_subject")
+    if not _span_in_span(predicate_span, quote):
+        errors.append("predicate_span_not_in_quote")
+    if not _span_in_span(object_span, quote):
+        errors.append("object_span_not_in_quote")
+    if relation and not _predicate_supported(predicate_span, relation):
+        errors.append("predicate_not_allowed")
+    if not _object_supported(obj, object_span):
         errors.append("object_not_in_object_span")
     if section_id and str(item.get("section") or section_id) != section_id:
         errors.append("wrong_section")
@@ -201,9 +226,9 @@ def validate_claim(
         "unit": item.get("unit") or relation.get("unit"),
         "qualifiers": item.get("qualifiers") if isinstance(item.get("qualifiers"), dict) else {},
         "claim": {
-            "subject_span": item.get("subject_span"),
-            "predicate_span": item.get("predicate_span"),
-            "object_span": item.get("object_span"),
+            "subject_span": subject_span,
+            "predicate_span": predicate_span,
+            "object_span": object_span,
         },
         "source": {
             "section_id": section_id or item.get("section"),

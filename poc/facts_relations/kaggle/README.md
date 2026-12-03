@@ -1,12 +1,12 @@
 # Notebooks Kaggle
 
-Placer ici les notebooks et scripts exécutés sur Kaggle.
+Notebooks et scripts exécutés sur Kaggle.
 
 Règles :
 
-- lire la clé depuis les secrets Kaggle ;
-- ne jamais committer de clé ;
-- écrire les résultats dans `/kaggle/working/artifacts/` ;
-- versionner les notebooks, pas les secrets.
+- ne jamais committer de clé ou de token ;
+- écrire les résultats dans `/kaggle/working/jarvis/poc/facts_relations/code/factbase/` ;
+- versionner les notebooks et les scripts, pas les secrets ;
+- utiliser le prebuilt CUDA upstream pour Ministral, sans compiler llama.cpp.
 
 Guide complet : `../KAGGLE.md`.

@@ -50,6 +50,7 @@ def fetch_wikipedia(
             "timestamp": meta.get("timestamp"),
             "text": text,
             "source_file": str(article_path.relative_to(Path(__file__).resolve().parent)),
+            "source_url": meta.get("source_url"),
             "cached": True,
         }
 
@@ -100,6 +101,7 @@ def fetch_wikipedia(
         "timestamp": meta["timestamp"],
         "text": text,
         "source_file": str(article_path.relative_to(Path(__file__).resolve().parent)),
+        "source_url": meta.get("source_url"),
         "cached": False,
     }
 
