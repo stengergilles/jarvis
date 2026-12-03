@@ -88,6 +88,13 @@ jobs:
           chmod +x /tmp/pkgconfig-shim/pkg-config
           echo "/tmp/pkgconfig-shim" >> "$GITHUB_PATH"
 
+      - name: Point Buildozer to the installed SDK and NDK
+        shell: bash
+        run: |
+          printf '\nandroid.sdk_path = %s\nandroid.ndk_path = %s\n' \
+            "$ANDROID_HOME" "$ANDROID_NDK_HOME" >> android/buildozer.spec
+          tail -5 android/buildozer.spec
+
       - name: Build debug APK
         shell: bash
         run: |
