@@ -144,7 +144,9 @@ Schema:
 Rules:
 - only the relation above;
 - quote must be an exact substring of the supplied text;
-- subject_span, predicate_span and object_span must be exact substrings of quote;
+- quote must contain the subject surface form and the object_span, preferably the complete sentence;
+- subject_span must be exactly the subject surface form and must occur in quote;
+- predicate_span and object_span must be exact substrings of quote;
 - value must be normalized, and unit/precision/qualifiers must be consistent;
 - do not infer values from outside knowledge;
 - if no explicit fact exists, return {{"facts":[]}}.
